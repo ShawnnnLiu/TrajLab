@@ -11,7 +11,9 @@ import { showTrial } from "./view-trial.js";
 import { showTutorial } from "./view-tutorial.js";
 
 // Routes: #/, #/job/<job>[/queue|/agreement], #/trial/<job>/<trial>[/trace|/replay|/files[/<x>]],
-// #/compare/<job>/<a>/<b>. Links from the first version of the site (#/<job>/<trial>) still work.
+// #/compare/<job>/<a>/<b>, #/pair/<jobA>/<a>/<jobB>/<b> (two trials of different jobs, e.g. a
+// first attempt and its repair). Links from the first version of the site (#/<job>/<trial>) still
+// work.
 export function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
   const [first] = parts;
@@ -19,6 +21,7 @@ export function parseRoute() {
   if (first === "job") return { view: "job", job: parts[1], tab: parts[2] || "trials" };
   if (first === "trial") return { view: "trial", job: parts[1], trial: parts[2], tab: parts[3] || "trace", select: parts.slice(4).join("/") || null };
   if (first === "compare") return { view: "compare", job: parts[1], a: parts[2], b: parts[3] };
+  if (first === "pair") return { view: "compare", job: parts[1], a: parts[2], jobB: parts[3], b: parts[4] };
   if (first === "tutorial") return { view: "tutorial", section: parts[1] || null };
   if (parts.length === 1) return { view: "job", job: parts[0], tab: "trials" };
   return { view: "trial", job: parts[0], trial: parts[1], tab: "trace", select: parts[2] || null };

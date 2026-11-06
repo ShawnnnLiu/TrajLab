@@ -851,9 +851,13 @@ def validate(trial_dir: Path) -> None:
 
 @app.command()
 def trace(
-    root: Annotated[
-        Path, typer.Argument(help="A jobs dir (each job dir is an experiment), or one job dir.")
-    ] = Path("corpus/jobs"),
+    roots: Annotated[
+        list[Path] | None,
+        typer.Argument(
+            help="Folders of results: a jobs dir, one job dir, or any folder above them (job "
+            "dirs are found up to 6 levels down). Several may be given. Default: corpus/jobs."
+        ),
+    ] = None,
     labels_dir: Annotated[
         Path, typer.Option("--labels", help="Where label files are saved (ignored by git).")
     ] = DEFAULT_LABELS_DIR,
@@ -864,14 +868,36 @@ def trace(
     guide: Annotated[
         Path, typer.Option(help="The labeling guide (Markdown) the site shows beside labels.")
     ] = Path("docs/labeling-guide.md"),
+    waypoint_state: Annotated[
+        list[Path] | None,
+        typer.Option(
+            "--waypoint-state",
+            help="Where to look for Waypoint sessions whose trials recorded another path (results "
+            "copied from another machine): <dir>/sessions/<id> or <dir>/<id>. Repeatable.",
+        ),
+    ] = None,
 ) -> None:
-    """Serve a site to read each trial call by call beside its diffs, and to label it (ADR-0015)."""
-    if not root.is_dir():
-        typer.echo(f"trajlab trace: {root}: not a directory", err=True)
-        raise typer.Exit(code=1)
+    """Serve a site to read each trial call by call beside its diffs, and to label it (ADR-0015).
+    Also shows Waypoint saves (ADR-0017) and which attempt repairs which."""
+    roots = roots or [Path("corpus/jobs")]
+    for root in roots:
+        if not root.is_dir():
+            typer.echo(f"trajlab trace: {root}: not a directory", err=True)
+            raise typer.Exit(code=1)
+    for directory in waypoint_state or []:
+        if not directory.is_dir():
+            typer.echo(f"trajlab trace: --waypoint-state {directory}: not a directory", err=True)
+            raise typer.Exit(code=1)
     extra_hosts = frozenset() if host in LOCAL_HOSTS | {"0.0.0.0", "::"} else frozenset({host})
-    site = TraceSite(root, LabelStore(labels_dir), extra_hosts=extra_hosts, guide=guide)
-    typer.echo(f"trajlab trace: http://{host}:{port}/ (jobs: {root}, labels: {labels_dir})")
+    site = TraceSite(
+        roots,
+        LabelStore(labels_dir),
+        extra_hosts=extra_hosts,
+        guide=guide,
+        waypoint_dirs=waypoint_state or (),
+    )
+    shown = ", ".join(map(str, roots))
+    typer.echo(f"trajlab trace: http://{host}:{port}/ (jobs: {shown}, labels: {labels_dir})")
     typer.echo("Ctrl+C stops it.")
     try:
         serve(site, host, port)

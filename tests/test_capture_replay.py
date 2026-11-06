@@ -147,3 +147,13 @@ def test_the_snapshot_reader_refuses_a_file_it_would_have_to_cut() -> None:
     big = b"x" * (MAX_FILE_BYTES + 1)
     data, problem = SnapshotReader(runner=FakeDocker(stdout=big)).read("sha256:abc", "/big")
     assert data is None and problem.startswith("the file is 2.0 MiB, over the 2 MiB")
+
+
+def test_the_snapshot_reader_says_when_docker_is_not_installed() -> None:
+    def no_docker(*args: object, **kwargs: object) -> object:
+        raise FileNotFoundError(2, "No such file or directory", "docker")
+
+    data, problem = SnapshotReader(runner=no_docker).read("sha256:abc", "/x")  # type: ignore[arg-type]
+
+    assert data is None
+    assert "Docker is not installed" in problem

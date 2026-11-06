@@ -146,7 +146,7 @@ function labelChip(e) {
 function rowFor(e, index) {
   let cells;
   if (e.kind === "message" || e.kind === "user") cells = [icon("message", "row-icon"), h("span", { class: "num" }, e.kind === "user" ? "user" : "said"), h("span", { class: "sum said-sum" }, e.text || "(thinking only)"), h("span")];
-  else if (e.kind === "stop") cells = [icon("stop", "row-icon"), h("span", { class: "num" }, "stop"), h("span", { class: "sum strong" }, "End of the agent's turn"), h("span", { class: "marks" }, statusChip(e), labelChip(e))];
+  else if (e.kind === "stop") cells = [icon("stop", "row-icon"), h("span", { class: "num" }, "stop"), h("span", { class: "sum strong" }, e.waypoint ? e.summary : "End of the agent's turn"), h("span", { class: "marks" }, statusChip(e), labelChip(e))];
   else cells = [toolIcon(e.tool), h("span", { class: "num" }, `#${e.n}`), h("span", { class: "sum" }, h("span", { class: "tool" }, e.tool), " ", e.summary), h("span", { class: "marks" }, e.exit_code ? h("span", { class: "chip st-timeout", title: `exit ${e.exit_code}` }, `exit ${e.exit_code}`) : null, statusChip(e), labelChip(e))];
   const classes = ["row", `kind-${e.kind}`, e.kind === "call" && !e.hooked ? "not-hooked" : "", index === state.selected ? "selected" : ""];
   return h("div", { class: classes.join(" "), onclick: () => select(index) }, cells);
@@ -315,13 +315,14 @@ const STATUS_TEXT = {
   missing: ["The watcher left no record for this call.", "bad"],
   uncaptured: ["This trial ran without the checkpoint watcher: nothing was measured.", "muted"],
   not_hooked: ["Not hooked: the hook does not see this tool, so nothing was measured.", "muted"],
+  waypoint_save: ["Waypoint save: the files this run left, each compared with the task's start image (not with an earlier call).", "ok"],
 };
 
 const SKIPPED_TEXT = {
   not_text: "binary or not UTF-8, so no diff",
   too_large: "over 1 MiB, so not read",
   too_many_lines: "too many lines to diff",
-  over_file_cap: "past the 20 files read per call",
+  over_file_cap: "past the files read per call (20; 50 for a Waypoint save)",
   over_budget: "earlier version not read (2 s budget)",
   unreadable: "could not be read",
 };
@@ -357,6 +358,27 @@ function fileChangeView(f, open) {
   return h("div", { class: "file-card" }, head, stale, details);
 }
 
+// What the trace says about a Waypoint save (trace.waypoint): where it is, what it holds, and
+// what the server could not see.
+export function waypointFacts(w) {
+  if (!w) return [];
+  if (w.error) return [h("p", { class: "status bad" }, `Waypoint save: ${w.error}`)];
+  const c = w.counts || {};
+  const facts = [
+    `save '${w.checkpoint}' of session ${w.session}`,
+    w.saved_at ? `made ${w.saved_at.replace("T", " ").replace(/\+00:00$/, " UTC")}` : null,
+    `${c.paths} changed paths`,
+    c.same_content ? `${c.same_content} copied up with the same content (left out)` : null,
+    w.files_bytes ? `files ${fmtBytes(w.files_bytes)}` : null,
+    w.memory_bytes ? `memory ${fmtBytes(w.memory_bytes)}` : null,
+    w.agent_stopped ? `agent ${w.agent_stopped}` : null,
+  ].filter(Boolean);
+  const procs = w.processes && w.processes.length
+    ? h("details", null, h("summary", null, plural(w.processes.length, "program"), " still running at the save"), h("ul", { class: "procs" }, w.processes.map((p) => h("li", null, h("code", null, p.command || JSON.stringify(p))))))
+    : null;
+  return [h("p", { class: "muted small" }, facts.join(" · ")), procs, ...(w.notes || []).map((n) => h("p", { class: "note" }, n))];
+}
+
 function changesView(e) {
   const [text, tone] = STATUS_TEXT[e.status] || [e.status, ""];
   const out = [h("p", { class: `status ${tone}` }, text)];
@@ -367,6 +389,7 @@ function changesView(e) {
   if (e.record && e.record.tool_failed) facts.push("the call failed");
   if (facts.length) out.push(h("p", { class: "muted small" }, facts.join(" · ")));
   if (e.unmatched) out.push(note("This hooked call is not in the trajectory (a subagent's call?)."));
+  if (e.waypoint) out.push(...waypointFacts(state.trace.waypoint));
   if (e.changes) {
     const files = e.changes.files;
     if (e.changes.baseline) out.push(note("No file list for the baseline call."));
@@ -471,7 +494,7 @@ function saidBefore(index) {
 }
 
 function callHeader(e) {
-  const title = e.kind === "stop" ? "Stop: the agent ended its turn" : `#${e.n} ${e.tool}`;
+  const title = e.waypoint ? "Waypoint save: the run's files at the end" : e.kind === "stop" ? "Stop: the agent ended its turn" : `#${e.n} ${e.tool}`;
   const copy = h("button", { class: "id-btn", title: "Copy the tool_call_id" }, e.id);
   copy.addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(e.id).then(() => {
     copy.classList.add("copied");
@@ -558,7 +581,7 @@ function trialDetail() {
         checks && checks.failed.length ? h("details", { class: "checks-list" }, h("summary", null, plural(checks.failed.length, "failed test")), h("ul", null, checks.failed.map((t) => h("li", null, h("code", null, t.name), t.message ? h("pre", { class: "output small" }, t.message) : null)))) : null),
       h("div", { class: "card" }, h("h3", null, "Where the time went"), h("p", { class: "big-number" }, `${trial.minutes ? Math.round(trial.minutes) : "–"} min`), timing ? timeBar(trial, timing, capture.captured) : null),
       h("div", { class: "card" }, h("h3", null, "Tokens and cost"), timing && timing.prompt_tokens !== null ? h("dl", { class: "facts" }, fact("Input", fmtTokens(timing.prompt_tokens)), fact("Cached", fmtTokens(timing.cached_tokens)), fact("Output", fmtTokens(timing.completion_tokens)), fact("Cost (API prices)", fmtUsd(timing.cost_usd))) : note("No token counts in the trajectory.")),
-      h("div", { class: "card" }, h("h3", null, "Capture"), h("dl", { class: "facts" }, fact("Hooked calls", String(capture.hooked_calls)), fact("Checkpoints", String(capture.checkpoints)), fact("Timeouts", String(capture.timeouts)), fact("Records", capture.extras ? "diffs and processes" : capture.captured ? "changed paths" : "none"), fact("Gate", capture.policy ? `${capture.policy.gate}, every ${capture.policy.every}` : "–"), fact("Harness ports", capture.harness_ports.length ? capture.harness_ports.join(", ") : "–"))),
+      h("div", { class: "card" }, h("h3", null, "Capture"), h("dl", { class: "facts" }, fact("Hooked calls", String(capture.hooked_calls)), fact("Checkpoints", String(capture.checkpoints)), fact("Timeouts", String(capture.timeouts)), fact("Records", capture.extras ? "diffs and processes" : capture.captured ? "changed paths" : "none"), fact("Gate", capture.policy ? `${capture.policy.gate}, every ${capture.policy.every}` : "–"), fact("Harness ports", capture.harness_ports.length ? capture.harness_ports.join(", ") : "–"), state.trace.waypoint ? fact("Waypoint save", state.trace.waypoint.error ? "unreadable" : `${state.trace.waypoint.checkpoint} · ${state.trace.waypoint.counts.paths} paths`) : null)),
     ),
     trial.exception_message ? section("Exception", h("pre", { class: "output" }, trial.exception_message)) : null,
     trial.instruction ? section("Task instruction", h("details", { class: "card" }, h("summary", null, "Show the task instruction"), markdown(trial.instruction))) : null,

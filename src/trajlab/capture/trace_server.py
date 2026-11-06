@@ -16,6 +16,11 @@ It serves one page (`trace_site/`) and a small JSON API over a jobs dir:
     GET /api/labels/<job>/<trial>?labeler=     the labeler's saved labels, or null
     PUT /api/labels/<job>/<trial>?labeler=     save them: a `TrialLabels` document
     GET /api/export?format=csv|json&job=&trial=&labeler=   labels as a download
+    GET /api/attempts/<job>/<trial>            the attempt it repairs, what it was given, and
+                                               the attempts that repair it (`attempts`)
+    GET /api/attempt-input/<job>/<trial>?which=transcript|session|config
+                                               a `trajlab repair` input file, as text
+
 
 It reads the jobs dir and writes only label files. It listens on 127.0.0.1 by default; from a
 laptop, reach it through `ssh -L`. Requests must name a local host, which keeps a DNS-rebinding
@@ -28,8 +33,9 @@ import json
 import logging
 import re
 import threading
+import time
 from collections import OrderedDict
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -41,6 +47,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from harbor.models.trial.paths import TrialPaths
 from pydantic import ValidationError
 
+from trajlab.capture.attempts import TrialIndex, attempt_info, attempt_input, build_index
 from trajlab.capture.labels import (
     PATTERN_HELP,
     LabelError,
@@ -58,13 +65,15 @@ from trajlab.capture.replay import SnapshotReader, file_after
 from trajlab.capture.trace import (
     TRAJECTORY_FILENAME,
     build_trace,
-    find_jobs,
+    find_jobs_in,
     full_transcript,
     job_summary,
     read_changes,
     trial_dirs,
     trial_summary,
 )
+from trajlab.capture.waypoint_save import RECORD_FILENAMES as WAYPOINT_RECORD_FILENAMES
+from trajlab.capture.waypoint_save import SaveError, find_save, read_saved_file
 from trajlab.contracts import (
     CALLS_FILENAME,
     CHANGES_FILENAME,
@@ -85,6 +94,7 @@ LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 SAVE_HEADER = "x-trajlab"
 MAX_BODY_BYTES = 8 * 1024 * 1024
 CACHED_TRACES = 8
+INDEX_SECONDS = 30.0
 _CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
     "img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
@@ -132,19 +142,24 @@ class TraceSite:
 
     def __init__(
         self,
-        root: Path,
+        root: Path | Sequence[Path],
         labels: LabelStore,
         extra_hosts: frozenset[str] = frozenset(),
         guide: Path | None = None,
         snapshots: SnapshotReader | None = None,
+        waypoint_dirs: Sequence[Path] = (),
     ) -> None:
-        self.root = root
+        # One or more folders of results; `root` is the first, for callers that name one.
+        self.roots = (root,) if isinstance(root, Path) else tuple(root)
+        self.root = self.roots[0]
+        self.waypoint_dirs = tuple(waypoint_dirs)
         self.labels = labels
         self.hosts = LOCAL_HOSTS | extra_hosts
         self.guide = guide
         self.snapshots = snapshots or SnapshotReader()
         self._loaded: OrderedDict[Path, _Loaded] = OrderedDict()
         self._lock = threading.Lock()
+        self._index: TrialIndex | None = None
 
     def handle(
         self, method: str, target: str, headers: Mapping[str, str], body: bytes = b""
@@ -188,16 +203,35 @@ class TraceSite:
         headers = (("Content-Security-Policy", _CSP),) if name == "index.html" else ()
         return Response(200, body, content_type, headers)
 
+    def _trial_index(self) -> TrialIndex:
+        """Every served trial, and which attempt started from which; rebuilt after
+        INDEX_SECONDS, so a repair that has just started shows up."""
+        with self._lock:
+            index = self._index
+        if index is None or time.monotonic() - index.built_at > INDEX_SECONDS:
+            index = build_index(self._jobs(), trial_dirs, self.waypoint_dirs)
+            with self._lock:
+                self._index = index
+        return index
+
     def _jobs(self) -> dict[str, Path]:
-        return find_jobs(self.root) if self.root.is_dir() else {}
+        return find_jobs_in(self.roots)
 
     def _job(self, name: str) -> Path:
+        where = ", ".join(map(str, self.roots))
+        if "/" in name or name in ("", ".", ".."):
+            raise _NotFound(f"no experiment {name!r} under {where}")
+        # The usual case, without listing every job: the first root, or a job dir directly in it.
         if name == self.root.name and trial_dirs(self.root):
             return self.root
         job = self.root / name
-        if "/" in name or name in ("", ".", "..") or not job.is_dir() or not trial_dirs(job):
-            raise _NotFound(f"no experiment {name!r} under {self.root}")
-        return job
+        if job.is_dir() and trial_dirs(job):
+            return job
+        # A job nested deeper, or under another root, by the name the jobs list gave it.
+        found = self._jobs().get(name)
+        if found is None:
+            raise _NotFound(f"no experiment {name!r} under {where}")
+        return found
 
     def _trial(self, job_name: str, trial_name: str) -> Path:
         for trial in trial_dirs(self._job(job_name)):
@@ -213,7 +247,7 @@ class TraceSite:
             case ["meta"]:
                 return _json(
                     {
-                        "root": str(self.root),
+                        "root": ", ".join(map(str, self.roots)),
                         "labels_dir": str(self.labels.root),
                         "patterns": [
                             {
@@ -228,7 +262,7 @@ class TraceSite:
             case ["jobs"]:
                 return _json(
                     {
-                        "root": str(self.root),
+                        "root": ", ".join(map(str, self.roots)),
                         "jobs": [self._job_row(n, j, labeler) for n, j in self._jobs().items()],
                     }
                 )
@@ -278,6 +312,14 @@ class TraceSite:
                 return _json(self._agreement(job_name, query.get("a"), query.get("b")))
             case ["guide"]:
                 return _json(self._guide())
+            case ["attempts", job_name, trial_name]:
+                return _json(attempt_info(self._trial(job_name, trial_name), self._trial_index()))
+            case ["attempt-input", job_name, trial_name]:
+                found = attempt_input(self._trial(job_name, trial_name), query.get("which", ""))
+                if found is None:
+                    raise _NotFound("this trial has no such repair input")
+                name, text = found
+                return _inline(text.encode(), "text/plain", name)
         raise _NotFound("no such API route")
 
     def _file(self, trial: Path, path: str, call: str) -> dict[str, Any]:
@@ -294,6 +336,8 @@ class TraceSite:
         )
         if index is None:
             raise _NotFound("no such call in this trial")
+        if trace["events"][index].get("waypoint"):
+            return self._saved_file(trial, path, call, versions[-1])
         diffs = {
             call_id: by_path[path] for call_id, by_path in loaded.diffs.items() if path in by_path
         }
@@ -328,6 +372,22 @@ class TraceSite:
             "note": f"Read from checkpoint #{seq}." + (" (binary)" if binary else ""),
         }
         return view
+
+    def _saved_file(
+        self, trial: Path, path: str, call: str, version: dict[str, Any]
+    ) -> dict[str, Any]:
+        """A path as the trial's Waypoint save holds it, read from the save's dirs on the host."""
+        base = {"path": path, "call": call, "source": "waypoint", "changed_lines": []}
+        try:
+            save = find_save(trial, self.waypoint_dirs)
+        except SaveError as error:
+            return base | {"exists": None, "text": None, "verified": False, "note": str(error)}
+        if save is None:
+            return base | {"exists": None, "text": None, "verified": False, "note": "No save."}
+        view = read_saved_file(save, path)
+        view.setdefault("text", None)
+        view["verified"] = bool(view.get("sha256")) and view.get("sha256") == version.get("sha256")
+        return base | view
 
     def _queue(self, job_name: str, labeler: str | None) -> dict[str, Any]:
         rows = {}
@@ -388,6 +448,7 @@ class TraceSite:
             trial / TRAJLAB_DIRNAME / CHANGES_FILENAME,
             trial / TRAJLAB_DIRNAME / PROCESSES_FILENAME,
             paths.verifier_dir / "ctrf.json",
+            *(trial / name for name in WAYPOINT_RECORD_FILENAMES),
         )
         key = tuple(
             (s.stat().st_mtime_ns, s.stat().st_size) if s.is_file() else None for s in sources
@@ -402,7 +463,7 @@ class TraceSite:
             call_id: {f.path: f.diff for f in change.files if f.diff}
             for call_id, change in changes.items()
         }
-        loaded = _Loaded(key, build_trace(trial, changes), diffs)
+        loaded = _Loaded(key, build_trace(trial, changes, self.waypoint_dirs), diffs)
         with self._lock:
             self._loaded[trial] = loaded
             self._loaded.move_to_end(trial)

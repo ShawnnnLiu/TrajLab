@@ -216,6 +216,12 @@ class SnapshotReader:
         with self._slots:
             try:
                 done = self._run(command, capture_output=True, timeout=SNAPSHOT_TIMEOUT_S)
+            except FileNotFoundError:
+                # A laptop reading copied results: everything but checkpoint snapshots works.
+                return None, (
+                    "Docker is not installed on this machine, so checkpoint images cannot be "
+                    "read here; the recorded diffs still show what changed."
+                )
             except (OSError, subprocess.TimeoutExpired) as error:
                 return None, f"could not run docker: {error}"
         if done.returncode != 0:

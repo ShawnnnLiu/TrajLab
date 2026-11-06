@@ -29,7 +29,7 @@ that hash only if the unread change left the contents as they were.
 import json
 import logging
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -40,6 +40,14 @@ from pydantic import BaseModel, ValidationError
 
 from trajlab.capture.discover import iter_trial_dirs
 from trajlab.capture.transcript import as_text, seen_output, shorten
+from trajlab.capture.waypoint_save import (
+    SAVE_CALL_PREFIX,
+    SaveError,
+    find_save,
+    has_record,
+    save_changes,
+    save_info,
+)
 from trajlab.contracts import (
     CALL_INPUT_SUFFIX,
     CALLS_FILENAME,
@@ -116,6 +124,14 @@ DOCKER_DNS_ADDRESS = "127.0.0.11"
 Offset = Callable[[datetime | str | None], float | None]
 
 
+MAX_JOB_DEPTH = 6
+# Never hold a job: a trial's own dirs, and a Waypoint state dir's unpacked file systems.
+_NOT_JOB_DIRS = frozenset(
+    {"agent", "verifier", "artifacts", "original", "checkpoints", "forks", "upper", "work"}
+    | {"criu", "sessions-info", "node_modules"}
+)
+
+
 def trial_dirs(job_dir: Path) -> list[Path]:
     """A job dir's trial dirs. Job dirs have a `config.json` too, so a trial dir is also
     required to have `agent/`; that keeps a jobs root from passing for a job."""
@@ -123,15 +139,54 @@ def trial_dirs(job_dir: Path) -> list[Path]:
 
 
 def find_jobs(root: Path) -> dict[str, Path]:
-    """The job dirs under `root`, by name: `root` itself if it holds trial dirs, else each
-    subdirectory that does."""
+    """The job dirs under `root`, by name: `root` itself if it holds trial dirs, else every
+    dir below it that does, up to `MAX_JOB_DEPTH` deep. Runs outside `trajlab run` nest Harbor's
+    job dirs deeper (e.g. `<exp>/<group>/<run>/jobs/<job>/`). A job's name is its dir's name;
+    when two share one, the later is named by its path under `root`, with `/` as `~`."""
     if trial_dirs(root):
         return {root.name: root}
-    return {
-        child.name: child
-        for child in sorted(root.iterdir())
-        if child.is_dir() and trial_dirs(child)
-    }
+    jobs: dict[str, Path] = {}
+
+    def visit(directory: Path, depth: int) -> None:
+        try:
+            children = sorted(directory.iterdir())
+        except OSError:
+            return
+        for child in children:
+            if child.name.startswith(".") or child.name in _NOT_JOB_DIRS:
+                continue
+            if depth > 1 and child.is_symlink():
+                continue
+            try:
+                if not child.is_dir():
+                    continue
+                is_job = bool(trial_dirs(child))
+            except OSError:
+                continue
+            if is_job:
+                name = child.name
+                if name in jobs:
+                    name = child.relative_to(root).as_posix().replace("/", "~")
+                jobs[name] = child
+            elif depth < MAX_JOB_DEPTH:
+                visit(child, depth + 1)
+
+    visit(root, 1)
+    return jobs
+
+
+def find_jobs_in(roots: Sequence[Path]) -> dict[str, Path]:
+    """`find_jobs` over several roots, in order. A name already taken by an earlier root gets
+    the root's name in front: `<root>~<job>`."""
+    jobs: dict[str, Path] = {}
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for name, job in find_jobs(root).items():
+            if name in jobs and jobs[name] != job:
+                name = f"{root.name}~{name}"
+            jobs.setdefault(name, job)
+    return jobs
 
 
 def _read_jsonl[M: BaseModel](path: Path, model: type[M]) -> list[M]:
@@ -215,17 +270,19 @@ def trial_summary(trial_dir: Path) -> dict[str, Any]:
         "checkpoints": len(_lines(checkpoints_dir / CHECKPOINT_RECORDS_FILENAME)),
         "timeouts": timeouts,
         "extras": (trial_dir / TRAJLAB_DIRNAME / CHANGES_FILENAME).is_file(),
+        "waypoint": has_record(trial_dir),
     }
 
 
 def job_summary(job_dir: Path) -> dict[str, int]:
     """A job's counts for the site's experiments page; reads only each trial's result.json."""
-    counts = {"trials": 0, "finished": 0, "passed": 0, "extras": 0, "captured": 0}
+    counts = {"trials": 0, "finished": 0, "passed": 0, "extras": 0, "captured": 0, "waypoint": 0}
     for trial in trial_dirs(job_dir):
         paths = TrialPaths(trial)
         calls = paths.agent_dir / CHECKPOINTS_DIRNAME / CALLS_FILENAME
         counts["trials"] += 1
         counts["extras"] += (trial / TRAJLAB_DIRNAME / CHANGES_FILENAME).is_file()
+        counts["waypoint"] += has_record(trial)
         counts["captured"] += calls.is_file() and calls.stat().st_size > 0
         if paths.result_path.is_file():
             counts["finished"] += 1
@@ -890,6 +947,56 @@ def full_transcript(trial_dir: Path, numbers: dict[str, int] | None = None) -> s
     return "\n".join(lines) + "\n"
 
 
+def _add_waypoint_save(
+    trial_dir: Path,
+    events: list[dict[str, Any]],
+    changes: dict[str, CallChanges],
+    offset: Offset,
+    waypoint_dirs: Sequence[Path] = (),
+) -> dict[str, Any] | None:
+    """A Waypoint save (ADR-0017) as one more stop at the end: its `CallChanges` are every file
+    the save holds against the start image. Returns the trace's `waypoint` facts, with the
+    changes under `_changes` for the caller; None when the trial names no save."""
+    try:
+        save = find_save(trial_dir, waypoint_dirs)
+    except SaveError as error:
+        return {"error": str(error), "call_id": None}
+    if save is None:
+        return None
+    call_id = f"{SAVE_CALL_PREFIX}{save.session}/{save.checkpoint}"
+    seq = max((c.call_seq for c in changes.values()), default=0) + 1
+    if not save.layers[0].is_dir():
+        return {
+            "error": f"the save's files are not on this server: {save.layers[0]}",
+            "call_id": None,
+            "session": save.session,
+            "checkpoint": save.checkpoint,
+        }
+    call, counts = save_changes(save, call_id, seq)
+    result = _read_json(TrialPaths(trial_dir).result_path)
+    verifier_started = _time((result.get("verifier") or {}).get("started_at"))
+    info = save_info(save, counts, verifier_started)
+    t = offset(save.saved_at)
+    last_t = max((e["t"] for e in events if e.get("t") is not None), default=None)
+    event = {
+        "kind": "stop",
+        "id": call_id,
+        "tool": "Stop",
+        "input": {},
+        "summary": f"Waypoint save '{save.checkpoint}': files at the end of the run",
+        "output": "",
+        "output_cut": False,
+        "exit_code": None,
+        "is_error": None,
+        "t": t if t is not None else last_t,
+        "step_id": None,
+        "key": f"waypoint {call_id}",
+        "waypoint": True,
+    }
+    events.append(event)  # after everything the agent did, whatever its clock says
+    return info | {"call_id": call_id, "_changes": call}
+
+
 def read_changes(trial_dir: Path) -> dict[str, CallChanges]:
     """A trial's `CallChanges` by `tool_call_id`, in call order. The first line per call: before
     ADR-0015's fixes of 2026-10-22, a call retried after a failed snapshot got a second, empty
@@ -900,9 +1007,14 @@ def read_changes(trial_dir: Path) -> dict[str, CallChanges]:
     return changes
 
 
-def build_trace(trial_dir: Path, changes: dict[str, CallChanges] | None = None) -> dict[str, Any]:
+def build_trace(
+    trial_dir: Path,
+    changes: dict[str, CallChanges] | None = None,
+    waypoint_dirs: Sequence[Path] = (),
+) -> dict[str, Any]:
     """Everything the site shows for one trial. `changes` is `read_changes(trial_dir)`, for a
-    caller that needs them too; without it they are read here."""
+    caller that needs them too; without it they are read here. `waypoint_dirs` are where to
+    look for a Waypoint session that is no longer where the trial recorded it."""
     paths = TrialPaths(trial_dir)
     checkpoints_dir = paths.agent_dir / CHECKPOINTS_DIRNAME
     extras_dir = trial_dir / TRAJLAB_DIRNAME
@@ -972,6 +1084,10 @@ def build_trace(trial_dir: Path, changes: dict[str, CallChanges] | None = None) 
             },
         )
 
+    waypoint = _add_waypoint_save(trial_dir, events, changes, offset, waypoint_dirs)
+    if waypoint is not None and waypoint.get("call_id"):
+        changes = {**changes, waypoint["call_id"]: waypoint.pop("_changes")}
+
     harness_ports = _add_capture_facts(
         events,
         record_of,
@@ -981,6 +1097,9 @@ def build_trace(trial_dir: Path, changes: dict[str, CallChanges] | None = None) 
         timed_out,
         captured,
     )
+    for event in events:
+        if event.get("waypoint"):
+            event["status"] = "waypoint_save"
     files, changed = _add_call_hints(events)
     _add_message_hints(events, changed)
     steps = _add_timing(events, trajectory, record_of, offset)
@@ -1015,6 +1134,7 @@ def build_trace(trial_dir: Path, changes: dict[str, CallChanges] | None = None) 
             "harness_ports": sorted(harness_ports),
             "counts": counts,
         },
+        "waypoint": waypoint,
         "events": events,
         "files": files,
         "steps": steps,

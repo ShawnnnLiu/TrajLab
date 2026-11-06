@@ -60,6 +60,8 @@ Progress is in `corpus/jobs/_repair-inputs/tb40-repair-wp1.status.json`. Each jo
 
 ## 4. Reading the results
 
+To read the trials and their saves call by call in a browser, see `docs/viewing-results.md` (`trajlab trace`).
+
 **First attempts and their saves:**
 
 ```bash

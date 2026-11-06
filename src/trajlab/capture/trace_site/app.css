@@ -779,3 +779,12 @@ dl.defs dd { margin: 2px 0 0; color: var(--text-2); font-size: 13px; }
   .pane { min-height: 260px; }
   .drawer { width: 100%; }
 }
+
+/* Attempts tab (view-attempts.js) */
+.pill.accent { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
+a.pill { text-decoration: none; }
+.attempts-page .card + .card { margin-top: 10px; }
+.attempts-page .fed h3 { font-size: 14px; }
+.attempts-page .fed pre.output { max-height: 420px; overflow: auto; white-space: pre-wrap; }
+.attempts-page .toolbar { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+.attempt-link { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }

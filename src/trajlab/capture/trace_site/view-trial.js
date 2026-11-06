@@ -5,6 +5,7 @@ import {
   stale, state, tabs, trialHref, viewRoot,
 } from "./core.js";
 import { isJudged, onLabelsChange, renderSaveStatus, restorePending } from "./labels.js";
+import { renderAttempts } from "./view-attempts.js";
 import { renderFiles } from "./view-files.js";
 import { renderReplay } from "./view-replay.js";
 import { renderTrace } from "./view-trace.js";
@@ -13,11 +14,16 @@ export async function showTrial(r, seq) {
   const loaded = state.trace && state.job === r.job && state.trialName === r.trial;
   if (!loaded) {
     const labelsUrl = `/api/labels/${enc(r.job)}/${enc(r.trial)}?labeler=${enc(state.labeler)}`;
-    const [trace, saved] = await Promise.all([api(`/api/trace/${enc(r.job)}/${enc(r.trial)}`), state.labeler ? api(labelsUrl) : Promise.resolve(null)]);
+    const [trace, saved, attempts] = await Promise.all([
+      api(`/api/trace/${enc(r.job)}/${enc(r.trial)}`),
+      state.labeler ? api(labelsUrl) : Promise.resolve(null),
+      api(`/api/attempts/${enc(r.job)}/${enc(r.trial)}`).catch(() => null),
+    ]);
     if (stale(seq)) return;
     state.job = r.job;
     state.trialName = r.trial;
     state.trace = trace;
+    state.attempts = attempts;
     state.events = trace.events;
     state.labels = null;
     state.labels = state.labeler ? restorePending(saved) : null;
@@ -48,7 +54,8 @@ export async function showTrial(r, seq) {
     renderTrialBar();
     if (state.onLabelsChangeTab) state.onLabelsChangeTab(key);
   });
-  if (r.tab === "replay") renderReplay(body, r.select);
+  if (r.tab === "attempts") renderAttempts(body);
+  else if (r.tab === "replay") renderReplay(body, r.select);
   else if (r.tab === "files") renderFiles(body, r.select);
   else renderTrace(body, r.select);
 }
@@ -116,6 +123,10 @@ export function renderTrialBar() {
     { key: "replay", text: "Replay", icon: "layout", href: trialHref(job, state.trialName, "replay") },
     { key: "files", text: "Files", icon: "folder", href: trialHref(job, state.trialName, "files"), count: Object.keys(state.trace.files).length },
   ];
+  const attempts = state.attempts;
+  if (attempts && (attempts.source || attempts.repairs.length || attempts.fed.length)) {
+    tabList.push({ key: "attempts", text: "Attempts", icon: "arrowRight", href: trialHref(job, state.trialName, "attempts"), count: attempts.repairs.length || undefined });
+  }
   put(
     bar,
     h(
@@ -129,13 +140,15 @@ export function renderTrialBar() {
         resultPill(trial.reward, trial.finished, trial.died),
         trial.exception ? h("span", { class: "pill bad" }, trial.exception) : null,
         !trial.finished && !trial.died ? h("span", { class: "pill warn" }, "not finished") : null,
+        attempts && attempts.role === "repair" ? h("a", { class: "pill accent", href: trialHref(job, state.trialName, "attempts"), title: "What this attempt was given, and the attempt it repairs" }, attempts.label) : null,
+        attempts && attempts.repairs.length ? h("a", { class: "pill", href: trialHref(job, state.trialName, "attempts") }, `repaired ${attempts.repairs.length}×`) : null,
       ),
       h(
         "div",
         { class: "trial-facts" },
         h("span", { class: "fact" }, icon("clock"), `${fmtMinutes(trial.minutes)} min`),
         h("span", { class: "fact" }, icon("terminal"), `${plural(capture.hooked_calls, "hooked call")}: ${callFacts.join(", ")}`),
-        h("span", { class: "fact" }, capture.extras ? "diffs + processes" : capture.captured ? "paths only" : "not captured"),
+        h("span", { class: "fact" }, capture.extras ? "diffs + processes" : capture.captured ? "paths only" : state.trace.waypoint ? "Waypoint save only" : "not captured"),
         timing && timing.cost_usd !== null && timing.cost_usd !== undefined ? h("span", { class: "fact" }, fmtUsd(timing.cost_usd)) : null,
         state.labels ? h("span", { class: "fact strong" }, `judged ${stats.judged} of ${stats.total} steps${state.labels.done ? " · done" : ""}`) : null,
         state.trace.source === "hook_files" ? h("span", { class: "pill warn" }, state.events.length ? "no trajectory yet: calls from the hook's files" : "no trajectory and no hook records") : null,

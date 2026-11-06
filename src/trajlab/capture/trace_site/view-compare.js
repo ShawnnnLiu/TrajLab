@@ -7,14 +7,19 @@ import {
 import { statusChip } from "./view-trace.js";
 
 export async function showCompare(r, seq) {
+  // Two jobs (`#/pair/...`): a first attempt and its repair live in different jobs.
+  const jobB = r.jobB || r.job;
+  const pair = jobB !== r.job;
   const [a, b, job] = await Promise.all([
     api(`/api/trace/${enc(r.job)}/${enc(r.a)}`),
-    api(`/api/trace/${enc(r.job)}/${enc(r.b)}`),
-    api(`/api/jobs/${enc(r.job)}`),
+    api(`/api/trace/${enc(jobB)}/${enc(r.b)}`),
+    pair ? Promise.resolve(null) : api(`/api/jobs/${enc(r.job)}`),
   ]);
   if (stale(seq)) return;
   setCrumbs([{ text: r.job, href: `#/job/${enc(r.job)}` }, { text: "compare" }]);
+  const sides = { a: r.job, b: jobB };
   const pick = (value, other, side) => {
+    if (pair) return h("a", { class: "mono small", href: trialHref(sides[side], value) }, `${sides[side]} / ${value}`);
     const select = h("select", { class: "input" }, job.trials.map((t) => h("option", { value: t.name }, t.name)));
     select.value = value;
     select.addEventListener("change", () => {
@@ -23,13 +28,14 @@ export async function showCompare(r, seq) {
     });
     return select;
   };
-  const swap = h("a", { class: "btn small", href: `#/compare/${enc(r.job)}/${enc(r.b)}/${enc(r.a)}`, title: "Swap sides" }, "⇄");
+  const swapHref = pair ? `#/pair/${enc(jobB)}/${enc(r.b)}/${enc(r.job)}/${enc(r.a)}` : `#/compare/${enc(r.job)}/${enc(r.b)}/${enc(r.a)}`;
+  const swap = h("a", { class: "btn small", href: swapHref, title: "Swap sides" }, "⇄");
   put(
     viewRoot("page wide"),
     h("div", { class: "page-head" }, h("h1", null, "Compare two trials"), h("div", { class: "toolbar" }, h("span", { class: "side-tag a" }, "A"), pick(r.a, r.b, "a"), swap, h("span", { class: "side-tag b" }, "B"), pick(r.b, r.a, "b"))),
-    summary(r, a, b),
+    summary(r, a, b, sides),
     h("div", { class: "grid-2" }, filesCompare(a, b), toolsCompare(a, b)),
-    h("div", { class: "grid-2 timelines" }, timeline(r.job, r.a, a, "a"), timeline(r.job, r.b, b, "b")),
+    h("div", { class: "grid-2 timelines" }, timeline(sides.a, r.a, a, "a"), timeline(sides.b, r.b, b, "b")),
   );
 }
 
@@ -51,7 +57,7 @@ function facts(trace) {
   };
 }
 
-function summary(r, a, b) {
+function summary(r, a, b, sides) {
   const fa = facts(a);
   const fb = facts(b);
   const row = (label, x, y, fmt = (v) => (v === null || v === undefined ? "–" : String(v))) => {
@@ -64,7 +70,7 @@ function summary(r, a, b) {
     h(
       "table",
       { class: "table compare-table" },
-      h("thead", null, h("tr", null, h("th"), h("th", null, h("span", { class: "side-tag a" }, "A"), h("a", { href: trialHref(r.job, r.a) }, r.a)), h("th", null, h("span", { class: "side-tag b" }, "B"), h("a", { href: trialHref(r.job, r.b) }, r.b)))),
+      h("thead", null, h("tr", null, h("th"), h("th", null, h("span", { class: "side-tag a" }, "A"), h("a", { href: trialHref(sides.a, r.a) }, r.a)), h("th", null, h("span", { class: "side-tag b" }, "B"), h("a", { href: trialHref(sides.b, r.b) }, r.b)))),
       h(
         "tbody",
         null,
@@ -133,7 +139,7 @@ function toolsCompare(a, b) {
 function timeline(job, name, trace, side) {
   const rows = trace.events.map((e) => {
     if (e.kind === "message" && e.text) return h("div", { class: "tl-row said" }, icon("message", "row-icon"), h("span", { class: "sum" }, e.text.split("\n")[0]));
-    if (e.kind === "stop") return h("a", { class: "tl-row", href: trialHref(job, name, "trace", e.id), target: "_blank", rel: "noopener" }, icon("stop", "row-icon"), h("span", { class: "num" }, "stop"), h("span", { class: "sum" }, "end of the agent's turn"), statusChip(e));
+    if (e.kind === "stop") return h("a", { class: "tl-row", href: trialHref(job, name, "trace", e.id), target: "_blank", rel: "noopener" }, icon("stop", "row-icon"), h("span", { class: "num" }, "stop"), h("span", { class: "sum" }, e.waypoint ? e.summary : "end of the agent's turn"), statusChip(e));
     if (e.kind !== "call") return null;
     return h(
       "a",
@@ -147,4 +153,3 @@ function timeline(job, name, trace, side) {
   });
   return h("section", { class: "card timeline-col" }, h("h3", null, h("span", { class: `side-tag ${side}` }, side.toUpperCase()), name, resultPill(trace.trial.reward, trace.trial.finished, trace.trial.died)), h("div", { class: "tl-list" }, rows));
 }
-
