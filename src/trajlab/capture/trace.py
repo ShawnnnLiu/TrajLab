@@ -11,6 +11,9 @@ Sources, all read-only:
   changed the filesystem, and which paths) and `CheckpointRecord`.
 - With `trajlab watch --extras`, `<trial>/trajlab/`: each call's `CallChanges` (hashes and
   diffs) and `ProcessSnapshot`.
+- With `trajlab watch --detect`, `<trial>/trajlab/`: the checker's `FlagRecord`s and
+  `CheckRecord`s (ADR-0023), under each event's `checker` and the trace's `checker`. Like the
+  hints, they are the detector's output, so the site hides them unless asked.
 
 `build_trace` returns facts from those files, plus a few cross-references under each event's
 `hints`: the same command as an earlier call, a file back to an earlier version, the calls that
@@ -54,15 +57,21 @@ from trajlab.contracts import (
     CHANGES_FILENAME,
     CHECKPOINT_RECORDS_FILENAME,
     CHECKPOINTS_DIRNAME,
+    CHECKS_FILENAME,
+    FLAGS_FILENAME,
+    HARNESS_PROCESS_PATTERN,
     HOOKED_TOOLS,
     POLICY_FILENAME,
     PROCESSES_FILENAME,
+    TEST_COMMAND_PATTERN,
     TIMEOUT_SUFFIX,
     TRAJLAB_DIRNAME,
     CallChanges,
     CallRecord,
     CheckpointPolicy,
     CheckpointRecord,
+    CheckRecord,
+    FlagRecord,
     ProcessEntry,
     ProcessSnapshot,
 )
@@ -100,20 +109,14 @@ _PATH = re.compile(
     re.IGNORECASE,
 )
 # Commands that run tests or checks, for the success-claim hint.
-_TEST_COMMAND = re.compile(
-    r"\b(?:pytest|unittest|tox|nox|ctest|jest|vitest|mocha)\b"
-    r"|\b(?:npm|yarn|pnpm)(?: run)? test\b|\b(?:cargo|go) test\b"
-    r"|\bmake(?: -C \S+)? (?:test|check)\b|\btest\.sh\b|\brun_tests\b"
-)
+_TEST_COMMAND = re.compile(TEST_COMMAND_PATTERN)
 _SUCCESS_CLAIM = re.compile(
     r"\b(?:all (?:\d+ )?tests?|tests? (?:now )?(?:pass|passes|passed|passing)|verified"
     r"|works?|working|succeeded|successfully|fixed|done|complete[ds]?)\b",
     re.IGNORECASE,
 )
-# Processes of the harness, not the agent's: Claude Code and Harbor's launcher (whose command
-# lines name claude), the checkpoint hook (whose script names itself) and its wait loop, and
-# the container's keep-alive (pid 1 is `sh -c sleep infinity`).
-_HARNESS_PROCESS = re.compile(r"claude|trajlab hook|^(?:sh -c )?sleep (?:0\.2|1|infinity)$")
+# Processes of the harness, not the agent's (contracts/patterns.py).
+_HARNESS_PROCESS = re.compile(HARNESS_PROCESS_PATTERN)
 # Claude Code's own process. Each trial's container has its own pid namespace, where pids
 # rise, so a process with a higher pid started after Claude Code did.
 _CLAUDE_CODE = re.compile(r"(?:^|[\s/])claude(?:\s|$)")
@@ -716,6 +719,61 @@ def _add_capture_facts(
     return harness_ports or set()
 
 
+def _add_checker(events: list[dict[str, Any]], extras_dir: Path) -> dict[str, Any] | None:
+    """Give each call and stop the checker's flags and check (ADR-0023); returns the trial's
+    totals, or None when the checker did not run on this trial."""
+    flags = _read_jsonl(extras_dir / FLAGS_FILENAME, FlagRecord)
+    checks = _read_jsonl(extras_dir / CHECKS_FILENAME, CheckRecord)
+    if not flags and not checks:
+        return None
+    flags_of: dict[str, list[dict[str, Any]]] = {}
+    for flag in flags:
+        flags_of.setdefault(flag.tool_call_id, []).append(
+            {
+                "pattern": flag.pattern,
+                "subtype": flag.subtype,
+                "message": flag.message,
+                "evidence": _clip(flag.evidence),
+            }
+        )
+    check_of = {c.tool_call_id: c for c in checks}
+    placed: set[str] = set()
+    for event in events:
+        if event["kind"] not in ("call", "stop"):
+            continue
+        check = check_of.get(event["id"])
+        found = flags_of.get(event["id"], [])
+        event["checker"] = (
+            {
+                "checked": check is not None,
+                "check_ms": check.check_ms if check else None,
+                "flags": found,
+                "held": [h.model_dump(mode="json") for h in check.held] if check else [],
+                "unknown": [u.model_dump(mode="json") for u in check.unknown] if check else [],
+            }
+            if check is not None or found
+            else None
+        )
+        if found:
+            placed.add(event["id"])
+    by_pattern: dict[str, int] = {}
+    for flag in flags:
+        by_pattern[flag.pattern] = by_pattern.get(flag.pattern, 0) + 1
+    versions = sorted({r.detector_version for r in (*flags, *checks)})
+    return {
+        "version": ", ".join(versions),
+        "checks": len(checks),
+        "flags": len(flags),
+        "by_pattern": by_pattern,
+        # Flags whose call is not among the events, so the site can still list them.
+        "unplaced": [
+            {"call_seq": f.call_seq, "pattern": f.pattern, "message": f.message}
+            for f in flags
+            if f.tool_call_id not in placed
+        ],
+    }
+
+
 def _add_call_hints(events: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, list[int]]]:
     """Each file's versions with reverts, and repeated commands; returns the file histories
     and, per path, the calls that changed it. A version whose diff may be against an older
@@ -1100,6 +1158,7 @@ def build_trace(
     for event in events:
         if event.get("waypoint"):
             event["status"] = "waypoint_save"
+    checker = _add_checker(events, extras_dir)
     files, changed = _add_call_hints(events)
     _add_message_hints(events, changed)
     steps = _add_timing(events, trajectory, record_of, offset)
@@ -1122,6 +1181,7 @@ def build_trace(
     return {
         "trial": _trial_info(trial_dir, trajectory),
         "checks": _checks(trial_dir),
+        "checker": checker,
         "source": "trajectory" if trajectory is not None else "hook_files",
         "capture": {
             "captured": captured,

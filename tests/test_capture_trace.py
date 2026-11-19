@@ -27,11 +27,15 @@ from trajlab.capture.trace import (
 from trajlab.contracts import (
     CALL_INPUT_SUFFIX,
     CHANGES_FILENAME,
+    CHECKS_FILENAME,
+    FLAGS_FILENAME,
     PROCESSES_FILENAME,
     TRAJLAB_DIRNAME,
     CallChanges,
     CallRecord,
+    CheckRecord,
     FileChange,
+    FlagRecord,
     ListeningPort,
     ProcessEntry,
     ProcessSnapshot,
@@ -583,3 +587,57 @@ def test_full_transcript_prints_multi_line_arguments_as_written(trial_copy: Path
     text = full_transcript(trial_copy)
 
     assert f"----- command -----\n{script}\n----- end of command -----\ntimeout: 60" in text
+
+
+def test_checker_flags_join_their_calls(trial_copy: Path) -> None:
+    five_call_trial(trial_copy)
+    assert build_trace(trial_copy)["checker"] is None
+
+    extras = trial_copy / TRAJLAB_DIRNAME
+    extras.mkdir(exist_ok=True)
+    checks = [
+        CheckRecord(
+            tool_call_id=f"c{n}",
+            call_seq=n,
+            event="tool_call",
+            check_ms=1.5,
+            flags=int(n == 2),
+            detector_version="checker-v0",
+            checked_at=T0 + timedelta(seconds=n),
+        )
+        for n in (1, 2)
+    ]
+    flags = [
+        FlagRecord(
+            tool_call_id=call_id,
+            call_seq=seq,
+            event="tool_call",
+            pattern="silent_no_write",
+            subtype="quiet",
+            evidence={"path": "/app/a.py"},
+            message="`/app/a.py` didn't change on this call.",
+            detector_version="checker-v0",
+            flagged_at=T0 + timedelta(seconds=seq),
+        )
+        for call_id, seq in (("c2", 2), ("gone", 9))
+    ]
+    (extras / CHECKS_FILENAME).write_text("".join(c.model_dump_json() + "\n" for c in checks))
+    (extras / FLAGS_FILENAME).write_text("".join(f.model_dump_json() + "\n" for f in flags))
+
+    trace = build_trace(trial_copy)
+    calls = calls_by_id(trace)
+
+    assert calls["c1"]["checker"]["checked"] and calls["c1"]["checker"]["flags"] == []
+    assert calls["c2"]["checker"]["flags"] == [
+        {
+            "pattern": "silent_no_write",
+            "subtype": "quiet",
+            "message": "`/app/a.py` didn't change on this call.",
+            "evidence": {"path": "/app/a.py"},
+        }
+    ]
+    assert calls["c3"]["checker"] is None
+    assert trace["checker"]["version"] == "checker-v0"
+    assert (trace["checker"]["checks"], trace["checker"]["flags"]) == (2, 2)
+    assert trace["checker"]["by_pattern"] == {"silent_no_write": 2}
+    assert [f["call_seq"] for f in trace["checker"]["unplaced"]] == [9]

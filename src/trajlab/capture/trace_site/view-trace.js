@@ -29,6 +29,11 @@ export function renderTrace(body, select) {
   scrollToSelected();
   state.keyHandler = traceKeys;
   state.onHints = () => renderDetail();
+  state.onChecker = () => {
+    renderStrip();
+    renderList();
+    renderDetail();
+  };
   state.onLabelsChangeTab = refreshMarks;
 }
 
@@ -44,12 +49,25 @@ function labelClass(id) {
 
 function cellClass(e, index) {
   const wrong = state.labels && state.labels.first_wrong_step === e.id ? " wrong" : "";
-  return `cell st-${e.status} ${labelClass(e.id)}${wrong}${index === state.selected ? " selected" : ""}`;
+  return `cell st-${e.status} ${labelClass(e.id)}${wrong}${flagsOf(e).length ? " flagged" : ""}${index === state.selected ? " selected" : ""}`;
 }
 
 function cellTitle(e) {
   const what = e.kind === "stop" ? "stop" : `#${e.n} ${e.tool}`;
-  return `${what} · ${e.status.replace("_", " ")} · ${verdictOf(e.id).text}`;
+  const flags = flagsOf(e).map((f) => f.pattern);
+  return `${what} · ${e.status.replace("_", " ")} · ${verdictOf(e.id).text}${flags.length ? ` · checker: ${flags.join(", ")}` : ""}`;
+}
+
+// The checker's flags on an event, when the Checker toggle is on (ADR-0023).
+const flagsOf = (e) => (state.checker && e && e.checker ? e.checker.flags : []);
+
+const flagName = (f) => (f.subtype ? `${f.pattern} · ${f.subtype}` : f.pattern);
+
+function flagChip(e) {
+  const flags = flagsOf(e);
+  if (!flags.length) return null;
+  const text = flags.length === 1 ? flags[0].pattern : `${flags.length} flags`;
+  return h("span", { class: "chip checker-flag", title: flags.map((f) => `${flagName(f)}: ${f.message}`).join("\n") }, `⚑ ${text}`);
 }
 
 function renderStrip() {
@@ -146,8 +164,8 @@ function labelChip(e) {
 function rowFor(e, index) {
   let cells;
   if (e.kind === "message" || e.kind === "user") cells = [icon("message", "row-icon"), h("span", { class: "num" }, e.kind === "user" ? "user" : "said"), h("span", { class: "sum said-sum" }, e.text || "(thinking only)"), h("span")];
-  else if (e.kind === "stop") cells = [icon("stop", "row-icon"), h("span", { class: "num" }, "stop"), h("span", { class: "sum strong" }, e.waypoint ? e.summary : "End of the agent's turn"), h("span", { class: "marks" }, statusChip(e), labelChip(e))];
-  else cells = [toolIcon(e.tool), h("span", { class: "num" }, `#${e.n}`), h("span", { class: "sum" }, h("span", { class: "tool" }, e.tool), " ", e.summary), h("span", { class: "marks" }, e.exit_code ? h("span", { class: "chip st-timeout", title: `exit ${e.exit_code}` }, `exit ${e.exit_code}`) : null, statusChip(e), labelChip(e))];
+  else if (e.kind === "stop") cells = [icon("stop", "row-icon"), h("span", { class: "num" }, "stop"), h("span", { class: "sum strong" }, e.waypoint ? e.summary : "End of the agent's turn"), h("span", { class: "marks" }, flagChip(e), statusChip(e), labelChip(e))];
+  else cells = [toolIcon(e.tool), h("span", { class: "num" }, `#${e.n}`), h("span", { class: "sum" }, h("span", { class: "tool" }, e.tool), " ", e.summary), h("span", { class: "marks" }, e.exit_code ? h("span", { class: "chip st-timeout", title: `exit ${e.exit_code}` }, `exit ${e.exit_code}`) : null, flagChip(e), statusChip(e), labelChip(e))];
   const classes = ["row", `kind-${e.kind}`, e.kind === "call" && !e.hooked ? "not-hooked" : "", index === state.selected ? "selected" : ""];
   return h("div", { class: classes.join(" "), onclick: () => select(index) }, cells);
 }
@@ -447,6 +465,44 @@ function callHints(e) {
   return items.length ? h("div", { class: "hint" }, h("strong", null, "Hints"), h("ul", null, items)) : null;
 }
 
+function checkerView(e) {
+  if (!state.checker) return null;
+  const c = e.checker;
+  if (!c) return state.trace.checker ? h("div", { class: "checker-box" }, h("strong", null, "Checker"), note("Not checked: the checker has no record of this call.")) : null;
+  const flags = c.flags.map((f) =>
+    h("li", null, h("span", { class: "chip checker-flag" }, flagName(f)), " ", f.message,
+      h("details", { class: "small" }, h("summary", { class: "muted" }, "evidence"), h("pre", { class: "output small" }, JSON.stringify(f.evidence, null, 2)))),
+  );
+  const extra = [];
+  for (const u of c.unknown) extra.push(h("li", { class: "muted" }, `undecided ${u.check}: ${u.reason}`, u.path ? [" (", h("code", null, u.path), ")"] : null));
+  for (const w of c.held) extra.push(h("li", { class: "muted" }, "held: ", h("code", null, w.path), ` (background pid ${w.pid})`));
+  return h(
+    "div",
+    { class: "checker-box" },
+    h("strong", null, "Checker"),
+    flags.length ? h("ul", null, flags) : h("p", { class: "muted small" }, c.checked ? `Checked, no flags${c.check_ms !== null ? ` (${c.check_ms} ms)` : ""}.` : "Not checked."),
+    extra.length ? h("ul", { class: "small" }, extra) : null,
+  );
+}
+
+function checkerCard() {
+  const c = state.trace.checker;
+  if (!state.checker) return null;
+  if (!c) return h("div", { class: "card" }, h("h3", null, "Checker"), note("The checker did not run on this trial (no flags.jsonl or checks.jsonl)."));
+  const flagged = state.events.filter((e) => flagsOf(e).length);
+  return h(
+    "div",
+    { class: "card" },
+    h("h3", null, "Checker"),
+    h("p", { class: "muted small" }, `${c.version}: ${plural(c.checks, "check")}, ${plural(c.flags, "flag")}.`),
+    flagged.length
+      ? h("ul", { class: "checker-list" }, flagged.flatMap((e) => flagsOf(e).map((f) =>
+          h("li", null, h("button", { class: "btn-link", onclick: () => select(state.events.indexOf(e)) }, e.kind === "stop" ? "stop" : `#${e.n}`), " ", h("span", { class: "chip checker-flag" }, flagName(f)), " ", f.message))))
+      : null,
+    c.unplaced.length ? h("ul", { class: "checker-list muted" }, c.unplaced.map((f) => h("li", null, `call_seq ${f.call_seq} (not in the trace): ${f.pattern}: ${f.message}`))) : null,
+  );
+}
+
 function messageHints(e) {
   if (!state.hints || !e.hints) return null;
   const items = [];
@@ -522,7 +578,7 @@ function callDetail(e, index) {
     ),
   ];
   if (e.kind === "call") agent.push(section("Ran", inputView(e)), section("Saw", outputView(e)));
-  const env = [section("What changed", changesView(e)), timingView(e), processesView(e.processes), callHints(e)];
+  const env = [checkerView(e), section("What changed", changesView(e)), timingView(e), processesView(e.processes), callHints(e)];
   return [
     callHeader(e),
     h("div", { class: "cols" }, h("div", { class: "col card agent" }, h("div", { class: "col-title" }, "Agent: said, ran, saw"), agent), h("div", { class: "col card env" }, h("div", { class: "col-title" }, "Environment: what actually changed"), env)),
@@ -583,6 +639,7 @@ function trialDetail() {
       h("div", { class: "card" }, h("h3", null, "Tokens and cost"), timing && timing.prompt_tokens !== null ? h("dl", { class: "facts" }, fact("Input", fmtTokens(timing.prompt_tokens)), fact("Cached", fmtTokens(timing.cached_tokens)), fact("Output", fmtTokens(timing.completion_tokens)), fact("Cost (API prices)", fmtUsd(timing.cost_usd))) : note("No token counts in the trajectory.")),
       h("div", { class: "card" }, h("h3", null, "Capture"), h("dl", { class: "facts" }, fact("Hooked calls", String(capture.hooked_calls)), fact("Checkpoints", String(capture.checkpoints)), fact("Timeouts", String(capture.timeouts)), fact("Records", capture.extras ? "diffs and processes" : capture.captured ? "changed paths" : "none"), fact("Gate", capture.policy ? `${capture.policy.gate}, every ${capture.policy.every}` : "–"), fact("Harness ports", capture.harness_ports.length ? capture.harness_ports.join(", ") : "–"), state.trace.waypoint ? fact("Waypoint save", state.trace.waypoint.error ? "unreadable" : `${state.trace.waypoint.checkpoint} · ${state.trace.waypoint.counts.paths} paths`) : null)),
     ),
+    checkerCard(),
     trial.exception_message ? section("Exception", h("pre", { class: "output" }, trial.exception_message)) : null,
     trial.instruction ? section("Task instruction", h("details", { class: "card" }, h("summary", null, "Show the task instruction"), markdown(trial.instruction))) : null,
     !state.events.length ? note("No trajectory and no hook records: this trial did not get far.") : null,

@@ -453,6 +453,11 @@ ul.procs li.del code { color: var(--bad); }
 details.running { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
 .hint { margin-top: 12px; border: 1px dashed var(--warn-line); background: var(--warn-soft); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; }
 .hint ul { margin: 4px 0 0; padding-left: 18px; }
+.checker-box { margin-bottom: 12px; border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; }
+.checker-box ul, .checker-list { margin: 4px 0 0; padding-left: 18px; }
+.checker-list li { margin: 4px 0; }
+.chip.checker-flag { background: var(--accent); }
+.cell.flagged::before { content: ""; position: absolute; left: 50%; top: -9px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--accent); }
 .hint.inline { display: inline-block; margin: 0; padding: 1px 8px; font-size: 12px; }
 
 .said-wrap + .said-wrap { margin-top: 10px; }

@@ -176,6 +176,7 @@ export const state = {
   guideOpen: false,
   labeler: storageGet("trajlab.labeler") || "",
   hints: false,
+  checker: false,
   theme: storageGet("trajlab.theme") || "system",
   route: null,
   job: null,
