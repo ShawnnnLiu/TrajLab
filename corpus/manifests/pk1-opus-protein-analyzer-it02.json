@@ -1,0 +1,76 @@
+{
+  "corpus_id": "pk1-opus-protein-analyzer-it02",
+  "created_at": "2026-11-19T12:11:41.670289Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "24bea9d7c1ef31a18f6100410fb36b4c04245b63",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk1/configs/pk1-opus-protein-analyzer-it02.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-opus-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json",
+    "prompt_template_path": "/srv/trajlab/jobs/_passk-pk1/opus-protein-analyzer/it02/prompt-template.j2"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/protein-autointerp-disulfide",
+      "digest": "sha256:6b70d5b8b2ed87b10cd58461c58981d4296f504eda0869c63cd6b0fb2b9edfb9"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk1-opus-protein-analyzer-it02",
+      "job_id": "55a6e4cc-82e7-47a8-b8f4-971000f19908",
+      "job_config": {
+        "job_name": "pk1-opus-protein-analyzer-it02",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk1/opus-protein-analyzer/it02/changed.tar.gz",
+            "context_dir": "/srv/trajlab/jobs/_passk-pk1/opus-protein-analyzer/it01/previous"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-opus-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json",
+              "prompt_template_path": "/srv/trajlab/jobs/_passk-pk1/opus-protein-analyzer/it02/prompt-template.j2"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/protein-autointerp-disulfide"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "f2a4a23c-0285-4a69-a433-cbcc9241e888",
+          "trial_name": "protein-autointerp-disulfide__iqxn6y4",
+          "task_name": "terminal-bench/protein-autointerp-disulfide",
+          "job_id": "55a6e4cc-82e7-47a8-b8f4-971000f19908",
+          "job_dir": "pk1-opus-protein-analyzer-it02",
+          "claude_session_id": "9d0d4bbe-6682-4db0-ae9c-d82bd19910a0"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
