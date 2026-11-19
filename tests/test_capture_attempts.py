@@ -132,6 +132,31 @@ def test_a_dean_passk_iteration_is_linked_by_the_save_it_was_given(tmp_path: Pat
     assert given["facts"]["to"] == "/context/previous"
 
 
+def test_a_passk_run_copied_from_another_machine_is_still_linked(tmp_path: Path) -> None:
+    root = tmp_path / "out"
+    first = runner_run(root / "iter-01", "r", {})
+    (first / "waypoint-session.json").write_text(
+        json.dumps({"session_id": "s1", "state_dir": "/x"})
+    )
+    upper = "/x/sessions/s1/checkpoints/post-trial/upper"
+    files = [{"path": upper, "dest": "/context/previous"}]
+    second = runner_run(
+        root / "iter-02", "r", {"context": "Previous files.", "context_files": files}
+    )
+    # As recorded on the machine that ran it: the same layout under another, absent root.
+    results = root / "iter-02" / "r" / "results.json"
+    data = json.loads(results.read_text())
+    away = Path("/nonexistent/wp/out") / second.relative_to(root)
+    data["trials"][0]["trial_dir"] = str(away)
+    results.write_text(json.dumps(data))
+
+    info = attempt_info(second, index_of(root))
+
+    assert info["label"] == "pass@k iteration 2"
+    assert info["source"]["path"] == str(first.resolve())
+    assert info["fed"][0]["text"] == "Previous files."
+
+
 def test_the_site_serves_attempts(tmp_path: Path) -> None:
     jobs = tmp_path / "jobs"
     repair = trajlab_repair(jobs, "fresh")

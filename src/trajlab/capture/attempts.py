@@ -264,8 +264,15 @@ def _trajlab_fed(trial: Path, inputs: Path, source: RepairSource) -> dict[str, A
 
 
 def _runner_record(trial: Path, cache: dict[Path, Any]) -> tuple[dict[str, Any], Path] | None:
-    """The trial's record in the nearest runner `results.json` above it, and that file."""
+    """The trial's record in the nearest runner `results.json` above it, and that file.
+
+    A record names its trial by the absolute path on the machine that ran it. Results copied
+    to another machine (an S3 archive unpacked elsewhere) keep the layout under the run's
+    output dir, so when that path is not here, the job and trial dir names match instead:
+    Harbor's trial names carry a random suffix, and the nearest results.json is searched first.
+    """
     target = _resolved(trial)
+    names = (trial.parent.name, trial.name)
     for directory in list(trial.parents)[:RECORD_DEPTH]:
         path = directory / RESULTS_FILENAME
         if path not in cache:
@@ -273,10 +280,17 @@ def _runner_record(trial: Path, cache: dict[Path, Any]) -> tuple[dict[str, Any],
         data = cache[path]
         if not isinstance(data, dict) or not isinstance(data.get("trials"), list):
             continue
+        by_name = None
         for record in data["trials"]:
             if isinstance(record, dict) and record.get("trial_dir"):
-                if _resolved(record["trial_dir"]) == target:
+                recorded = Path(record["trial_dir"])
+                if _resolved(recorded) == target:
                     return record, path
+                if by_name is None and (recorded.parent.name, recorded.name) == names:
+                    if not recorded.exists():
+                        by_name = record
+        if by_name is not None:
+            return by_name, path
     return None
 
 
