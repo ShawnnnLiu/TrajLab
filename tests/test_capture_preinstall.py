@@ -310,6 +310,27 @@ def test_agent_spec_accepts_claude_code_subclass_by_import_path() -> None:
     assert (spec.name, spec.version) == ("claude-code", VERSION)
 
 
+def test_agent_spec_takes_the_passk_pin_only_on_the_passk_environment() -> None:
+    from trajlab.capture.pins import PASSK_CLAUDE_CODE_VERSION, PASSK_ENVIRONMENT
+
+    def config(version: str, environment: str | None) -> TrialConfig:
+        return TrialConfig.model_validate(
+            {
+                "task": {"name": "org/t", "ref": "latest"},
+                "agent": {"name": "claude-code", "kwargs": {"version": version}},
+                "environment": {"import_path": environment} if environment else {},
+            }
+        )
+
+    assert agent_spec(config(PASSK_CLAUDE_CODE_VERSION, PASSK_ENVIRONMENT)).version == (
+        PASSK_CLAUDE_CODE_VERSION
+    )
+    with pytest.raises(PreinstallError, match="pass@k"):
+        agent_spec(config(VERSION, PASSK_ENVIRONMENT))
+    with pytest.raises(PreinstallError, match="ADR-0009"):
+        agent_spec(config(PASSK_CLAUDE_CODE_VERSION, None))
+
+
 @pytest.mark.parametrize(
     ("compose", "conflict"),
     [

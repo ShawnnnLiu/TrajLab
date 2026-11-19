@@ -36,7 +36,11 @@ from harbor.models.task.paths import TaskPaths
 from harbor.models.trial.config import TrialConfig
 from harbor.utils.import_path import import_symbol
 
-from trajlab.capture.pins import CLAUDE_CODE_VERSION
+from trajlab.capture.pins import (
+    CLAUDE_CODE_VERSION,
+    PASSK_CLAUDE_CODE_VERSION,
+    PASSK_ENVIRONMENT,
+)
 from trajlab.contracts import PREINSTALL_RECORD_FILENAME, PreinstallRecord
 
 logger = logging.getLogger(__name__)
@@ -144,10 +148,13 @@ def agent_spec(config: TrialConfig) -> AgentSpec:
         raise PreinstallError(
             "pre-install needs a pinned agent version: set agents[0].kwargs.version"
         )
-    if version != CLAUDE_CODE_VERSION:
+    # Pass@k jobs have their own pin (ADR-0025); every other trial is on CLAUDE_CODE_VERSION.
+    passk = config.environment.import_path == PASSK_ENVIRONMENT
+    pinned = PASSK_CLAUDE_CODE_VERSION if passk else CLAUDE_CODE_VERSION
+    if version != pinned:
         raise PreinstallError(
-            f"agent version {version!r} is not the pinned Claude Code {CLAUDE_CODE_VERSION} "
-            "(trajlab.capture.pins, ADR-0009)"
+            f"agent version {version!r} is not the pinned Claude Code {pinned} "
+            + ("(pass@k, ADR-0025)" if passk else "(trajlab.capture.pins, ADR-0009)")
         )
     return AgentSpec(agent_class=agent_class, name=agent_class.name(), version=version)
 
