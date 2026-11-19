@@ -29,7 +29,11 @@ from trajlab.capture.corpus import (
     repo_state,
     write_manifest,
 )
-from trajlab.capture.pins import CLAUDE_CODE_VERSION
+from trajlab.capture.pins import (
+    CLAUDE_CODE_VERSION,
+    PASSK_CLAUDE_CODE_VERSION,
+    PASSK_ENVIRONMENT,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -87,15 +91,23 @@ def is_claude_code(name: str | None, import_path: str | None) -> bool:
 
 
 def check_version_pins(config: JobConfig) -> None:
-    """Refuse a Claude Code agent not pinned to the project's version (ADR-0009)."""
+    """Refuse a Claude Code agent not pinned to the project's version (ADR-0009). Jobs on the
+    pass@k environment are pinned to PASSK_CLAUDE_CODE_VERSION instead (ADR-0025)."""
+    passk = config.environment.import_path == PASSK_ENVIRONMENT
+    pinned = PASSK_CLAUDE_CODE_VERSION if passk else CLAUDE_CODE_VERSION
     for agent in config.agents:
         if not is_claude_code(agent.name, agent.import_path):
             continue
         version = agent.kwargs.get("version")
-        if version != CLAUDE_CODE_VERSION:
+        if version != pinned:
             raise RunRefusedError(
-                f"agent {agent.name or agent.import_path} has version {version!r}; every trajlab "
-                f"run pins Claude Code {CLAUDE_CODE_VERSION} (trajlab.capture.pins, ADR-0009)"
+                f"agent {agent.name or agent.import_path} has version {version!r}; "
+                + (
+                    f"pass@k jobs pin Claude Code {pinned} (ADR-0025)"
+                    if passk
+                    else f"every trajlab run pins Claude Code {pinned} "
+                    "(trajlab.capture.pins, ADR-0009)"
+                )
             )
 
 

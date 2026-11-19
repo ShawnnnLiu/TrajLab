@@ -54,7 +54,10 @@ from dotenv import dotenv_values
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from trajlab.capture.pins import CLAUDE_CODE_MAX_OUTPUT_TOKENS, CLAUDE_CODE_VERSION  # noqa: E402
+from trajlab.capture.pins import (  # noqa: E402
+    CLAUDE_CODE_MAX_OUTPUT_TOKENS,
+    PASSK_CLAUDE_CODE_VERSION,
+)
 from trajlab.capture.repair_launcher import commit_new_manifests  # noqa: E402
 from trajlab.checkpoint.watcher import watcher_running  # noqa: E402
 
@@ -226,7 +229,7 @@ class Experiment:
 
     def config(self, chain: Chain, attempt: int, template: Path | None, given: Path | None) -> Path:
         kwargs: dict[str, Any] = {
-            "version": CLAUDE_CODE_VERSION,
+            "version": PASSK_CLAUDE_CODE_VERSION,
             "config": "configs/claude-code/settings.hooks.json",
         }
         if template is not None:

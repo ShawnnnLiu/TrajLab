@@ -263,6 +263,32 @@ def test_committed_job_configs_use_the_pin() -> None:
         check_version_pins(JobConfig.model_validate_json(path.read_text()))
 
 
+def test_only_passk_jobs_take_the_passk_pin() -> None:
+    from harbor.models.job.config import JobConfig
+
+    from trajlab.capture.harbor_runner import check_version_pins
+    from trajlab.capture.pins import (
+        CLAUDE_CODE_VERSION,
+        PASSK_CLAUDE_CODE_VERSION,
+        PASSK_ENVIRONMENT,
+    )
+
+    def config(version: str, environment: str | None) -> JobConfig:
+        data = {
+            "job_name": "j",
+            "agents": [{"name": "claude-code", "kwargs": {"version": version}}],
+            "environment": {"import_path": environment} if environment else {},
+        }
+        return JobConfig.model_validate(data)
+
+    check_version_pins(config(PASSK_CLAUDE_CODE_VERSION, PASSK_ENVIRONMENT))
+    check_version_pins(config(CLAUDE_CODE_VERSION, None))
+    with pytest.raises(RunRefusedError, match="pass@k jobs pin"):
+        check_version_pins(config(CLAUDE_CODE_VERSION, PASSK_ENVIRONMENT))
+    with pytest.raises(RunRefusedError, match="every trajlab run pins"):
+        check_version_pins(config(PASSK_CLAUDE_CODE_VERSION, None))
+
+
 def test_config_behind_a_symlink_counts_as_inside_the_repo(repo: Path, tmp_path: Path) -> None:
     # corpus/jobs links to shared storage outside the repo; repair configs live under it.
     shared = tmp_path / "shared"

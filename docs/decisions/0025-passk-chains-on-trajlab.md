@@ -59,7 +59,7 @@ New corpus ids: one per attempt, `<exp>-<model>-<task>-<option>-itNN`.
 - **Per-call capture**, the reason for this ADR. It slows each call by about the time of a `docker commit`.
 - **Docker, not Waypoint:** the save has no running programs (`criu/`). Dean's analyzer prompt still mentions `criu/` ("ignore it").
 - **GPT-6 Astra runs under Claude Code**, not Codex. Its rows are not comparable to Dean's Astra runs.
-- **Claude Code version:** TrajLab's pinned version (`CLAUDE_CODE_VERSION`), not Dean's 2.1.318.
+- **Claude Code version:** 2.1.318, Dean's, pinned for these jobs only (`PASSK_CLAUDE_CODE_VERSION`). `trajlab run` takes it only for jobs on `PassKPreinstalledEnvironment`; every other run stays on `CLAUDE_CODE_VERSION` (2.1.278, ADR-0009). 2.1.278 cannot run Opus 5.5 through OpenRouter: the hello-world test of 2026-11-19 got "API Error: 400 Claude Code 2.1.278 does not support this model; version 2.1.280 or newer is required".
 - **Fewer attempts:** 5 per chain, not 50 or 100.
 
 ## Disk
