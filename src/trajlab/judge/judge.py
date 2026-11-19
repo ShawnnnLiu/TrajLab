@@ -193,6 +193,50 @@ def anthropic_asker(client: Any = None) -> AskModel:
     return ask
 
 
+def openai_asker(client: Any = None) -> AskModel:
+    """Ask an OpenAI model through the OpenAI SDK's Responses API, with the same structured
+    output. Credentials come from `OPENAI_API_KEY`. The cost is left unknown (None): this
+    module holds no OpenAI prices; the token counts are logged."""
+    import openai
+
+    client = client or openai.OpenAI()
+
+    def ask(
+        model: str, system: str, prompt: str
+    ) -> tuple[ModelAnswer | None, float | None, str | None]:
+        try:
+            response = client.responses.parse(
+                model=model,
+                instructions=system,
+                input=prompt,
+                text_format=ModelAnswer,
+                max_output_tokens=MAX_TOKENS,
+            )
+        except openai.RateLimitError as error:
+            return None, None, f"rate limited: {error.message}"
+        except openai.APIStatusError as error:
+            return None, None, f"API error {error.status_code}: {error.message}"
+        except openai.APIConnectionError as error:
+            return None, None, f"connection error: {error}"
+        if response.usage is not None:
+            logger.info(
+                "%s: %d tokens in, %d out",
+                model,
+                response.usage.input_tokens,
+                response.usage.output_tokens,
+            )
+        if response.status != "completed" or response.output_parsed is None:
+            reason = response.incomplete_details.reason if response.incomplete_details else None
+            return None, None, f"no answer (status {response.status}, {reason})"
+        return response.output_parsed, None, None
+
+    return ask
+
+
+PROVIDERS = {"anthropic": anthropic_asker, "openai": openai_asker}
+DEFAULT_MODELS = {"anthropic": DEFAULT_MODEL, "openai": "gpt-6.2-sol"}
+
+
 @dataclass
 class JudgeReport:
     verdicts: list[JudgeVerdict]

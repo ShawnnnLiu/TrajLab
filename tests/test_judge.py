@@ -124,3 +124,47 @@ def test_the_prompt_names_each_evidence_section() -> None:
     for header in ("== source ==", "== command ==", "== output ==", "== later:2 (Bash) =="):
         assert header in prompt
     assert "/app/out.json: in the save's changed files" in prompt
+
+
+class _FakeResponses:
+    def __init__(self, response):
+        self.response = response
+        self.kwargs: dict = {}
+
+    def parse(self, **kwargs):
+        self.kwargs = kwargs
+        return self.response
+
+
+class _FakeOpenAI:
+    def __init__(self, response):
+        self.responses = _FakeResponses(response)
+
+
+def test_the_openai_backend_reads_the_parsed_answer() -> None:
+    from types import SimpleNamespace
+
+    from trajlab.judge.judge import openai_asker
+
+    usage = SimpleNamespace(input_tokens=900, output_tokens=120)
+    done = SimpleNamespace(
+        status="completed", output_parsed=GOOD, usage=usage, incomplete_details=None
+    )
+    client = _FakeOpenAI(done)
+
+    report = judge_runs([run()], ask=openai_asker(client), model="gpt-6.2-sol", now=lambda: NOW)
+
+    sent = client.responses.kwargs
+    assert sent["model"] == "gpt-6.2-sol" and sent["text_format"] is ModelAnswer
+    assert "== output ==" in sent["input"]
+    verdict = report.verdicts[0]
+    assert (verdict.verdict, verdict.model, verdict.cost_usd) == ("produced", "gpt-6.2-sol", None)
+
+    cut = SimpleNamespace(
+        status="incomplete",
+        output_parsed=None,
+        usage=usage,
+        incomplete_details=SimpleNamespace(reason="max_output_tokens"),
+    )
+    failed = judge_runs([run()], ask=openai_asker(_FakeOpenAI(cut)), model="gpt-6.2-sol")
+    assert failed.errors == 1 and failed.verdicts == []

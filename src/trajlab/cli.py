@@ -990,13 +990,23 @@ def analyze(
     judge: Annotated[
         bool, typer.Option(help="Ask the judge model about script runs the rules cannot settle.")
     ] = False,
-    model: Annotated[str, typer.Option(help="The judge's model.")] = "claude-haiku-5-5",
+    provider: Annotated[
+        str, typer.Option(help="The judge model's provider: anthropic or openai.")
+    ] = "anthropic",
+    model: Annotated[
+        str | None,
+        typer.Option(
+            help="The judge's model. Default: claude-haiku-5-5, or gpt-6.2-sol for openai."
+        ),
+    ] = None,
     max_judge_calls: Annotated[
         int, typer.Option(min=0, help="At most this many model calls in this run.")
     ] = 100,
     env_file: Annotated[
         Path | None,
-        typer.Option(help="Read ANTHROPIC_API_KEY from this file. Default: .env if it exists."),
+        typer.Option(
+            help="Read the provider's API key from this file. Default: .env if it exists."
+        ),
     ] = None,
 ) -> None:
     """Check trials that have no capture records (ADR-0024): replay the checker from each
@@ -1023,17 +1033,25 @@ def analyze(
         VERDICTS_FILENAME,
         JudgeVerdict,
     )
-    from trajlab.judge.judge import anthropic_asker, judge_runs
+    from trajlab.judge.judge import DEFAULT_MODELS, PROVIDERS, judge_runs
 
+    if provider not in PROVIDERS:
+        typer.echo(f"trajlab analyze: --provider must be one of {', '.join(PROVIDERS)}", err=True)
+        raise typer.Exit(code=1)
+    model = model or DEFAULT_MODELS[provider]
     search = list(waypoint_state or [])
     ask = None
     if judge:
+        key_name = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"}[provider]
         env = env_file or (DEFAULT_ENV_FILE if DEFAULT_ENV_FILE.is_file() else None)
-        if env is not None and "ANTHROPIC_API_KEY" not in os.environ:
-            key = (resume_env(env) or {}).get("ANTHROPIC_API_KEY")
+        if env is not None and key_name not in os.environ:
+            key = (resume_env(env) or {}).get(key_name)
             if key:
-                os.environ["ANTHROPIC_API_KEY"] = key
-        ask = anthropic_asker()
+                os.environ[key_name] = key
+        if not os.environ.get(key_name):
+            typer.echo(f"trajlab analyze: --judge needs {key_name} (env or --env-file)", err=True)
+            raise typer.Exit(code=1)
+        ask = PROVIDERS[provider]()
     totals: Counter[str] = Counter()
     budget = max_judge_calls
     for job in find_jobs_in(roots).values():
@@ -1084,7 +1102,7 @@ def analyze(
                         "waypoint_save": stop_id if save else None,
                         "save_files_read": upper is not None,
                         "cant_run": CANT_RUN,
-                        "judge_model": model if judge else None,
+                        "judge_model": f"{provider}:{model}" if judge else None,
                         "analyzed_at": datetime.now(UTC).isoformat(),
                     },
                     indent=2,

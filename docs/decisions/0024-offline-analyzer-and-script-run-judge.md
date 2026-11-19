@@ -8,7 +8,7 @@ Builds on ADR-0023 (checker v0) and ADR-0017 (Waypoint saves); changes nothing a
 
 - **What:** `trajlab analyze <roots>` checks trials that were run without TrajLab's hook and watcher, such as the Waypoint runner's pass@k runs in `s3://waypoint-trials-…`. It has two stages:
   1. **Deterministic:** replay checker v0 from the trial's Claude Code session file, and list every *script run*: a call that runs a program the agent wrote.
-  2. **Judge, opt-in (`--judge`):** for each script run that no rule settles, a small model (Claude Haiku 5.5 by default) says whether the program made what it was meant to, with an exact quote from the evidence.
+  2. **Judge, opt-in (`--judge`):** for each script run that no rule settles, a model says (`--provider anthropic`: `claude-haiku-5-5`, the default; `--provider openai`: `gpt-6.2-sol`) whether the program made what it was meant to, with an exact quote from the evidence.
 - **Where it writes:** under `<trial>/trajlab/`, beside Harbor's files: `flags.jsonl`, `checks.jsonl` (checker v0's formats), `script_runs.jsonl`, `verdicts.jsonl` and `analyzer.json`.
 - **Where it shows:** `trajlab trace`, behind the existing Checker toggle (off by default, ADR-0015 §8). Each script run gets a chip on its row and a box in the call's detail. The trial page has a Script runs card.
 - **No capture changes:** the hook, watcher, gate, backend and postprocess are untouched. No new `corpus_id`.
@@ -72,8 +72,10 @@ Builds on ADR-0023 (checker v0) and ADR-0017 (Waypoint saves); changes nothing a
   - Verdicts are cached by the SHA-256 of model, system prompt and prompt, so a re-run judges only new or changed runs.
   - `--max-judge-calls` (default 100) caps model calls per run of the command.
   - The cost of each verdict is recorded and summed on the trial page.
-- **Credentials:** `ANTHROPIC_API_KEY`, from the environment or `.env` (CLAUDE.md: keys only in `.env`). The Claude Code subscription token is not used.
-- **Imports:** `judge/` imports only `contracts/` and `anthropic`; it reads `ScriptRun`s and knows nothing of the session file.
+- **Providers:** `--provider anthropic` calls `client.messages.parse` (Anthropic SDK); `--provider openai` calls `client.responses.parse` with `text_format=ModelAnswer` (OpenAI SDK, Responses API). Same prompt, same `ModelAnswer` schema, same quote check. `--model` overrides the default per provider.
+- **Credentials:** `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`, from the environment or `--env-file` (default `.env`; CLAUDE.md: keys only in `.env`). The Claude Code subscription token is not used.
+- **Cost:** recorded per verdict for Anthropic models from the prices above; left empty for OpenAI models, whose prices this module does not hold (token counts are logged).
+- **Imports:** `judge/` imports only `contracts/`, `anthropic` and `openai`; it reads `ScriptRun`s and knows nothing of the session file.
 
 ### 3. Contracts and files
 
