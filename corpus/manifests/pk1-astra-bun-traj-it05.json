@@ -1,0 +1,76 @@
+{
+  "corpus_id": "pk1-astra-bun-traj-it05",
+  "created_at": "2026-11-19T10:04:08.867998Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "1d64cacd55af40667f1328db7c7ed7fd6821d9dc",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk1/configs/pk1-astra-bun-traj-it05.json",
+  "agent_name": "claude-code",
+  "model_name": "openai/gpt-6-astra",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json",
+    "prompt_template_path": "/srv/trajlab/jobs/_passk-pk1/astra-bun-traj/it05/prompt-template.j2"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/bun-sourcemap-leak",
+      "digest": "sha256:e55ae542f338f50f4468d940c7d7c93a45d34fd418dc6cc5883c1fedc753603a"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk1-astra-bun-traj-it05",
+      "job_id": "cc3ca2af-4c6b-4342-befe-74056c8ece10",
+      "job_config": {
+        "job_name": "pk1-astra-bun-traj-it05",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk1/astra-bun-traj/it05/changed.tar.gz",
+            "context_dir": "/srv/trajlab/jobs/_passk-pk1/astra-bun-traj/it04/previous"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "openai/gpt-6-astra",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json",
+              "prompt_template_path": "/srv/trajlab/jobs/_passk-pk1/astra-bun-traj/it05/prompt-template.j2"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/bun-sourcemap-leak"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "074930d3-5d01-447a-b013-4f19e6c78881",
+          "trial_name": "bun-sourcemap-leak__RXNGCMo",
+          "task_name": "terminal-bench/bun-sourcemap-leak",
+          "job_id": "cc3ca2af-4c6b-4342-befe-74056c8ece10",
+          "job_dir": "pk1-astra-bun-traj-it05",
+          "claude_session_id": "845d624c-5af6-46b5-af0d-8407f8d99884"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
