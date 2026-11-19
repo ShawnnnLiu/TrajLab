@@ -1,0 +1,73 @@
+{
+  "corpus_id": "pk1-opus-freight-analyzer-it02",
+  "created_at": "2026-11-19T11:05:55.056881Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "a38e6f985a9bd438464214626944c952940ce091",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk1/configs/pk1-opus-freight-analyzer-it02.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-opus-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": null,
+  "checkpoint_gate": null,
+  "tasks": [
+    {
+      "name": "terminal-bench/freight-dispatch-shift",
+      "digest": "sha256:9c27972688139fce999058386bd381ca194c9f4ba76161a52bb8560aee9ceb2c"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk1-opus-freight-analyzer-it02",
+      "job_id": "b1d7d64b-bd8b-4ec0-a5b9-7a85fddd4d70",
+      "job_config": {
+        "job_name": "pk1-opus-freight-analyzer-it02",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk1/opus-freight-analyzer/it02/changed.tar.gz"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-opus-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/freight-dispatch-shift"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "747d91dd-9fcc-4e4e-bdc8-a0f0430514a5",
+          "trial_name": "freight-dispatch-shift__Dkry4te",
+          "task_name": "terminal-bench/freight-dispatch-shift",
+          "job_id": "b1d7d64b-bd8b-4ec0-a5b9-7a85fddd4d70",
+          "job_dir": "pk1-opus-freight-analyzer-it02",
+          "claude_session_id": null
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
