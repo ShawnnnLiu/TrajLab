@@ -1,0 +1,73 @@
+{
+  "corpus_id": "pk1-astra-impeller-raw-it01",
+  "created_at": "2026-11-19T07:56:36.956064Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "c6c7c50cd874e02fed125adbf977d5e448b6e286",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk1/configs/pk1-astra-impeller-raw-it01.json",
+  "agent_name": "claude-code",
+  "model_name": "openai/gpt-6-astra",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/freecad-impeller",
+      "digest": "sha256:40d322e979d30dd53c0a9330445b8799cf5c02099b0718a3b3ad15231b366dba"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk1-astra-impeller-raw-it01",
+      "job_id": "a1a44a29-f24f-4bd9-8077-bba75d4ee8f3",
+      "job_config": {
+        "job_name": "pk1-astra-impeller-raw-it01",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk1/astra-impeller-raw/it01/changed.tar.gz"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "openai/gpt-6-astra",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/freecad-impeller"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "125f34c9-102c-436c-aec0-f02d17bcf9ad",
+          "trial_name": "freecad-impeller__PqmLYSk",
+          "task_name": "terminal-bench/freecad-impeller",
+          "job_id": "a1a44a29-f24f-4bd9-8077-bba75d4ee8f3",
+          "job_dir": "pk1-astra-impeller-raw-it01",
+          "claude_session_id": "d4ec6b7e-718d-439e-a648-ad9d9206822c"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
