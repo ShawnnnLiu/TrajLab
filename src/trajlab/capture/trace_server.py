@@ -70,6 +70,8 @@ from trajlab.contracts import (
     CHANGES_FILENAME,
     CHECKPOINT_RECORDS_FILENAME,
     CHECKPOINTS_DIRNAME,
+    CHECKS_FILENAME,
+    FLAGS_FILENAME,
     LABEL_PATTERNS,
     PROCESSES_FILENAME,
     TRAJLAB_DIRNAME,
@@ -387,6 +389,8 @@ class TraceSite:
             checkpoints / CHECKPOINT_RECORDS_FILENAME,
             trial / TRAJLAB_DIRNAME / CHANGES_FILENAME,
             trial / TRAJLAB_DIRNAME / PROCESSES_FILENAME,
+            trial / TRAJLAB_DIRNAME / FLAGS_FILENAME,
+            trial / TRAJLAB_DIRNAME / CHECKS_FILENAME,
             paths.verifier_dir / "ctrf.json",
         )
         key = tuple(

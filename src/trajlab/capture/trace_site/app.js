@@ -33,8 +33,10 @@ async function route() {
   state.notice = null;
   state.keyHandler = null;
   state.onHints = null;
+  state.onChecker = null;
   document.body.dataset.view = r.view;
   $("#hints-toggle").hidden = r.view !== "trial";
+  $("#checker-toggle").hidden = r.view !== "trial";
   try {
     if (!state.meta) state.meta = await api("/api/meta");
     if (!state.guide) await loadGuide();
@@ -105,6 +107,11 @@ labelerInput.addEventListener("change", async () => {
 $("#hints").addEventListener("change", (event) => {
   state.hints = event.target.checked;
   if (state.onHints) state.onHints();
+});
+
+$("#checker").addEventListener("change", (event) => {
+  state.checker = event.target.checked;
+  if (state.onChecker) state.onChecker();
 });
 
 $("#guide-button").addEventListener("click", () => toggleGuide());
