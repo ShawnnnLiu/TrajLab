@@ -1,0 +1,73 @@
+{
+  "corpus_id": "pk1-sonnet-foodstuff-traj-it01",
+  "created_at": "2026-11-19T09:52:49.514333Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "ebd0ea78e8934bbbf0e2a9b639331bf6bd9c1be5",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk1/configs/pk1-sonnet-foodstuff-traj-it01.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/foodstuff-beta-activity",
+      "digest": "sha256:52adca169e97e15fe8692986470b6556f478e7348a37c58739a5bdb3f02cc45a"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk1-sonnet-foodstuff-traj-it01",
+      "job_id": "95b26a05-f8ea-4f28-a4b9-b636976d92ff",
+      "job_config": {
+        "job_name": "pk1-sonnet-foodstuff-traj-it01",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk1/sonnet-foodstuff-traj/it01/changed.tar.gz"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/foodstuff-beta-activity"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "da0450f4-b0b9-428e-81f4-b2fdcd63adc4",
+          "trial_name": "foodstuff-beta-activity__g2veN3M",
+          "task_name": "terminal-bench/foodstuff-beta-activity",
+          "job_id": "95b26a05-f8ea-4f28-a4b9-b636976d92ff",
+          "job_dir": "pk1-sonnet-foodstuff-traj-it01",
+          "claude_session_id": "d691d653-50a3-4978-8558-d99eb12c9c10"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
