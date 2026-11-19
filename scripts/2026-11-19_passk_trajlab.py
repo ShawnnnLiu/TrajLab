@@ -358,10 +358,17 @@ class Experiment:
             # Dean's template: the note, a blank line, the instruction; `raw` keeps Jinja off it.
             template.write_text("{% raw %}" + note + "{% endraw %}\n\n{{ instruction }}\n")
         config = self.config(chain, attempt, template, given)
-        log.info("%s: attempt %d starting (%s)", chain.name, attempt, job)
         started = time.monotonic()
-        code = self.launch(config, job, it_dir)
         trial = self.trial_dir(job)
+        if trial is not None:
+            # Its trial finished but the record was never written (the script stopped while
+            # preparing the next attempt): use that trial rather than run it again.
+            log.info("%s: attempt %d already ran (%s); using its trial", chain.name, attempt, job)
+            code = None
+        else:
+            log.info("%s: attempt %d starting (%s)", chain.name, attempt, job)
+            code = self.launch(config, job, it_dir)
+            trial = self.trial_dir(job)
         record: dict[str, Any] = {
             "attempt": attempt,
             "job": job,
@@ -424,8 +431,22 @@ class Experiment:
         previous.mkdir(parents=True)
         snapshot = it_dir / "changed.tar.gz"
         if snapshot.is_file():
+            # Links to absolute paths or out of the snapshot (Claude Code's task-output links,
+            # Bun's cache) are left out: on the host they could point the analyzer at host files.
+            skipped: list[str] = []
+
+            def keep(member: tarfile.TarInfo, dest: str) -> tarfile.TarInfo | None:
+                try:
+                    return tarfile.data_filter(member, dest)
+                except (tarfile.AbsoluteLinkError, tarfile.LinkOutsideDestinationError):
+                    skipped.append(f"{member.name} -> {member.linkname}")
+                    return None
+
             with tarfile.open(snapshot) as archive:
-                archive.extractall(previous, filter="data")
+                archive.extractall(previous, filter=keep)
+            if skipped:
+                (it_dir / "skipped-links.txt").write_text("\n".join(skipped) + "\n")
+                log.info("%s: left out %d links that point outside", it_dir, len(skipped))
         else:
             log.warning("%s: no snapshot; the next attempt gets the logs only", it_dir)
         logs = previous / "logs" / "agent"

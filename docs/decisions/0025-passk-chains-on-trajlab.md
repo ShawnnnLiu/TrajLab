@@ -39,6 +39,7 @@ New corpus ids: one per attempt, `<exp>-<model>-<task>-<option>-itNN`.
   - the mounts, the virtual file systems, and `/context`. Dean's saves did not exclude `/context`, which held 282 GB of nested copies.
 
   Deleted files are not recorded.
+- **Links left out when the snapshot is unpacked on the host:** links to absolute paths or out of the snapshot (Claude Code's `/tmp/claude-0/.../tasks/*.output` links, Bun's cache links). On the host they could point the analyzer at host files. Each attempt lists them in `skipped-links.txt`. Found in pk1 on 2026-11-19, where they stopped the script after 34 attempts; the 3 attempts whose trials had finished were reused on resume, not run again.
 - **What the next attempt gets:** the snapshot, plus the trial's `agent/` logs (no checkpoints) under `logs/agent/`, where Dean's saves had them.
 - **Per-call records:** the Claude Code hook and the watcher run as in any corpus run (`--gate change --extras`): `calls.jsonl`, checkpoints and `changes.jsonl` per call, keyed by `tool_call_id`.
 
