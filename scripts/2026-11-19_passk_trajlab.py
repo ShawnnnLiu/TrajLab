@@ -263,33 +263,38 @@ class Experiment:
     # -- running --------------------------------------------------------------------------------
 
     def launch(self, config: Path, job: str, out: Path) -> int:
-        """`trajlab run` the job; manifests are committed before and once it has written its own,
-        so the next launch sees a clean tree (as `trajlab repair` does)."""
+        """`trajlab run` the job. `trajlab run` refuses a dirty tree when it plans the job, and
+        writes the job's manifest when the job ends; so manifests are committed before each
+        launch and after each job, and launches hold the lock until the job is planned (as
+        `trajlab repair` does)."""
         command = [
             str(REPO / ".venv" / "bin" / "trajlab"), "run", str(config),
             "--storage", "/srv/trajlab/jobs", "--env-file", str(self.empty_env),
         ]  # fmt: skip
-        manifests = Path("/tmp/trajlab-manifests") if self.args.throwaway else MANIFESTS
         if self.args.throwaway:
-            command += ["--allow-dirty", "--manifests-dir", str(manifests)]
-        manifest = manifests / f"{job}.json"
+            command += ["--allow-dirty", "--manifests-dir", "/tmp/trajlab-manifests"]
+        run_log = out / "trajlab-run.log"
         with self.git_lock:
-            dirty = [] if self.args.throwaway else commit_new_manifests(MANIFESTS)
-            if dirty:
+            if not self.args.throwaway and (dirty := commit_new_manifests(MANIFESTS)):
                 raise RuntimeError(f"uncommitted changes outside the manifests: {dirty}")
-            with (out / "trajlab-run.log").open("ab") as stream:
+            with run_log.open("ab") as stream:
                 process = subprocess.Popen(
                     command,
                     stdout=stream,
                     stderr=subprocess.STDOUT,
                     env=agent_env(self.openrouter_key),
                 )
-            deadline = time.monotonic() + 300
-            while not manifest.exists() and process.poll() is None and time.monotonic() < deadline:
-                time.sleep(2)
-            if not self.args.throwaway:
+            # Planned once trajlab run starts Harbor ("running: ...") or gives up.
+            deadline = time.monotonic() + 120
+            while process.poll() is None and time.monotonic() < deadline:
+                if b"running: " in run_log.read_bytes()[-20000:]:
+                    break
+                time.sleep(1)
+        code = process.wait()
+        if not self.args.throwaway:
+            with self.git_lock:
                 commit_new_manifests(MANIFESTS)
-        return process.wait()
+        return code
 
     def trial_dir(self, job: str) -> Path | None:
         job_dir = JOBS / job
