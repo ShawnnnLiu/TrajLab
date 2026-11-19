@@ -177,6 +177,14 @@ One trial is one task executed by one attempt.
 - **label / labeler** - a person's judgment, in `trajlab trace`, of whether a pattern occurred at a call or in a trial, saved per labeler as `TrialLabels` under `corpus/labels/` (git-ignored).
   Not: a Docker label, or the gt labeler (ADR-0013), which is an agent.
 
+## Offline analyzer and judge (ADR-0024)
+
+- **script run** - one `ScriptRun` in `script_runs.jsonl`: a call that runs a program the agent wrote (a file it wrote or edited, inline interpreter code that writes a path, or a package script after it changed a script file), with the evidence the judge reads.
+  Not: any call that runs a program; running a provided script or a test is not one.
+- **judge** - `trajlab.judge`: decides for a script run whether the program made what it was meant to, by rule where it can and by a small model where it cannot.
+  Not: the gt labeler (ADR-0013) or a human labeler.
+- **verdict** - one `JudgeVerdict` in `verdicts.jsonl`: `produced`, `not_produced` or `cant_tell`, with an exact quote from the evidence; a model verdict whose quote is not found verbatim is `cant_tell`.
+
 ## Ground truth (ADR-0013)
 
 - **timeline / point** - a trial's ordered points: `initial` (the derived image it started from), one per checkpoint, and `final` (Harbor's recorded `artifacts/`); `P<i>` names point `i`.

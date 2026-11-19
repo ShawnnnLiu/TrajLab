@@ -52,6 +52,7 @@ from trajlab.capture.waypoint_save import (
     save_info,
 )
 from trajlab.contracts import (
+    ANALYZER_SOURCE_FILENAME,
     CALL_INPUT_SUFFIX,
     CALLS_FILENAME,
     CHANGES_FILENAME,
@@ -63,17 +64,21 @@ from trajlab.contracts import (
     HOOKED_TOOLS,
     POLICY_FILENAME,
     PROCESSES_FILENAME,
+    SCRIPT_RUNS_FILENAME,
     TEST_COMMAND_PATTERN,
     TIMEOUT_SUFFIX,
     TRAJLAB_DIRNAME,
+    VERDICTS_FILENAME,
     CallChanges,
     CallRecord,
     CheckpointPolicy,
     CheckpointRecord,
     CheckRecord,
     FlagRecord,
+    JudgeVerdict,
     ProcessEntry,
     ProcessSnapshot,
+    ScriptRun,
 )
 
 logger = logging.getLogger(__name__)
@@ -774,6 +779,50 @@ def _add_checker(events: list[dict[str, Any]], extras_dir: Path) -> dict[str, An
     }
 
 
+def _add_analyzer(events: list[dict[str, Any]], extras_dir: Path) -> dict[str, Any] | None:
+    """Give each call that runs a program the agent wrote its script run and the judge's
+    verdict (`trajlab analyze`, ADR-0024); returns the trial's totals, or None when it was not
+    analyzed. Like the checker's flags, the site hides them unless asked."""
+    runs = _read_jsonl(extras_dir / SCRIPT_RUNS_FILENAME, ScriptRun)
+    if not runs and not (extras_dir / ANALYZER_SOURCE_FILENAME).is_file():
+        return None
+    verdicts = {
+        v.tool_call_id: v for v in _read_jsonl(extras_dir / VERDICTS_FILENAME, JudgeVerdict)
+    }
+    by_id = {e["id"]: e for e in events if e["kind"] in ("call", "stop")}
+    counts: dict[str, int] = {}
+    for run in runs:
+        verdict = verdicts.get(run.tool_call_id)
+        key = verdict.verdict if verdict else "not_judged"
+        counts[key] = counts.get(key, 0) + 1
+        event = by_id.get(run.tool_call_id)
+        if event is None:
+            continue
+        event["script_run"] = {
+            "kind": run.kind,
+            "program": run.program,
+            "script_path": run.script_path,
+            "source_complete": run.source_complete,
+            "expected_paths": list(run.expected_paths),
+            "paths_at_end": run.paths_at_end,
+            "crash": run.crash,
+            "verdict": verdict.model_dump(mode="json") if verdict else None,
+        }
+    info: dict[str, Any] = {}
+    try:
+        info = json.loads((extras_dir / ANALYZER_SOURCE_FILENAME).read_text())
+    except (OSError, ValueError):
+        pass
+    return {
+        "script_runs": len(runs),
+        "verdicts": counts,
+        "cost_usd": round(sum(v.cost_usd or 0 for v in verdicts.values()), 4),
+        "cant_run": info.get("cant_run") or {},
+        "version": info.get("analyzer_version"),
+        "judge_model": info.get("judge_model"),
+    }
+
+
 def _add_call_hints(events: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, list[int]]]:
     """Each file's versions with reverts, and repeated commands; returns the file histories
     and, per path, the calls that changed it. A version whose diff may be against an older
@@ -1159,6 +1208,7 @@ def build_trace(
         if event.get("waypoint"):
             event["status"] = "waypoint_save"
     checker = _add_checker(events, extras_dir)
+    analyzer = _add_analyzer(events, extras_dir)
     files, changed = _add_call_hints(events)
     _add_message_hints(events, changed)
     steps = _add_timing(events, trajectory, record_of, offset)
@@ -1182,6 +1232,7 @@ def build_trace(
         "trial": _trial_info(trial_dir, trajectory),
         "checks": _checks(trial_dir),
         "checker": checker,
+        "analyzer": analyzer,
         "source": "trajectory" if trajectory is not None else "hook_files",
         "capture": {
             "captured": captured,

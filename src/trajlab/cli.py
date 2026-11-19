@@ -974,6 +974,147 @@ def patterns(
         raise typer.Exit(code=1)
 
 
+@app.command()
+def analyze(
+    roots: Annotated[
+        list[Path],
+        typer.Argument(help="Folders of results, as for `trajlab trace` (job dirs found below)."),
+    ],
+    waypoint_state: Annotated[
+        list[Path] | None,
+        typer.Option(
+            "--waypoint-state",
+            help="Where to look for Waypoint sessions copied from another machine (repeatable).",
+        ),
+    ] = None,
+    judge: Annotated[
+        bool, typer.Option(help="Ask the judge model about script runs the rules cannot settle.")
+    ] = False,
+    model: Annotated[str, typer.Option(help="The judge's model.")] = "claude-haiku-5-5",
+    max_judge_calls: Annotated[
+        int, typer.Option(min=0, help="At most this many model calls in this run.")
+    ] = 100,
+    env_file: Annotated[
+        Path | None,
+        typer.Option(help="Read ANTHROPIC_API_KEY from this file. Default: .env if it exists."),
+    ] = None,
+) -> None:
+    """Check trials that have no capture records (ADR-0024): replay the checker from each
+    trial's Claude Code session file, list the runs of programs the agent wrote, and, with
+    --judge, ask a small model whether each made what it was meant to. Writes flags.jsonl,
+    checks.jsonl, script_runs.jsonl, verdicts.jsonl and analyzer.json under <trial>/trajlab/;
+    a trial whose flags came from the live watcher is left alone."""
+    from trajlab.capture.trace import find_jobs_in, trial_dirs
+    from trajlab.capture.waypoint_save import SAVE_CALL_PREFIX, SaveError, find_save
+    from trajlab.checkpoint.patterns import write_jsonl
+    from trajlab.checkpoint.session_replay import (
+        ANALYZER_VERSION,
+        CANT_RUN,
+        check_session_trial,
+        find_script_runs,
+        read_session_trial,
+    )
+    from trajlab.contracts import (
+        ANALYZER_SOURCE_FILENAME,
+        CALLS_FILENAME,
+        CHECKPOINTS_DIRNAME,
+        SCRIPT_RUNS_FILENAME,
+        TRAJLAB_DIRNAME,
+        VERDICTS_FILENAME,
+        JudgeVerdict,
+    )
+    from trajlab.judge.judge import anthropic_asker, judge_runs
+
+    search = list(waypoint_state or [])
+    ask = None
+    if judge:
+        env = env_file or (DEFAULT_ENV_FILE if DEFAULT_ENV_FILE.is_file() else None)
+        if env is not None and "ANTHROPIC_API_KEY" not in os.environ:
+            key = (resume_env(env) or {}).get("ANTHROPIC_API_KEY")
+            if key:
+                os.environ["ANTHROPIC_API_KEY"] = key
+        ask = anthropic_asker()
+    totals: Counter[str] = Counter()
+    budget = max_judge_calls
+    for job in find_jobs_in(roots).values():
+        for trial_dir in trial_dirs(job):
+            extras = trial_dir / TRAJLAB_DIRNAME
+            live = (trial_dir / "agent" / CHECKPOINTS_DIRNAME / CALLS_FILENAME).is_file()
+            if live or (
+                (extras / FLAGS_FILENAME).is_file()
+                and not (extras / ANALYZER_SOURCE_FILENAME).is_file()
+            ):
+                typer.echo(f"{trial_dir.name}: has capture records; use trajlab patterns")
+                totals["skipped"] += 1
+                continue
+            try:
+                save = find_save(trial_dir, search)
+            except SaveError as error:
+                typer.echo(f"{trial_dir.name}: Waypoint save not found ({error})", err=True)
+                save = None
+            upper = save.layers[0] if save is not None and save.layers[0].is_dir() else None
+            stop_id = f"{SAVE_CALL_PREFIX}{save.session}/{save.checkpoint}" if save else "stop"
+            try:
+                trial = read_session_trial(trial_dir, stop_id=stop_id, upper=upper)
+            except (OSError, ValueError) as error:
+                typer.echo(f"{trial_dir.name}: not read: {error}", err=True)
+                totals["failed"] += 1
+                continue
+            flags, checks = check_session_trial(trial)
+            runs = find_script_runs(trial, upper)
+            previous_path = extras / VERDICTS_FILENAME
+            previous = [
+                JudgeVerdict.model_validate_json(line)
+                for line in (
+                    previous_path.read_text().splitlines() if previous_path.is_file() else []
+                )
+                if line.strip()
+            ]
+            report = judge_runs(runs, previous=previous, ask=ask, model=model, max_calls=budget)
+            budget -= report.by_model + report.errors
+            write_jsonl(extras / FLAGS_FILENAME, flags)
+            write_jsonl(extras / CHECKS_FILENAME, checks)
+            write_jsonl(extras / SCRIPT_RUNS_FILENAME, runs)
+            write_jsonl(previous_path, report.verdicts)
+            (extras / ANALYZER_SOURCE_FILENAME).write_text(
+                json.dumps(
+                    {
+                        "analyzer_version": ANALYZER_VERSION,
+                        "session_file": str(trial.session_file.relative_to(trial_dir)),
+                        "waypoint_save": stop_id if save else None,
+                        "save_files_read": upper is not None,
+                        "cant_run": CANT_RUN,
+                        "judge_model": model if judge else None,
+                        "analyzed_at": datetime.now(UTC).isoformat(),
+                    },
+                    indent=2,
+                )
+                + "\n"
+            )
+            by_verdict = Counter(v.verdict for v in report.verdicts)
+            totals.update(
+                trials=1,
+                flags=len(flags),
+                script_runs=len(runs),
+                judged_by_rule=report.by_rule,
+                judged_by_model=report.by_model,
+                cached=report.cached,
+                not_judged=report.skipped,
+                judge_errors=report.errors,
+            )
+            totals.update({f"verdict_{k}": n for k, n in by_verdict.items()})
+            totals["cost_microusd"] += round(report.cost_usd * 1e6)
+            typer.echo(
+                f"{job.name}/{trial_dir.name}: {len(trial.calls)} calls, {len(flags)} flags, "
+                f"{len(runs)} script runs, verdicts {dict(by_verdict) or '-'}"
+                + (f", ${report.cost_usd:.4f}" if report.cost_usd else "")
+            )
+    cost = totals.pop("cost_microusd", 0) / 1e6
+    typer.echo(" ".join(f"{k}={v}" for k, v in sorted(totals.items())) + f" judge_cost=${cost:.4f}")
+    if totals["failed"]:
+        raise typer.Exit(code=1)
+
+
 gt_app = typer.Typer(help="Ground truth for error localization by verifier replay (ADR-0013).")
 app.add_typer(gt_app, name="gt")
 

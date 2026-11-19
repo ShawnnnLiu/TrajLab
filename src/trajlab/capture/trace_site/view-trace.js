@@ -63,6 +63,48 @@ const flagsOf = (e) => (state.checker && e && e.checker ? e.checker.flags : []);
 
 const flagName = (f) => (f.subtype ? `${f.pattern} · ${f.subtype}` : f.pattern);
 
+// A script run's verdict from the judge (trajlab analyze, ADR-0024), when the toggle is on.
+const VERDICT_TEXT = { produced: "made it", not_produced: "didn't make it", cant_tell: "can't tell" };
+const runOf = (e) => (state.checker && e && e.script_run ? e.script_run : null);
+
+function runChip(e) {
+  const run = runOf(e);
+  if (!run) return null;
+  const v = run.verdict;
+  const cls = v ? `chip verdict v-${v.verdict}` : "chip verdict v-none";
+  const text = v ? `script: ${VERDICT_TEXT[v.verdict]}` : "script: not judged";
+  return h("span", { class: cls, title: v ? `${v.expected}\n${v.explanation}` : "The judge has not read this run." }, text);
+}
+
+function scriptRunView(e) {
+  const run = runOf(e);
+  if (!run) return null;
+  const v = run.verdict;
+  const what = run.kind === "inline" ? `inline ${run.program} code` : run.kind === "package_script" ? `${run.program} run, using ${run.script_path}` : `${run.program} ${run.script_path}`;
+  const at = Object.entries(run.paths_at_end || {});
+  const items = [
+    h("p", { class: "small" }, "Runs a program the agent wrote: ", h("code", null, what), run.source_complete ? "" : " (its code is only partly in the session)"),
+    at.length
+      ? h("ul", { class: "small" }, at.map(([p, found]) => h("li", null, h("code", null, p), found === true ? " — in the save at the end" : found === false ? " — not in the save's changed files" : " — no save to read")))
+      : null,
+  ];
+  if (!v) items.push(note("Not judged yet: run trajlab analyze --judge."));
+  else {
+    items.push(
+      h("p", null, h("span", { class: `chip verdict v-${v.verdict}` }, VERDICT_TEXT[v.verdict]), " ", h("span", { class: "muted small" }, v.source === "rule" ? "by rule" : `by ${v.model}`)),
+      h("p", { class: "small" }, h("strong", null, "Meant to make: "), v.expected),
+      h("p", { class: "small" }, h("strong", null, "Why: "), v.explanation),
+    );
+    if (v.quote) {
+      items.push(
+        h("blockquote", { class: `judge-quote${v.quote_checked ? "" : " unchecked"}` }, v.quote),
+        h("p", { class: "muted small" }, `from ${v.quote_from || "?"}`, v.quote_checked ? " · found verbatim" : " · not found in the evidence"),
+      );
+    }
+  }
+  return h("div", { class: "checker-box" }, h("strong", null, "Script run"), items);
+}
+
 function flagChip(e) {
   const flags = flagsOf(e);
   if (!flags.length) return null;
@@ -164,8 +206,8 @@ function labelChip(e) {
 function rowFor(e, index) {
   let cells;
   if (e.kind === "message" || e.kind === "user") cells = [icon("message", "row-icon"), h("span", { class: "num" }, e.kind === "user" ? "user" : "said"), h("span", { class: "sum said-sum" }, e.text || "(thinking only)"), h("span")];
-  else if (e.kind === "stop") cells = [icon("stop", "row-icon"), h("span", { class: "num" }, "stop"), h("span", { class: "sum strong" }, e.waypoint ? e.summary : "End of the agent's turn"), h("span", { class: "marks" }, flagChip(e), statusChip(e), labelChip(e))];
-  else cells = [toolIcon(e.tool), h("span", { class: "num" }, `#${e.n}`), h("span", { class: "sum" }, h("span", { class: "tool" }, e.tool), " ", e.summary), h("span", { class: "marks" }, e.exit_code ? h("span", { class: "chip st-timeout", title: `exit ${e.exit_code}` }, `exit ${e.exit_code}`) : null, flagChip(e), statusChip(e), labelChip(e))];
+  else if (e.kind === "stop") cells = [icon("stop", "row-icon"), h("span", { class: "num" }, "stop"), h("span", { class: "sum strong" }, e.waypoint ? e.summary : "End of the agent's turn"), h("span", { class: "marks" }, flagChip(e), runChip(e), statusChip(e), labelChip(e))];
+  else cells = [toolIcon(e.tool), h("span", { class: "num" }, `#${e.n}`), h("span", { class: "sum" }, h("span", { class: "tool" }, e.tool), " ", e.summary), h("span", { class: "marks" }, e.exit_code ? h("span", { class: "chip st-timeout", title: `exit ${e.exit_code}` }, `exit ${e.exit_code}`) : null, flagChip(e), runChip(e), statusChip(e), labelChip(e))];
   const classes = ["row", `kind-${e.kind}`, e.kind === "call" && !e.hooked ? "not-hooked" : "", index === state.selected ? "selected" : ""];
   return h("div", { class: classes.join(" "), onclick: () => select(index) }, cells);
 }
@@ -485,6 +527,25 @@ function checkerView(e) {
   );
 }
 
+function analyzerCard() {
+  const a = state.trace.analyzer;
+  if (!state.checker || !a) return null;
+  const runs = state.events.filter((e) => e.script_run);
+  const counts = Object.entries(a.verdicts).map(([k, n]) => `${n} ${VERDICT_TEXT[k] || "not judged"}`).join(", ");
+  return h(
+    "div",
+    { class: "card" },
+    h("h3", null, "Script runs"),
+    h("p", { class: "muted small" }, `${a.version || "analyzer"}: ${plural(a.script_runs, "run")} of programs the agent wrote${counts ? `: ${counts}` : ""}${a.judge_model ? ` · judge ${a.judge_model}` : ""}${a.cost_usd ? ` · $${a.cost_usd}` : ""}.`),
+    runs.length
+      ? h("ul", { class: "checker-list" }, runs.map((e) => h("li", null, h("button", { class: "btn-link", onclick: () => select(state.events.indexOf(e)) }, `#${e.n}`), " ", runChip(e), " ", h("code", null, e.script_run.script_path || `inline ${e.script_run.program}`), e.script_run.verdict ? h("span", { class: "muted small" }, ` ${e.script_run.verdict.explanation}`) : null)))
+      : null,
+    Object.keys(a.cant_run || {}).length
+      ? h("details", { class: "small" }, h("summary", { class: "muted" }, "What could not be checked on this trial"), h("ul", null, Object.entries(a.cant_run).map(([k, why]) => h("li", null, h("code", null, k), `: ${why}`))))
+      : null,
+  );
+}
+
 function checkerCard() {
   const c = state.trace.checker;
   if (!state.checker) return null;
@@ -578,7 +639,7 @@ function callDetail(e, index) {
     ),
   ];
   if (e.kind === "call") agent.push(section("Ran", inputView(e)), section("Saw", outputView(e)));
-  const env = [checkerView(e), section("What changed", changesView(e)), timingView(e), processesView(e.processes), callHints(e)];
+  const env = [checkerView(e), scriptRunView(e), section("What changed", changesView(e)), timingView(e), processesView(e.processes), callHints(e)];
   return [
     callHeader(e),
     h("div", { class: "cols" }, h("div", { class: "col card agent" }, h("div", { class: "col-title" }, "Agent: said, ran, saw"), agent), h("div", { class: "col card env" }, h("div", { class: "col-title" }, "Environment: what actually changed"), env)),
@@ -640,6 +701,7 @@ function trialDetail() {
       h("div", { class: "card" }, h("h3", null, "Capture"), h("dl", { class: "facts" }, fact("Hooked calls", String(capture.hooked_calls)), fact("Checkpoints", String(capture.checkpoints)), fact("Timeouts", String(capture.timeouts)), fact("Records", capture.extras ? "diffs and processes" : capture.captured ? "changed paths" : "none"), fact("Gate", capture.policy ? `${capture.policy.gate}, every ${capture.policy.every}` : "–"), fact("Harness ports", capture.harness_ports.length ? capture.harness_ports.join(", ") : "–"), state.trace.waypoint ? fact("Waypoint save", state.trace.waypoint.error ? "unreadable" : `${state.trace.waypoint.checkpoint} · ${state.trace.waypoint.counts.paths} paths`) : null)),
     ),
     checkerCard(),
+    analyzerCard(),
     trial.exception_message ? section("Exception", h("pre", { class: "output" }, trial.exception_message)) : null,
     trial.instruction ? section("Task instruction", h("details", { class: "card" }, h("summary", null, "Show the task instruction"), markdown(trial.instruction))) : null,
     !state.events.length ? note("No trajectory and no hook records: this trial did not get far.") : null,

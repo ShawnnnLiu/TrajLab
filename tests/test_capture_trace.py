@@ -25,20 +25,25 @@ from trajlab.capture.trace import (
     trial_summary,
 )
 from trajlab.contracts import (
+    ANALYZER_SOURCE_FILENAME,
     CALL_INPUT_SUFFIX,
     CHANGES_FILENAME,
     CHECKS_FILENAME,
     FLAGS_FILENAME,
     PROCESSES_FILENAME,
+    SCRIPT_RUNS_FILENAME,
     TRAJLAB_DIRNAME,
+    VERDICTS_FILENAME,
     CallChanges,
     CallRecord,
     CheckRecord,
     FileChange,
     FlagRecord,
+    JudgeVerdict,
     ListeningPort,
     ProcessEntry,
     ProcessSnapshot,
+    ScriptRun,
 )
 
 # As in the off corpus's first snapshots: the keep-alive, Claude Code, and Docker's DNS.
@@ -641,3 +646,62 @@ def test_checker_flags_join_their_calls(trial_copy: Path) -> None:
     assert (trace["checker"]["checks"], trace["checker"]["flags"]) == (2, 2)
     assert trace["checker"]["by_pattern"] == {"silent_no_write": 2}
     assert [f["call_seq"] for f in trace["checker"]["unplaced"]] == [9]
+
+
+def test_script_runs_and_verdicts_join_their_calls(trial_copy: Path) -> None:
+    five_call_trial(trial_copy)
+    assert build_trace(trial_copy)["analyzer"] is None
+
+    extras = trial_copy / TRAJLAB_DIRNAME
+    extras.mkdir(exist_ok=True)
+    runs = [
+        ScriptRun(
+            tool_call_id=call_id,
+            call_seq=seq,
+            kind="file",
+            program="python3",
+            script_path="/app/make.py",
+            source="print(1)",
+            source_complete=True,
+            command="python3 /app/make.py",
+            exit_code=0,
+            failed=False,
+            output="1",
+            crash=None,
+            expected_paths=("/app/out.json",),
+            paths_at_end={"/app/out.json": True},
+            analyzer_version="analyzer-v1",
+        )
+        for call_id, seq in (("c2", 2), ("c4", 4))
+    ]
+    verdict = JudgeVerdict(
+        tool_call_id="c2",
+        call_seq=2,
+        verdict="produced",
+        expected="/app/out.json",
+        explanation="It printed 1.",
+        quote="1",
+        quote_from="output",
+        quote_checked=True,
+        source="model",
+        model="claude-haiku-5-5",
+        input_sha256="0" * 64,
+        cost_usd=0.002,
+        judged_at=T0,
+        judge_version="judge-v1",
+    )
+    (extras / SCRIPT_RUNS_FILENAME).write_text("".join(r.model_dump_json() + "\n" for r in runs))
+    (extras / VERDICTS_FILENAME).write_text(verdict.model_dump_json() + "\n")
+    (extras / ANALYZER_SOURCE_FILENAME).write_text(
+        json.dumps({"analyzer_version": "analyzer-v1", "cant_run": {"silent_no_write": "x"}})
+    )
+
+    trace = build_trace(trial_copy)
+    calls = calls_by_id(trace)
+
+    assert calls["c2"]["script_run"]["verdict"]["verdict"] == "produced"
+    assert calls["c4"]["script_run"]["verdict"] is None
+    assert "script_run" not in calls["c3"]
+    assert trace["analyzer"]["verdicts"] == {"produced": 1, "not_judged": 1}
+    assert trace["analyzer"]["cost_usd"] == 0.002
+    assert trace["analyzer"]["cant_run"] == {"silent_no_write": "x"}

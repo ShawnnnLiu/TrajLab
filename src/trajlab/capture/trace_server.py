@@ -83,7 +83,9 @@ from trajlab.contracts import (
     FLAGS_FILENAME,
     LABEL_PATTERNS,
     PROCESSES_FILENAME,
+    SCRIPT_RUNS_FILENAME,
     TRAJLAB_DIRNAME,
+    VERDICTS_FILENAME,
 )
 
 logger = logging.getLogger(__name__)
@@ -451,6 +453,8 @@ class TraceSite:
             trial / TRAJLAB_DIRNAME / PROCESSES_FILENAME,
             trial / TRAJLAB_DIRNAME / FLAGS_FILENAME,
             trial / TRAJLAB_DIRNAME / CHECKS_FILENAME,
+            trial / TRAJLAB_DIRNAME / SCRIPT_RUNS_FILENAME,
+            trial / TRAJLAB_DIRNAME / VERDICTS_FILENAME,
             paths.verifier_dir / "ctrf.json",
             *(trial / name for name in WAYPOINT_RECORD_FILENAMES),
         )
