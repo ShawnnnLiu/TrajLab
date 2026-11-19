@@ -33,7 +33,7 @@ from trajlab.contracts import JudgeVerdict, ScriptRun
 
 logger = logging.getLogger(__name__)
 
-JUDGE_VERSION = "judge-v1"
+JUDGE_VERSION = "judge-v2"
 DEFAULT_MODEL = "claude-haiku-5-5"
 MAX_TOKENS = 4_000
 # Claude Haiku 5.5's price per token for prompts up to 100K tokens (claude-api skill, cached
@@ -55,7 +55,8 @@ find them, empty or wrong output where content was expected).
 - cant_tell: the evidence does not settle it.
 
 Give `quote` as text copied exactly, character for character, from one section of the \
-evidence, and name that section in `quote_from`: `output`, `source`, or `later:<call number>`. \
+evidence, and name that section in `quote_from`: `output`, `source`, `paths`, or \
+`later:<call number>`. \
 Keep the quote short (one line). For cant_tell, give an empty quote and empty quote_from.
 Keep `expected` and `explanation` to one sentence each."""
 
@@ -67,20 +68,11 @@ class ModelAnswer(BaseModel):
     verdict: Literal["produced", "not_produced", "cant_tell"]
     explanation: str = Field(description="Why, one sentence.")
     quote: str = Field(description="Exact text from the evidence section named in quote_from.")
-    quote_from: str = Field(description="output, source, later:<call number>, or empty.")
+    quote_from: str = Field(description="output, source, paths, later:<call number>, or empty.")
 
 
-def evidence_sections(run: ScriptRun) -> dict[str, str]:
-    """The evidence by section name, as the prompt shows it and the quote check reads it."""
-    sections = {"source": run.source, "output": run.output}
-    for later in run.later:
-        sections[f"later:{later.call_seq}"] = f"{later.input}\n{later.output}"
-    return sections
-
-
-def build_prompt(run: ScriptRun) -> str:
-    where = run.script_path or "(inline code)"
-    files = (
+def _paths_text(run: ScriptRun) -> str:
+    return (
         "\n".join(
             f"- {path}: "
             + {True: "in the save's changed files", False: "not in the save's changed files"}.get(
@@ -90,6 +82,19 @@ def build_prompt(run: ScriptRun) -> str:
         )
         or "(none written literally)"
     )
+
+
+def evidence_sections(run: ScriptRun) -> dict[str, str]:
+    """The evidence by section name, as the prompt shows it and the quote check reads it."""
+    sections = {"source": run.source, "output": run.output, "paths": _paths_text(run)}
+    for later in run.later:
+        sections[f"later:{later.call_seq}"] = f"{later.input}\n{later.output}"
+    return sections
+
+
+def build_prompt(run: ScriptRun) -> str:
+    where = run.script_path or "(inline code)"
+    files = _paths_text(run)
     lines = [
         f"Call {run.call_seq} runs {run.kind} program {where} with {run.program}.",
         f"Exit code: {run.exit_code if run.exit_code is not None else 'unknown'}"
@@ -104,7 +109,7 @@ def build_prompt(run: ScriptRun) -> str:
         "== output ==",
         run.output or "(nothing printed)",
         "",
-        "== paths the program or command writes literally, and the save at the end of the run ==",
+        "== paths == (written literally by the program, and in the save at the end of the run)",
         files,
     ]
     for later in run.later:

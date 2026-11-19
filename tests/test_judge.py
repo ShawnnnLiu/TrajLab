@@ -124,6 +124,17 @@ def test_the_prompt_names_each_evidence_section() -> None:
     for header in ("== source ==", "== command ==", "== output ==", "== later:2 (Bash) =="):
         assert header in prompt
     assert "/app/out.json: in the save's changed files" in prompt
+    assert "== paths ==" in prompt
+
+
+def test_a_quote_from_the_paths_section_is_checked() -> None:
+    from_paths = GOOD.model_copy(
+        update={"quote": "/app/out.json: in the save's changed files", "quote_from": "paths"}
+    )
+
+    report = judge_runs([run()], ask=answering(from_paths), now=lambda: NOW)
+
+    assert report.verdicts[0].quote_checked and report.verdicts[0].verdict == "produced"
 
 
 class _FakeResponses:
