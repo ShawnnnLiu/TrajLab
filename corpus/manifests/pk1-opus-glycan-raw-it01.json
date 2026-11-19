@@ -1,0 +1,73 @@
+{
+  "corpus_id": "pk1-opus-glycan-raw-it01",
+  "created_at": "2026-11-19T07:40:51.386727Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "e42e001fb7d791a64cb12edfd7b179230c52bcf5",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk1/configs/pk1-opus-glycan-raw-it01.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-opus-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": null,
+  "checkpoint_gate": null,
+  "tasks": [
+    {
+      "name": "terminal-bench/glycan-ms2-elucidation",
+      "digest": "sha256:80bf0ef924d6ba9a4323172f5a13df1734609914ddd086deef2da0288e9c560d"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk1-opus-glycan-raw-it01",
+      "job_id": "4dbc5c90-6de5-4873-a1dd-901b96edc58a",
+      "job_config": {
+        "job_name": "pk1-opus-glycan-raw-it01",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk1/opus-glycan-raw/it01/changed.tar.gz"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-opus-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/glycan-ms2-elucidation"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "744af30d-e35a-4083-b942-4fc3d43aedb7",
+          "trial_name": "glycan-ms2-elucidation__7FmiFjC",
+          "task_name": "terminal-bench/glycan-ms2-elucidation",
+          "job_id": "4dbc5c90-6de5-4873-a1dd-901b96edc58a",
+          "job_dir": "pk1-opus-glycan-raw-it01",
+          "claude_session_id": null
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
