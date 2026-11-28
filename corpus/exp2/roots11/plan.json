@@ -1,0 +1,21 @@
+{
+ "budget": 20,
+ "arms": [
+  "control",
+  "record-engine"
+ ],
+ "label": "none: task-list extension screen of 2026-11-27 under ADR-0025, roots11 (scripts/2026-11-10_exp2_passk_chains.py)",
+ "lanes": [
+  {
+   "run": "roots11-hj",
+   "store": "corpus/stores/html-js-filter-local-v6",
+   "job": "corpus/jobs/tb40-passk-fresh-v10",
+   "trials": [
+    "html-js-filter__RVs9i5d",
+    "html-js-filter__Q4DcDre",
+    "html-js-filter__aDihr7N"
+   ],
+   "config": "configs/harbor/tb40-passk-fresh-v10.json"
+  }
+ ]
+}

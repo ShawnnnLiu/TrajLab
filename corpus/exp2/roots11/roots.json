@@ -1,0 +1,88 @@
+{
+  "html-js-filter": {
+    "median": 1.0,
+    "roots": [
+      "html-js-filter__RVs9i5d",
+      "html-js-filter__Q4DcDre",
+      "html-js-filter__aDihr7N"
+    ],
+    "attempts": [
+      {
+        "trial": "html-js-filter__G49XNFe",
+        "score": 1.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T03:39:20.831209Z",
+        "exception": null
+      },
+      {
+        "trial": "html-js-filter__Q4DcDre",
+        "score": 1.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T03:28:00.635520Z",
+        "exception": null
+      },
+      {
+        "trial": "html-js-filter__RVs9i5d",
+        "score": 1.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T03:23:13.715788Z",
+        "exception": null
+      },
+      {
+        "trial": "html-js-filter__S2ckBkX",
+        "score": 1.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T03:48:04.047801Z",
+        "exception": null
+      },
+      {
+        "trial": "html-js-filter__aDihr7N",
+        "score": 1.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T03:34:39.443377Z",
+        "exception": null
+      }
+    ]
+  },
+  "shadow-relay": {
+    "median": 8.0,
+    "roots": [],
+    "attempts": [
+      {
+        "trial": "shadow-relay__HcQ9qRZ",
+        "score": 8.0,
+        "reward": 1.0,
+        "started_at": "2026-11-28T03:44:01.415078Z",
+        "exception": null
+      },
+      {
+        "trial": "shadow-relay__RNqCLU2",
+        "score": 8.0,
+        "reward": 1.0,
+        "started_at": "2026-11-28T03:32:38.319687Z",
+        "exception": null
+      },
+      {
+        "trial": "shadow-relay__sHRq9oL",
+        "score": 8.0,
+        "reward": 1.0,
+        "started_at": "2026-11-28T03:36:27.764634Z",
+        "exception": null
+      },
+      {
+        "trial": "shadow-relay__sqrBeVD",
+        "score": 8.0,
+        "reward": 1.0,
+        "started_at": "2026-11-28T03:49:19.420682Z",
+        "exception": null
+      },
+      {
+        "trial": "shadow-relay__uNQQewc",
+        "score": 8.0,
+        "reward": 1.0,
+        "started_at": "2026-11-28T03:23:13.811526Z",
+        "exception": null
+      }
+    ]
+  }
+}

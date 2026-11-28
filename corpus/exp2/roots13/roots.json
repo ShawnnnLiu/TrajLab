@@ -1,0 +1,47 @@
+{
+  "payments-pipeline-fix": {
+    "median": 2.0,
+    "roots": [
+      "payments-pipeline-fix__Fg2v3fC",
+      "payments-pipeline-fix__G5pzazW",
+      "payments-pipeline-fix__wncUqdN"
+    ],
+    "attempts": [
+      {
+        "trial": "payments-pipeline-fix__6QSmxmf",
+        "score": 0.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T12:45:32.221953Z",
+        "exception": null
+      },
+      {
+        "trial": "payments-pipeline-fix__Fg2v3fC",
+        "score": 2.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T13:06:33.907638Z",
+        "exception": null
+      },
+      {
+        "trial": "payments-pipeline-fix__G5pzazW",
+        "score": 2.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T13:29:53.839023Z",
+        "exception": null
+      },
+      {
+        "trial": "payments-pipeline-fix__sCPQTX9",
+        "score": 0.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T12:41:56.182679Z",
+        "exception": null
+      },
+      {
+        "trial": "payments-pipeline-fix__wncUqdN",
+        "score": 2.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T14:37:54.326042Z",
+        "exception": null
+      }
+    ]
+  }
+}

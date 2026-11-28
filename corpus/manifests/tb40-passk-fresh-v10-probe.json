@@ -1,0 +1,126 @@
+{
+  "corpus_id": "tb40-passk-fresh-v10-probe",
+  "created_at": "2026-11-28T03:22:50.829184Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "b44d4434a310439c9a9f29d55af37dcfe63e4460",
+  "repo_dirty": true,
+  "config_path": "configs/harbor/tb40-passk-fresh-v10-probe.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "agent_kwargs": {
+    "reasoning_effort": "medium",
+    "version": "2.1.278",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.preinstall:PreinstalledDockerEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": 0.5,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "writes_recorded": false,
+  "tasks": [
+    {
+      "name": "terminal-bench/formal-crypto",
+      "digest": "sha256:cb4f5a280f6ac1bfcc6c919841810084e286ce3109969841e1f5739fe9f7acf7"
+    },
+    {
+      "name": "terminal-bench/html-js-filter",
+      "digest": "sha256:f211960f1f7c66ace91c3d079db073ed0f841d458db4cad1f2f943cba6cc79f3"
+    },
+    {
+      "name": "terminal-bench/layout-config-recreation",
+      "digest": "sha256:997003ffc98f6df316167de8752c9beada20cb1292588b0fa6409d87ed3a1def"
+    },
+    {
+      "name": "terminal-bench/shadow-relay",
+      "digest": "sha256:bb4928fdbe32ef9a17fe829ae45270533a07c93e071bc81c3b250f5fc4aa49b6"
+    },
+    {
+      "name": "terminal-bench/vllm-deepseek-streaming",
+      "digest": "sha256:cb78aec591411780aedf133b95ca829584ba48768bbc437487fa773afbde321d"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "tb40-passk-fresh-v10-probe",
+      "job_id": "6589e98b-cc9d-44e2-884f-3dda267c5089",
+      "job_config": {
+        "job_name": "tb40-passk-fresh-v10-probe",
+        "jobs_dir": "corpus/jobs",
+        "agent_timeout_multiplier": 0.5,
+        "n_concurrent_trials": 3,
+        "environment": {
+          "import_path": "trajlab.capture.preinstall:PreinstalledDockerEnvironment"
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+              "reasoning_effort": "medium",
+              "version": "2.1.278",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/html-js-filter",
+              "terminal-bench/vllm-deepseek-streaming",
+              "terminal-bench/shadow-relay",
+              "terminal-bench/formal-crypto",
+              "terminal-bench/layout-config-recreation"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "69ba9eef-8f29-49b4-9496-add44767b1f8",
+          "trial_name": "formal-crypto__CvUTMdc",
+          "task_name": "terminal-bench/formal-crypto",
+          "job_id": "6589e98b-cc9d-44e2-884f-3dda267c5089",
+          "job_dir": "tb40-passk-fresh-v10-probe",
+          "claude_session_id": "0ceaae03-aed5-404c-aa25-93f26c0a3ec5"
+        },
+        {
+          "trial_id": "c73fb434-40fd-44f6-ad66-0873d3a179ad",
+          "trial_name": "html-js-filter__tgX27co",
+          "task_name": "terminal-bench/html-js-filter",
+          "job_id": "6589e98b-cc9d-44e2-884f-3dda267c5089",
+          "job_dir": "tb40-passk-fresh-v10-probe",
+          "claude_session_id": "df7f570b-6d43-411a-88fa-ff113587b17b"
+        },
+        {
+          "trial_id": "941cb603-d9d8-4aa3-9e3e-ed80a0f39268",
+          "trial_name": "layout-config-recreation__EauMGAd",
+          "task_name": "terminal-bench/layout-config-recreation",
+          "job_id": "6589e98b-cc9d-44e2-884f-3dda267c5089",
+          "job_dir": "tb40-passk-fresh-v10-probe",
+          "claude_session_id": "1fd2f36b-9604-4e44-970a-cdc9c92bb968"
+        },
+        {
+          "trial_id": "4d7a3ccb-8ea6-4869-a923-13dcbfe69569",
+          "trial_name": "shadow-relay__gEw4XLM",
+          "task_name": "terminal-bench/shadow-relay",
+          "job_id": "6589e98b-cc9d-44e2-884f-3dda267c5089",
+          "job_dir": "tb40-passk-fresh-v10-probe",
+          "claude_session_id": "a9e5b7c4-2c1d-4b84-81bb-8f109c4f98bc"
+        },
+        {
+          "trial_id": "4ce0729c-4280-4363-bd62-9190d2e9dfc4",
+          "trial_name": "vllm-deepseek-streaming__Nz2jaTb",
+          "task_name": "terminal-bench/vllm-deepseek-streaming",
+          "job_id": "6589e98b-cc9d-44e2-884f-3dda267c5089",
+          "job_dir": "tb40-passk-fresh-v10-probe",
+          "claude_session_id": "85cd6684-42d7-450e-9bdf-230417179bfc"
+        }
+      ]
+    }
+  ],
+  "storage": null
+}

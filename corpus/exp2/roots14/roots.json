@@ -1,0 +1,47 @@
+{
+  "distributed-dedup": {
+    "median": 7.0,
+    "roots": [
+      "distributed-dedup__wmj78fi",
+      "distributed-dedup__oW3ES5r",
+      "distributed-dedup__JML3i2G"
+    ],
+    "attempts": [
+      {
+        "trial": "distributed-dedup__E4dWTZJ",
+        "score": 7.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T18:47:41.405095Z",
+        "exception": null
+      },
+      {
+        "trial": "distributed-dedup__JML3i2G",
+        "score": 7.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T18:22:19.178538Z",
+        "exception": null
+      },
+      {
+        "trial": "distributed-dedup__WMZ3FXG",
+        "score": 13.0,
+        "reward": 1.0,
+        "started_at": "2026-11-28T18:11:39.412512Z",
+        "exception": null
+      },
+      {
+        "trial": "distributed-dedup__oW3ES5r",
+        "score": 7.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T17:54:07.165705Z",
+        "exception": null
+      },
+      {
+        "trial": "distributed-dedup__wmj78fi",
+        "score": 7.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T17:41:09.428008Z",
+        "exception": null
+      }
+    ]
+  }
+}

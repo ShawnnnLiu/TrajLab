@@ -1,0 +1,152 @@
+{
+  "corpus_id": "tb40-passk-fresh-v10",
+  "created_at": "2026-11-28T03:59:41.444093Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "b44d4434a310439c9a9f29d55af37dcfe63e4460",
+  "repo_dirty": true,
+  "config_path": "configs/harbor/tb40-passk-fresh-v10.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "agent_kwargs": {
+    "reasoning_effort": "medium",
+    "version": "2.1.278",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.preinstall:PreinstalledDockerEnvironment",
+  "n_attempts": 5,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": 0.5,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "writes_recorded": false,
+  "tasks": [
+    {
+      "name": "terminal-bench/html-js-filter",
+      "digest": "sha256:f211960f1f7c66ace91c3d079db073ed0f841d458db4cad1f2f943cba6cc79f3"
+    },
+    {
+      "name": "terminal-bench/shadow-relay",
+      "digest": "sha256:bb4928fdbe32ef9a17fe829ae45270533a07c93e071bc81c3b250f5fc4aa49b6"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "tb40-passk-fresh-v10",
+      "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+      "job_config": {
+        "job_name": "tb40-passk-fresh-v10",
+        "jobs_dir": "corpus/jobs",
+        "n_attempts": 5,
+        "agent_timeout_multiplier": 0.5,
+        "n_concurrent_trials": 2,
+        "environment": {
+          "import_path": "trajlab.capture.preinstall:PreinstalledDockerEnvironment"
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+              "reasoning_effort": "medium",
+              "version": "2.1.278",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/html-js-filter",
+              "terminal-bench/shadow-relay"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "c305b7c0-6c09-4a75-ae4e-f167d8657e0d",
+          "trial_name": "html-js-filter__G49XNFe",
+          "task_name": "terminal-bench/html-js-filter",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "3f4d0d7e-d8ea-4ada-bb5d-b5e6c27f55ac"
+        },
+        {
+          "trial_id": "3da0db30-c64e-4f86-b4e1-9ecadf0c7a40",
+          "trial_name": "html-js-filter__Q4DcDre",
+          "task_name": "terminal-bench/html-js-filter",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "b9f9f949-39bf-4185-8691-387f7cf538a2"
+        },
+        {
+          "trial_id": "5742da36-dfe7-437e-a993-8e0a7f4e504d",
+          "trial_name": "html-js-filter__RVs9i5d",
+          "task_name": "terminal-bench/html-js-filter",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "63a1a212-c7f5-4a32-8ef4-e3eab5c568c1"
+        },
+        {
+          "trial_id": "efa56138-7b76-48c4-8781-16bf06563eda",
+          "trial_name": "html-js-filter__S2ckBkX",
+          "task_name": "terminal-bench/html-js-filter",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "2eacf406-bdc8-4558-923c-d5e45588bd0a"
+        },
+        {
+          "trial_id": "5ccb13c3-ff6c-4539-835f-64cb35af4ec1",
+          "trial_name": "html-js-filter__aDihr7N",
+          "task_name": "terminal-bench/html-js-filter",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "f5fb5e6c-adbe-4835-85cf-96ae4968f5ee"
+        },
+        {
+          "trial_id": "07aba753-03b3-4782-b764-b0cf40432645",
+          "trial_name": "shadow-relay__HcQ9qRZ",
+          "task_name": "terminal-bench/shadow-relay",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "3bd8e19a-6164-4477-8f50-1ecdae82c0d4"
+        },
+        {
+          "trial_id": "581b234a-d48c-4e30-8cdf-05d02b4345f9",
+          "trial_name": "shadow-relay__RNqCLU2",
+          "task_name": "terminal-bench/shadow-relay",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "62ad82a0-052e-42a3-b3fc-99529d074e31"
+        },
+        {
+          "trial_id": "b9de274b-5a43-47da-8c0f-b0bb33d3e70b",
+          "trial_name": "shadow-relay__sHRq9oL",
+          "task_name": "terminal-bench/shadow-relay",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "fbac48a2-6ea0-4d03-bfe6-ee37eb1b47d6"
+        },
+        {
+          "trial_id": "7746ff6c-5990-487d-b6e4-98673f69b3c2",
+          "trial_name": "shadow-relay__sqrBeVD",
+          "task_name": "terminal-bench/shadow-relay",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "037afb89-537c-4ef6-93e8-e2b454a804da"
+        },
+        {
+          "trial_id": "ea74f266-cf94-40e6-af4d-bb7ddb5cddd3",
+          "trial_name": "shadow-relay__uNQQewc",
+          "task_name": "terminal-bench/shadow-relay",
+          "job_id": "a2d24c6a-5f9b-476a-9c0b-6268d93def7e",
+          "job_dir": "tb40-passk-fresh-v10",
+          "claude_session_id": "d6b5117d-7ca1-461c-91a1-f1162e07a808"
+        }
+      ]
+    }
+  ],
+  "storage": null
+}

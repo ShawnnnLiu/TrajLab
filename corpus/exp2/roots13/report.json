@@ -1,0 +1,499 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "payments-pipeline-fix",
+   "arm": "control",
+   "chains": 3,
+   "first_pass": [
+    1,
+    2,
+    2
+   ],
+   "censored_at": [],
+   "attempts_run": 5,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "payments-pipeline-fix",
+   "arm": "record-engine",
+   "chains": 3,
+   "first_pass": [
+    1,
+    2,
+    2
+   ],
+   "censored_at": [],
+   "attempts_run": 5,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots13-pp",
+   "task": "payments-pipeline-fix",
+   "root": "payments-pipeline-fix__Fg2v3fC",
+   "arm": "control",
+   "counted": 2,
+   "first_pass": 2,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots13-pp-payments-pipeline-fix__Fg2v3fC-control-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2443,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 2,
+     "job": "roots13-pp-payments-pipeline-fix__Fg2v3fC-control-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 16.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9015,
+     "tool_calls": 31
+    }
+   ]
+  },
+  {
+   "run": "roots13-pp",
+   "task": "payments-pipeline-fix",
+   "root": "payments-pipeline-fix__Fg2v3fC",
+   "arm": "record-engine",
+   "counted": 1,
+   "first_pass": 1,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots13-pp-payments-pipeline-fix__Fg2v3fC-record-engine-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 63.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.8623,
+     "tool_calls": 83,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "roots13-pp",
+   "task": "payments-pipeline-fix",
+   "root": "payments-pipeline-fix__G5pzazW",
+   "arm": "control",
+   "counted": 1,
+   "first_pass": 1,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots13-pp-payments-pipeline-fix__G5pzazW-control-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 28.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.7474,
+     "tool_calls": 54
+    }
+   ]
+  },
+  {
+   "run": "roots13-pp",
+   "task": "payments-pipeline-fix",
+   "root": "payments-pipeline-fix__G5pzazW",
+   "arm": "record-engine",
+   "counted": 2,
+   "first_pass": 2,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots13-pp-payments-pipeline-fix__G5pzazW-record-engine-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 21.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0295,
+     "tool_calls": 40,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots13-pp-payments-pipeline-fix__G5pzazW-record-engine-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6045,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 2
+    }
+   ]
+  },
+  {
+   "run": "roots13-pp",
+   "task": "payments-pipeline-fix",
+   "root": "payments-pipeline-fix__wncUqdN",
+   "arm": "control",
+   "counted": 2,
+   "first_pass": 2,
+   "finished": true,
+   "not_counted": [
+    "roots13-pp-payments-pipeline-fix__wncUqdN-control-a1: infra (NetworkConnectionError)",
+    "roots13-pp-payments-pipeline-fix__wncUqdN-control-a1-r1: infra (ApiRateLimitError)"
+   ],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots13-pp-payments-pipeline-fix__wncUqdN-control-a1-r2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.509,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 2,
+     "job": "roots13-pp-payments-pipeline-fix__wncUqdN-control-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 43.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.2868,
+     "tool_calls": 84
+    }
+   ]
+  },
+  {
+   "run": "roots13-pp",
+   "task": "payments-pipeline-fix",
+   "root": "payments-pipeline-fix__wncUqdN",
+   "arm": "record-engine",
+   "counted": 2,
+   "first_pass": 2,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots13-pp-payments-pipeline-fix__wncUqdN-record-engine-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8523,
+     "tool_calls": 26,
+     "cut_reads": 1,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots13-pp-payments-pipeline-fix__wncUqdN-record-engine-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 23.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5892,
+     "tool_calls": 56,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 4
+    }
+   ]
+  }
+ ]
+}

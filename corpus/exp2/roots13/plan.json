@@ -1,0 +1,21 @@
+{
+ "budget": 20,
+ "arms": [
+  "control",
+  "record-engine"
+ ],
+ "label": "none: task-list extension screen of 2026-11-28 under ADR-0025, roots13 (scripts/2026-11-10_exp2_passk_chains.py)",
+ "lanes": [
+  {
+   "run": "roots13-pp",
+   "store": "corpus/stores/payments-pipeline-fix-local-v6",
+   "job": "corpus/jobs/tb40-passk-fresh-v12",
+   "trials": [
+    "payments-pipeline-fix__Fg2v3fC",
+    "payments-pipeline-fix__G5pzazW",
+    "payments-pipeline-fix__wncUqdN"
+   ],
+   "config": "configs/harbor/tb40-passk-fresh-v12.json"
+  }
+ ]
+}
