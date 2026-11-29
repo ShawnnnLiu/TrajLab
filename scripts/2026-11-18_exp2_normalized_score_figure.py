@@ -21,6 +21,9 @@ that ran out of budget early is held at its last score. No test is drawn: 36 cha
 On 2026-11-26 roots7 to roots10 were added (the notes of 2026-11-20, 2026-11-25, 2026-11-26):
 21 tasks, 63 chains per arm; freecad-platform-drawing's pass mark is 0.9.
 
+On 2026-11-28, for the paper's appendix: `--no-title` leaves the title to the caption, and
+`--runs` names the runs to pool (default `RUNS`).
+
 Prints JSON to stdout: per arm and retry, the chains, those still running, those passed, and
 the quartiles drawn.
 
@@ -59,10 +62,10 @@ PASS_MARK = {
 }
 
 
-def load(exp2: Path) -> tuple[dict[str, list[tuple[list[float], int, bool]]], int]:
+def load(exp2: Path, runs: list[str]) -> tuple[dict[str, list[tuple[list[float], int, bool]]], int]:
     """arm -> [(score per retry 0..BUDGET, attempts run + 1, passed)], one per chain."""
     roots: dict[str, float] = dict(TREND_ROOTS)
-    for run in RUNS:
+    for run in runs:
         path = exp2 / run / "roots.json"
         if path.is_file():
             for found in json.loads(path.read_text()).values():
@@ -70,7 +73,7 @@ def load(exp2: Path) -> tuple[dict[str, list[tuple[list[float], int, bool]]], in
                     roots[row["trial"]] = row["score"]
     out: dict[str, list[tuple[list[float], int, bool]]] = {}
     tasks: set[str] = set()
-    for run in RUNS:
+    for run in runs:
         for chain in json.loads((exp2 / run / "report.json").read_text())["chains"]:
             attempts = chain["attempts"]
             tasks.add(chain["task"])
@@ -92,8 +95,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--exp2", type=Path, required=True, help="Directory of the runs.")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--runs", nargs="*", default=RUNS)
+    parser.add_argument("--no-title", action="store_true")
     args = parser.parse_args()
-    data, n_tasks = load(args.exp2)
+    data, n_tasks = load(args.exp2, args.runs)
     retries = list(range(BUDGET + 1))
     fig, ax = plt.subplots(figsize=(9.5, 4.6))
     drawn = {}
@@ -127,8 +132,9 @@ def main() -> None:
     ax.set_ylim(0, 1.03)
     ax.set_xlabel("retry (0 is the chain's root)")
     ax.set_ylabel("score as a fraction of the pass mark")
-    ax.set_title(f"{n_tasks} tasks, {n} chains per arm: normalized score by retry",
-                 loc="left", fontweight="bold", fontsize=10)  # fmt: skip
+    if not args.no_title:
+        ax.set_title(f"{n_tasks} tasks, {n} chains per arm: normalized score by retry",
+                     loc="left", fontweight="bold", fontsize=10)  # fmt: skip
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="#e6e5e0", lw=0.5)
     ax.legend(frameon=False, fontsize=9, loc="lower right", title_fontsize=8,

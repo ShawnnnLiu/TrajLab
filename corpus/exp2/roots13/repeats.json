@@ -1,0 +1,68 @@
+{
+  "totals": {
+    "payments-pipeline-fix/control": {
+      "attempts": 5,
+      "repeats": 0,
+      "same_answer": 0
+    },
+    "payments-pipeline-fix/record-engine": {
+      "attempts": 5,
+      "repeats": 0,
+      "same_answer": 0
+    }
+  },
+  "chains": [
+    {
+      "task": "payments-pipeline-fix",
+      "root": "payments-pipeline-fix__Fg2v3fC",
+      "arm": "control",
+      "repeats": [
+        0,
+        0
+      ]
+    },
+    {
+      "task": "payments-pipeline-fix",
+      "root": "payments-pipeline-fix__Fg2v3fC",
+      "arm": "record-engine",
+      "repeats": [
+        0
+      ]
+    },
+    {
+      "task": "payments-pipeline-fix",
+      "root": "payments-pipeline-fix__G5pzazW",
+      "arm": "control",
+      "repeats": [
+        0
+      ]
+    },
+    {
+      "task": "payments-pipeline-fix",
+      "root": "payments-pipeline-fix__G5pzazW",
+      "arm": "record-engine",
+      "repeats": [
+        0,
+        0
+      ]
+    },
+    {
+      "task": "payments-pipeline-fix",
+      "root": "payments-pipeline-fix__wncUqdN",
+      "arm": "control",
+      "repeats": [
+        0,
+        0
+      ]
+    },
+    {
+      "task": "payments-pipeline-fix",
+      "root": "payments-pipeline-fix__wncUqdN",
+      "arm": "record-engine",
+      "repeats": [
+        0,
+        0
+      ]
+    }
+  ]
+}

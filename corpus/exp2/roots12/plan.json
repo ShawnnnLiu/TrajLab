@@ -1,0 +1,21 @@
+{
+ "budget": 20,
+ "arms": [
+  "control",
+  "record-engine"
+ ],
+ "label": "none: task-list extension screen of 2026-11-28 under ADR-0025, roots12 (scripts/2026-11-10_exp2_passk_chains.py)",
+ "lanes": [
+  {
+   "run": "roots12-lr",
+   "store": "corpus/stores/layout-config-recreation-local-v6",
+   "job": "corpus/jobs/tb40-passk-fresh-v11",
+   "trials": [
+    "layout-config-recreation__U9ETvsv",
+    "layout-config-recreation__UnHpBPq",
+    "layout-config-recreation__ykFtm8P"
+   ],
+   "config": "configs/harbor/tb40-passk-fresh-v11.json"
+  }
+ ]
+}

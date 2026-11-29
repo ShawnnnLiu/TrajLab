@@ -1,0 +1,107 @@
+{
+  "corpus_id": "tb40-passk-fresh-v13",
+  "created_at": "2026-11-28T19:01:28.602487Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "b44d4434a310439c9a9f29d55af37dcfe63e4460",
+  "repo_dirty": true,
+  "config_path": "configs/harbor/tb40-passk-fresh-v13.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "agent_kwargs": {
+    "reasoning_effort": "medium",
+    "version": "2.1.278",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.preinstall:PreinstalledDockerEnvironment",
+  "n_attempts": 5,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": 0.5,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "writes_recorded": false,
+  "tasks": [
+    {
+      "name": "terminal-bench/distributed-dedup",
+      "digest": "sha256:a645441376fea3d5b1acc15b64fe288eb0bb835724f6bf7a21adb1eca2bb814d"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "tb40-passk-fresh-v13",
+      "job_id": "59feb16d-8fc0-4d19-8f6e-35a1c8036676",
+      "job_config": {
+        "job_name": "tb40-passk-fresh-v13",
+        "jobs_dir": "corpus/jobs",
+        "n_attempts": 5,
+        "agent_timeout_multiplier": 0.5,
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.preinstall:PreinstalledDockerEnvironment"
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+              "reasoning_effort": "medium",
+              "version": "2.1.278",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/distributed-dedup"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "5d970825-7c4a-40e8-acfc-9e772a212b33",
+          "trial_name": "distributed-dedup__E4dWTZJ",
+          "task_name": "terminal-bench/distributed-dedup",
+          "job_id": "59feb16d-8fc0-4d19-8f6e-35a1c8036676",
+          "job_dir": "tb40-passk-fresh-v13",
+          "claude_session_id": "fb839ba3-5c8f-4c82-acce-9dbfa888eb20"
+        },
+        {
+          "trial_id": "7aff5960-812e-4e20-b7b0-c37bf9abaaf4",
+          "trial_name": "distributed-dedup__JML3i2G",
+          "task_name": "terminal-bench/distributed-dedup",
+          "job_id": "59feb16d-8fc0-4d19-8f6e-35a1c8036676",
+          "job_dir": "tb40-passk-fresh-v13",
+          "claude_session_id": "553007e6-024c-4e84-adb6-c835e2aee516"
+        },
+        {
+          "trial_id": "52947f04-be41-4609-a908-ff46512bf3ba",
+          "trial_name": "distributed-dedup__WMZ3FXG",
+          "task_name": "terminal-bench/distributed-dedup",
+          "job_id": "59feb16d-8fc0-4d19-8f6e-35a1c8036676",
+          "job_dir": "tb40-passk-fresh-v13",
+          "claude_session_id": "daf83c20-9262-4d26-b7e7-eaab391a8ceb"
+        },
+        {
+          "trial_id": "eb3861fe-5a12-48c1-93a7-b33c8fa6827c",
+          "trial_name": "distributed-dedup__oW3ES5r",
+          "task_name": "terminal-bench/distributed-dedup",
+          "job_id": "59feb16d-8fc0-4d19-8f6e-35a1c8036676",
+          "job_dir": "tb40-passk-fresh-v13",
+          "claude_session_id": "e0b0292e-dcdb-4cf6-aa29-c75f21ee9d5d"
+        },
+        {
+          "trial_id": "fae739aa-cd8e-4c38-bdf6-be48f1ac5bdd",
+          "trial_name": "distributed-dedup__wmj78fi",
+          "task_name": "terminal-bench/distributed-dedup",
+          "job_id": "59feb16d-8fc0-4d19-8f6e-35a1c8036676",
+          "job_dir": "tb40-passk-fresh-v13",
+          "claude_session_id": "acb1e2e0-ae2e-432c-882f-98326b849cc8"
+        }
+      ]
+    }
+  ],
+  "storage": null
+}

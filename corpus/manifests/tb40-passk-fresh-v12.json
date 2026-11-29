@@ -1,0 +1,152 @@
+{
+  "corpus_id": "tb40-passk-fresh-v12",
+  "created_at": "2026-11-28T16:16:14.884324Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "b44d4434a310439c9a9f29d55af37dcfe63e4460",
+  "repo_dirty": true,
+  "config_path": "configs/harbor/tb40-passk-fresh-v12.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "agent_kwargs": {
+    "reasoning_effort": "medium",
+    "version": "2.1.278",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.preinstall:PreinstalledDockerEnvironment",
+  "n_attempts": 5,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": 0.5,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "writes_recorded": false,
+  "tasks": [
+    {
+      "name": "terminal-bench/payments-pipeline-fix",
+      "digest": "sha256:ed92bf0b59203522407a2f628f186ccd11ee300a7a1ee04641f9510e46db1f14"
+    },
+    {
+      "name": "terminal-bench/wdm-design",
+      "digest": "sha256:99aa16fb8df2da75e69948e78ccefb69360c439d981011ce08efd57e7e918a91"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "tb40-passk-fresh-v12",
+      "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+      "job_config": {
+        "job_name": "tb40-passk-fresh-v12",
+        "jobs_dir": "corpus/jobs",
+        "n_attempts": 5,
+        "agent_timeout_multiplier": 0.5,
+        "n_concurrent_trials": 2,
+        "environment": {
+          "import_path": "trajlab.capture.preinstall:PreinstalledDockerEnvironment"
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+              "reasoning_effort": "medium",
+              "version": "2.1.278",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/payments-pipeline-fix",
+              "terminal-bench/wdm-design"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "ba2d7305-be98-4441-8cb4-ed054a74ae7d",
+          "trial_name": "payments-pipeline-fix__6QSmxmf",
+          "task_name": "terminal-bench/payments-pipeline-fix",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "b92465bc-c46c-4c35-b0c9-67285ee74800"
+        },
+        {
+          "trial_id": "c53f46cc-79a6-455a-96ca-0d9eff19ef30",
+          "trial_name": "payments-pipeline-fix__Fg2v3fC",
+          "task_name": "terminal-bench/payments-pipeline-fix",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "c48d9038-125d-4c9f-b6da-25cd28f5ef1c"
+        },
+        {
+          "trial_id": "586284fa-bb3d-4eb1-a037-803a9b8c5cfa",
+          "trial_name": "payments-pipeline-fix__G5pzazW",
+          "task_name": "terminal-bench/payments-pipeline-fix",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "1827d088-0dff-4328-b4cd-0206f3e46802"
+        },
+        {
+          "trial_id": "007f7bcb-3ad9-4101-a516-4fea9c94eb62",
+          "trial_name": "payments-pipeline-fix__sCPQTX9",
+          "task_name": "terminal-bench/payments-pipeline-fix",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "03c82583-06cd-4478-a39b-694ae53a2eeb"
+        },
+        {
+          "trial_id": "2f7c6e32-c55a-4af1-a7ab-ae17c047bfd7",
+          "trial_name": "payments-pipeline-fix__wncUqdN",
+          "task_name": "terminal-bench/payments-pipeline-fix",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "a17457d8-f95f-4915-8eb0-e011bb5be9b1"
+        },
+        {
+          "trial_id": "11e18d80-45a4-44cc-ae69-53f74f099b4d",
+          "trial_name": "wdm-design__6jVut6M",
+          "task_name": "terminal-bench/wdm-design",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "8a5e0c2e-7341-49c1-84a4-2f7669bc090b"
+        },
+        {
+          "trial_id": "e790950c-a20f-4a45-a5e5-1b0281bc53d0",
+          "trial_name": "wdm-design__RXGvvXh",
+          "task_name": "terminal-bench/wdm-design",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "5d4fd21a-9df0-4ba2-94a0-5c5ae2e64916"
+        },
+        {
+          "trial_id": "6f10b703-9e61-4c46-b9ee-f79cc8154032",
+          "trial_name": "wdm-design__jdkwQr6",
+          "task_name": "terminal-bench/wdm-design",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "9b03dc10-b652-474b-b374-51e1bc94c82c"
+        },
+        {
+          "trial_id": "dabe2481-87d9-404e-9fa6-952fb9381b58",
+          "trial_name": "wdm-design__kxRgPVA",
+          "task_name": "terminal-bench/wdm-design",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "ac3ded80-f5ea-45fb-be60-1b23690e1a5d"
+        },
+        {
+          "trial_id": "5c29cedd-9077-46c1-b3d8-19f05d926b03",
+          "trial_name": "wdm-design__w6FapMD",
+          "task_name": "terminal-bench/wdm-design",
+          "job_id": "f954791a-e213-4528-aa2e-70e773cd3c83",
+          "job_dir": "tb40-passk-fresh-v12",
+          "claude_session_id": "33ccc720-3bc4-4a92-a13f-3c523a0dafd6"
+        }
+      ]
+    }
+  ],
+  "storage": null
+}

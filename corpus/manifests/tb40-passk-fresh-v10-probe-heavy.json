@@ -1,0 +1,100 @@
+{
+  "corpus_id": "tb40-passk-fresh-v10-probe-heavy",
+  "created_at": "2026-11-28T12:40:54.674167Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "b44d4434a310439c9a9f29d55af37dcfe63e4460",
+  "repo_dirty": true,
+  "config_path": "configs/harbor/tb40-passk-fresh-v10-probe-heavy.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "agent_kwargs": {
+    "reasoning_effort": "medium",
+    "version": "2.1.278",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.preinstall:PreinstalledDockerEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": 0.5,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "writes_recorded": false,
+  "tasks": [
+    {
+      "name": "terminal-bench/distributed-dedup",
+      "digest": "sha256:a645441376fea3d5b1acc15b64fe288eb0bb835724f6bf7a21adb1eca2bb814d"
+    },
+    {
+      "name": "terminal-bench/payments-pipeline-fix",
+      "digest": "sha256:ed92bf0b59203522407a2f628f186ccd11ee300a7a1ee04641f9510e46db1f14"
+    },
+    {
+      "name": "terminal-bench/wdm-design",
+      "digest": "sha256:99aa16fb8df2da75e69948e78ccefb69360c439d981011ce08efd57e7e918a91"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "tb40-passk-fresh-v10-probe-heavy",
+      "job_id": "5eb6dad7-d992-4607-b71f-989c9c03a62b",
+      "job_config": {
+        "job_name": "tb40-passk-fresh-v10-probe-heavy",
+        "jobs_dir": "corpus/jobs",
+        "agent_timeout_multiplier": 0.5,
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.preinstall:PreinstalledDockerEnvironment"
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+              "reasoning_effort": "medium",
+              "version": "2.1.278",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/distributed-dedup",
+              "terminal-bench/wdm-design",
+              "terminal-bench/payments-pipeline-fix"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "2f4ae22f-3c03-4df6-ae73-6dacb8d4b5eb",
+          "trial_name": "distributed-dedup__RBNPfqQ",
+          "task_name": "terminal-bench/distributed-dedup",
+          "job_id": "5eb6dad7-d992-4607-b71f-989c9c03a62b",
+          "job_dir": "tb40-passk-fresh-v10-probe-heavy",
+          "claude_session_id": "78a23c19-1706-4f4c-8fca-ffcc25989de7"
+        },
+        {
+          "trial_id": "b6628f8d-2a30-4fdb-8c42-4bd3bfedabd3",
+          "trial_name": "payments-pipeline-fix__JajXMH3",
+          "task_name": "terminal-bench/payments-pipeline-fix",
+          "job_id": "5eb6dad7-d992-4607-b71f-989c9c03a62b",
+          "job_dir": "tb40-passk-fresh-v10-probe-heavy",
+          "claude_session_id": "c2adaf2b-c013-44ca-b546-01100a1a2d49"
+        },
+        {
+          "trial_id": "5318fc6e-df17-455f-8fd9-a57d9e9df856",
+          "trial_name": "wdm-design__sbNrJU7",
+          "task_name": "terminal-bench/wdm-design",
+          "job_id": "5eb6dad7-d992-4607-b71f-989c9c03a62b",
+          "job_dir": "tb40-passk-fresh-v10-probe-heavy",
+          "claude_session_id": "2c807502-07d8-480a-92ff-b62d8627d761"
+        }
+      ]
+    }
+  ],
+  "storage": null
+}

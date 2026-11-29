@@ -1,0 +1,100 @@
+{
+  "corpus_id": "tb40-passk-fresh-v10-probe2",
+  "created_at": "2026-11-28T07:39:39.804090Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "b44d4434a310439c9a9f29d55af37dcfe63e4460",
+  "repo_dirty": true,
+  "config_path": "configs/harbor/tb40-passk-fresh-v10-probe2.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "agent_kwargs": {
+    "reasoning_effort": "medium",
+    "version": "2.1.278",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.preinstall:PreinstalledDockerEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": 0.5,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "writes_recorded": false,
+  "tasks": [
+    {
+      "name": "terminal-bench/cumulative-layout-shift",
+      "digest": "sha256:d9805202ade29c603a55f5aa5af27a794a2ed3897e05e8ff0a484b4a84a0ed8a"
+    },
+    {
+      "name": "terminal-bench/layout-config-recreation",
+      "digest": "sha256:997003ffc98f6df316167de8752c9beada20cb1292588b0fa6409d87ed3a1def"
+    },
+    {
+      "name": "terminal-bench/uefi-bootkit",
+      "digest": "sha256:f17de5664e18ba15b6af2262c35954093fdfcfe7f2852e8ea57dd4a6f131a208"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "tb40-passk-fresh-v10-probe2",
+      "job_id": "42d2678d-efff-4352-8726-f030cd0d71f0",
+      "job_config": {
+        "job_name": "tb40-passk-fresh-v10-probe2",
+        "jobs_dir": "corpus/jobs",
+        "agent_timeout_multiplier": 0.5,
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.preinstall:PreinstalledDockerEnvironment"
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+              "reasoning_effort": "medium",
+              "version": "2.1.278",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/layout-config-recreation",
+              "terminal-bench/cumulative-layout-shift",
+              "terminal-bench/uefi-bootkit"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "99118dac-e9b9-47d0-9602-c4541a1be775",
+          "trial_name": "cumulative-layout-shift__qN8gH9y",
+          "task_name": "terminal-bench/cumulative-layout-shift",
+          "job_id": "42d2678d-efff-4352-8726-f030cd0d71f0",
+          "job_dir": "tb40-passk-fresh-v10-probe2",
+          "claude_session_id": "f238d2a2-7bb4-4487-91f9-d6367dae0790"
+        },
+        {
+          "trial_id": "73956478-5ef3-4395-b059-36fe91667c40",
+          "trial_name": "layout-config-recreation__5JbyB6P",
+          "task_name": "terminal-bench/layout-config-recreation",
+          "job_id": "42d2678d-efff-4352-8726-f030cd0d71f0",
+          "job_dir": "tb40-passk-fresh-v10-probe2",
+          "claude_session_id": "c6b33bc9-5749-461c-b1f0-6a81738c3bc1"
+        },
+        {
+          "trial_id": "77b0b935-ee4b-445b-bd7c-e65f99eac416",
+          "trial_name": "uefi-bootkit__SERQKsS",
+          "task_name": "terminal-bench/uefi-bootkit",
+          "job_id": "42d2678d-efff-4352-8726-f030cd0d71f0",
+          "job_dir": "tb40-passk-fresh-v10-probe2",
+          "claude_session_id": "4efc990a-fae0-4839-9f7c-e77d2841add1"
+        }
+      ]
+    }
+  ],
+  "storage": null
+}

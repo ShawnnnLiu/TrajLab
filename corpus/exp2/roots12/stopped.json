@@ -1,0 +1,18 @@
+{
+  "stopped_at": "2026-11-28 10:12 EST",
+  "reason": "image size on retry: the first retry of each arm ran `pip install numpy scipy` (about 267 MB) within its first eight tool calls, and every later checkpoint then holds about 0.27 GB, so a retry of 45 to 75 checkpoints is 10 to 16 GB and passes the 12 GB guard before it ends",
+  "attempts_in_flight": {
+    "layout-config-recreation__giKCSuQ": {
+      "job": "roots12-lr-layout-config-recreation__U9ETvsv-control-a1",
+      "checkpoints": 26,
+      "bytes_gb": 5.66
+    },
+    "layout-config-recreation__YLf4Mad": {
+      "job": "roots12-lr-layout-config-recreation__U9ETvsv-record-engine-a1",
+      "checkpoints": 19,
+      "bytes_gb": 3.23
+    }
+  },
+  "kept": "roots (U9ETvsv, UnHpBPq, ykFtm8P) with their checkpoint images, the store, the plan, and the chain logs; no attempt is counted",
+  "resume": "the chain run resumes from disk with the same command; it needs one attempt at a time and a higher size cap, which is the owner's call"
+}

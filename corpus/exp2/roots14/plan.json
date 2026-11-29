@@ -1,0 +1,21 @@
+{
+ "budget": 20,
+ "arms": [
+  "control",
+  "record-engine"
+ ],
+ "label": "none: task-list extension screen of 2026-11-28 under ADR-0025, roots14 (scripts/2026-11-10_exp2_passk_chains.py)",
+ "lanes": [
+  {
+   "run": "roots14-dd",
+   "store": "corpus/stores/distributed-dedup-local-v6",
+   "job": "corpus/jobs/tb40-passk-fresh-v13",
+   "trials": [
+    "distributed-dedup__wmj78fi",
+    "distributed-dedup__oW3ES5r",
+    "distributed-dedup__JML3i2G"
+   ],
+   "config": "configs/harbor/tb40-passk-fresh-v13.json"
+  }
+ ]
+}

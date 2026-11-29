@@ -1,0 +1,47 @@
+{
+  "layout-config-recreation": {
+    "median": 10.0,
+    "roots": [
+      "layout-config-recreation__U9ETvsv",
+      "layout-config-recreation__UnHpBPq",
+      "layout-config-recreation__ykFtm8P"
+    ],
+    "attempts": [
+      {
+        "trial": "layout-config-recreation__5AxrcgP",
+        "score": 10.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T07:40:24.314815Z",
+        "exception": "AgentTimeoutError"
+      },
+      {
+        "trial": "layout-config-recreation__C4cbFC5",
+        "score": 10.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T09:12:30.845493Z",
+        "exception": "ApiRateLimitError"
+      },
+      {
+        "trial": "layout-config-recreation__U9ETvsv",
+        "score": 10.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T07:40:24.205309Z",
+        "exception": null
+      },
+      {
+        "trial": "layout-config-recreation__UnHpBPq",
+        "score": 10.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T08:38:36.713847Z",
+        "exception": null
+      },
+      {
+        "trial": "layout-config-recreation__ykFtm8P",
+        "score": 10.0,
+        "reward": 0.0,
+        "started_at": "2026-11-28T09:45:28.761914Z",
+        "exception": null
+      }
+    ]
+  }
+}
