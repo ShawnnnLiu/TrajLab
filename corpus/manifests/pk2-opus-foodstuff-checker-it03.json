@@ -1,0 +1,76 @@
+{
+  "corpus_id": "pk2-opus-foodstuff-checker-it03",
+  "created_at": "2026-11-30T21:57:15.384361Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "8e301236b0e08a7b556141bf4f0849de37938b34",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-opus-foodstuff-checker-it03.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-opus-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json",
+    "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/opus-foodstuff-checker/it03/prompt-template.j2"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/foodstuff-beta-activity",
+      "digest": "sha256:52adca169e97e15fe8692986470b6556f478e7348a37c58739a5bdb3f02cc45a"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-opus-foodstuff-checker-it03",
+      "job_id": "699bd060-d55d-4097-98ca-06a55c8fc8a1",
+      "job_config": {
+        "job_name": "pk2-opus-foodstuff-checker-it03",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/opus-foodstuff-checker/it03/changed.tar.gz",
+            "context_dir": "/srv/trajlab/jobs/_passk-pk2/opus-foodstuff-checker/it02/previous"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-opus-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json",
+              "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/opus-foodstuff-checker/it03/prompt-template.j2"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/foodstuff-beta-activity"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "3d69621a-30c1-4ce0-ad49-e5b391119ffe",
+          "trial_name": "foodstuff-beta-activity__kEW2He6",
+          "task_name": "terminal-bench/foodstuff-beta-activity",
+          "job_id": "699bd060-d55d-4097-98ca-06a55c8fc8a1",
+          "job_dir": "pk2-opus-foodstuff-checker-it03",
+          "claude_session_id": "2d4b244a-9a40-4921-b84d-0763c000a597"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
