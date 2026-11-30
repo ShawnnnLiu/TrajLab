@@ -1,0 +1,76 @@
+{
+  "corpus_id": "pk2-opus-bun-analyzer-it05",
+  "created_at": "2026-11-30T21:15:21.977225Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "0f1f6093dca8033466a300c8b3f0099e3c4ecd25",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-opus-bun-analyzer-it05.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-opus-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json",
+    "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/opus-bun-analyzer/it05/prompt-template.j2"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/bun-sourcemap-leak",
+      "digest": "sha256:e55ae542f338f50f4468d940c7d7c93a45d34fd418dc6cc5883c1fedc753603a"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-opus-bun-analyzer-it05",
+      "job_id": "c04b10e8-e968-456c-9246-e098b007af0a",
+      "job_config": {
+        "job_name": "pk2-opus-bun-analyzer-it05",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/opus-bun-analyzer/it05/changed.tar.gz",
+            "context_dir": "/srv/trajlab/jobs/_passk-pk2/opus-bun-analyzer/it04/previous"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-opus-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json",
+              "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/opus-bun-analyzer/it05/prompt-template.j2"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/bun-sourcemap-leak"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "eea89e52-c619-4abb-abe1-5adde088ac70",
+          "trial_name": "bun-sourcemap-leak__U4jkkgz",
+          "task_name": "terminal-bench/bun-sourcemap-leak",
+          "job_id": "c04b10e8-e968-456c-9246-e098b007af0a",
+          "job_dir": "pk2-opus-bun-analyzer-it05",
+          "claude_session_id": "f06b4cc1-06b2-44dc-ae5a-e9a829428b0d"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
