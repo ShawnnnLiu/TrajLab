@@ -1,0 +1,76 @@
+{
+  "corpus_id": "pk2-haiku-glycan-raw-it04",
+  "created_at": "2026-11-30T19:34:07.711078Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "95062665c4346c562af4a61496c201ff557a0b92",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-haiku-glycan-raw-it04.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-haiku-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json",
+    "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/haiku-glycan-raw/it04/prompt-template.j2"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/glycan-ms2-elucidation",
+      "digest": "sha256:80bf0ef924d6ba9a4323172f5a13df1734609914ddd086deef2da0288e9c560d"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-haiku-glycan-raw-it04",
+      "job_id": "083363e0-eec3-46e2-9c11-4b0dc222b0c5",
+      "job_config": {
+        "job_name": "pk2-haiku-glycan-raw-it04",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/haiku-glycan-raw/it04/changed.tar.gz",
+            "context_dir": "/srv/trajlab/jobs/_passk-pk2/haiku-glycan-raw/it03/previous"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-haiku-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json",
+              "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/haiku-glycan-raw/it04/prompt-template.j2"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/glycan-ms2-elucidation"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "3f6bc4dc-bb0e-4192-92ef-1848321d440d",
+          "trial_name": "glycan-ms2-elucidation__7kXnPn4",
+          "task_name": "terminal-bench/glycan-ms2-elucidation",
+          "job_id": "083363e0-eec3-46e2-9c11-4b0dc222b0c5",
+          "job_dir": "pk2-haiku-glycan-raw-it04",
+          "claude_session_id": "f76b4a0a-f0c3-4456-98f0-65ba6df19491"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
