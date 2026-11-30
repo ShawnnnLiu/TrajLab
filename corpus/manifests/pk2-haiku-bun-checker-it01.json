@@ -1,0 +1,73 @@
+{
+  "corpus_id": "pk2-haiku-bun-checker-it01",
+  "created_at": "2026-11-30T21:41:03.127544Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "03469c229f1e8db26a8eb4819f4d6d39e5af5c60",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-haiku-bun-checker-it01.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-haiku-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/bun-sourcemap-leak",
+      "digest": "sha256:e55ae542f338f50f4468d940c7d7c93a45d34fd418dc6cc5883c1fedc753603a"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-haiku-bun-checker-it01",
+      "job_id": "cad01b37-8a3a-4960-8d63-66d25e2934db",
+      "job_config": {
+        "job_name": "pk2-haiku-bun-checker-it01",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/haiku-bun-checker/it01/changed.tar.gz"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-haiku-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/bun-sourcemap-leak"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "ec9321d2-f891-4e38-afa5-a37f4423761c",
+          "trial_name": "bun-sourcemap-leak__W9NdHJs",
+          "task_name": "terminal-bench/bun-sourcemap-leak",
+          "job_id": "cad01b37-8a3a-4960-8d63-66d25e2934db",
+          "job_dir": "pk2-haiku-bun-checker-it01",
+          "claude_session_id": "e8cd145f-1d38-4f47-9a2b-dccd7ee69452"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
