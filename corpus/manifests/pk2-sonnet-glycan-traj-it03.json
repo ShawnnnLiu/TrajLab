@@ -1,0 +1,76 @@
+{
+  "corpus_id": "pk2-sonnet-glycan-traj-it03",
+  "created_at": "2026-11-30T20:15:20.794559Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "cd94c4a21feec83e6f029ad90a682112d0584d67",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-sonnet-glycan-traj-it03.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json",
+    "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/sonnet-glycan-traj/it03/prompt-template.j2"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/glycan-ms2-elucidation",
+      "digest": "sha256:80bf0ef924d6ba9a4323172f5a13df1734609914ddd086deef2da0288e9c560d"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-sonnet-glycan-traj-it03",
+      "job_id": "2a0f09ac-a769-4558-b131-1a9fc73009b2",
+      "job_config": {
+        "job_name": "pk2-sonnet-glycan-traj-it03",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/sonnet-glycan-traj/it03/changed.tar.gz",
+            "context_dir": "/srv/trajlab/jobs/_passk-pk2/sonnet-glycan-traj/it02/previous"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json",
+              "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/sonnet-glycan-traj/it03/prompt-template.j2"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/glycan-ms2-elucidation"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "26ea890b-5e4d-47bc-89e5-389150c6715c",
+          "trial_name": "glycan-ms2-elucidation__CQ2KHi6",
+          "task_name": "terminal-bench/glycan-ms2-elucidation",
+          "job_id": "2a0f09ac-a769-4558-b131-1a9fc73009b2",
+          "job_dir": "pk2-sonnet-glycan-traj-it03",
+          "claude_session_id": "8b088df2-aac8-4b8d-ab6a-1bf386099d8e"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
