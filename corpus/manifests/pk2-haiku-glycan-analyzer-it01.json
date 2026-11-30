@@ -1,0 +1,73 @@
+{
+  "corpus_id": "pk2-haiku-glycan-analyzer-it01",
+  "created_at": "2026-11-30T21:00:16.515500Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "0995a2d64b3dd07362f6df5fe97986a466cb2ed6",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-haiku-glycan-analyzer-it01.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-haiku-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/glycan-ms2-elucidation",
+      "digest": "sha256:80bf0ef924d6ba9a4323172f5a13df1734609914ddd086deef2da0288e9c560d"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-haiku-glycan-analyzer-it01",
+      "job_id": "301e2cca-4297-4618-9396-245de6626554",
+      "job_config": {
+        "job_name": "pk2-haiku-glycan-analyzer-it01",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/haiku-glycan-analyzer/it01/changed.tar.gz"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-haiku-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/glycan-ms2-elucidation"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "c85fce22-dfb6-4d82-a5ee-4c6658ae5c74",
+          "trial_name": "glycan-ms2-elucidation__PxvHGaS",
+          "task_name": "terminal-bench/glycan-ms2-elucidation",
+          "job_id": "301e2cca-4297-4618-9396-245de6626554",
+          "job_dir": "pk2-haiku-glycan-analyzer-it01",
+          "claude_session_id": "89d164c3-046e-49ee-8110-76cc2875970f"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
