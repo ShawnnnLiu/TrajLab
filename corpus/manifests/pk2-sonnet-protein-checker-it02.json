@@ -1,0 +1,76 @@
+{
+  "corpus_id": "pk2-sonnet-protein-checker-it02",
+  "created_at": "2026-11-30T22:21:22.141014Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "0ee55b904551f6c608a29a3cebb5bb53b7b7012a",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-sonnet-protein-checker-it02.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json",
+    "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/sonnet-protein-checker/it02/prompt-template.j2"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/protein-autointerp-disulfide",
+      "digest": "sha256:6b70d5b8b2ed87b10cd58461c58981d4296f504eda0869c63cd6b0fb2b9edfb9"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-sonnet-protein-checker-it02",
+      "job_id": "749b9628-4ec1-4fd6-aa25-8bfd8dd06bb9",
+      "job_config": {
+        "job_name": "pk2-sonnet-protein-checker-it02",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/sonnet-protein-checker/it02/changed.tar.gz",
+            "context_dir": "/srv/trajlab/jobs/_passk-pk2/sonnet-protein-checker/it01/previous"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json",
+              "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/sonnet-protein-checker/it02/prompt-template.j2"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/protein-autointerp-disulfide"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "c14c531c-001b-4f1d-99a2-09228f4dcb00",
+          "trial_name": "protein-autointerp-disulfide__k2n6vp5",
+          "task_name": "terminal-bench/protein-autointerp-disulfide",
+          "job_id": "749b9628-4ec1-4fd6-aa25-8bfd8dd06bb9",
+          "job_dir": "pk2-sonnet-protein-checker-it02",
+          "claude_session_id": "fbc3b286-ed4c-40c4-98af-573c6fd4be20"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
