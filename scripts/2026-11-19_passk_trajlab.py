@@ -75,6 +75,7 @@ MODELS = {  # Dean's model ids on OpenRouter
     "sonnet": "anthropic/claude-sonnet-5.5",
     "glm": "z-ai/glm-5.3",
     "astra": "openai/gpt-6-astra",
+    "haiku": "anthropic/claude-haiku-5.5",
 }
 TASKS = {
     "bun": "bun-sourcemap-leak",
