@@ -1,0 +1,76 @@
+{
+  "corpus_id": "pk2-sonnet-foodstuff-raw-it05",
+  "created_at": "2026-11-30T19:27:07.837302Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "3a07f42cba05ae1cb81bcd512baf557ac4a040e1",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-sonnet-foodstuff-raw-it05.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-sonnet-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json",
+    "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/sonnet-foodstuff-raw/it05/prompt-template.j2"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/foodstuff-beta-activity",
+      "digest": "sha256:52adca169e97e15fe8692986470b6556f478e7348a37c58739a5bdb3f02cc45a"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-sonnet-foodstuff-raw-it05",
+      "job_id": "f8c8af11-1ad6-41ff-ba7e-a88b80f59aad",
+      "job_config": {
+        "job_name": "pk2-sonnet-foodstuff-raw-it05",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/sonnet-foodstuff-raw/it05/changed.tar.gz",
+            "context_dir": "/srv/trajlab/jobs/_passk-pk2/sonnet-foodstuff-raw/it04/previous"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json",
+              "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/sonnet-foodstuff-raw/it05/prompt-template.j2"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/foodstuff-beta-activity"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "4d1dcd28-cc7b-46a3-b5bd-d1b495d5bf84",
+          "trial_name": "foodstuff-beta-activity__vDL3bye",
+          "task_name": "terminal-bench/foodstuff-beta-activity",
+          "job_id": "f8c8af11-1ad6-41ff-ba7e-a88b80f59aad",
+          "job_dir": "pk2-sonnet-foodstuff-raw-it05",
+          "claude_session_id": "0ee2cd37-50a5-48d4-a1cb-e57bdb551fa5"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
