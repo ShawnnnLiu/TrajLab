@@ -1,0 +1,76 @@
+{
+  "corpus_id": "pk2-opus-impeller-analyzer-it04",
+  "created_at": "2026-11-30T21:49:33.318885Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "b3dd070af2e43f62ccbd1d40960ecf5d43692a15",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-opus-impeller-analyzer-it04.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-opus-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json",
+    "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/opus-impeller-analyzer/it04/prompt-template.j2"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/freecad-impeller",
+      "digest": "sha256:40d322e979d30dd53c0a9330445b8799cf5c02099b0718a3b3ad15231b366dba"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-opus-impeller-analyzer-it04",
+      "job_id": "fac7888a-a8c6-421a-8bda-159cddf9943f",
+      "job_config": {
+        "job_name": "pk2-opus-impeller-analyzer-it04",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/opus-impeller-analyzer/it04/changed.tar.gz",
+            "context_dir": "/srv/trajlab/jobs/_passk-pk2/opus-impeller-analyzer/it03/previous"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-opus-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json",
+              "prompt_template_path": "/srv/trajlab/jobs/_passk-pk2/opus-impeller-analyzer/it04/prompt-template.j2"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/freecad-impeller"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "33572850-2328-47ee-ac27-0ca80eefcf66",
+          "trial_name": "freecad-impeller__z2xs7MS",
+          "task_name": "terminal-bench/freecad-impeller",
+          "job_id": "fac7888a-a8c6-421a-8bda-159cddf9943f",
+          "job_dir": "pk2-opus-impeller-analyzer-it04",
+          "claude_session_id": "8e3e0de0-e86b-41bf-b61e-db78f6e1abcd"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
