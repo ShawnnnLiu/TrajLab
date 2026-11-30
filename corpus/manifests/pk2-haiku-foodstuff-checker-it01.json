@@ -1,0 +1,73 @@
+{
+  "corpus_id": "pk2-haiku-foodstuff-checker-it01",
+  "created_at": "2026-11-30T21:50:15.269345Z",
+  "harbor_version": "0.23.0",
+  "repo_sha": "feba1e72af94c5a16174d839bf6e8532ec80fda9",
+  "repo_dirty": false,
+  "config_path": "corpus/jobs/_passk-pk2/configs/pk2-haiku-foodstuff-checker-it01.json",
+  "agent_name": "claude-code",
+  "model_name": "anthropic/claude-haiku-5.5",
+  "agent_kwargs": {
+    "version": "2.1.318",
+    "config": "configs/claude-code/settings.hooks.json"
+  },
+  "environment_type": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+  "n_attempts": 1,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "checkpoint_every": 1,
+  "checkpoint_gate": "change",
+  "tasks": [
+    {
+      "name": "terminal-bench/foodstuff-beta-activity",
+      "digest": "sha256:52adca169e97e15fe8692986470b6556f478e7348a37c58739a5bdb3f02cc45a"
+    }
+  ],
+  "jobs": [
+    {
+      "job_name": "pk2-haiku-foodstuff-checker-it01",
+      "job_id": "cffd201a-5b7f-486c-a119-7ceca621f721",
+      "job_config": {
+        "job_name": "pk2-haiku-foodstuff-checker-it01",
+        "jobs_dir": "corpus/jobs",
+        "n_concurrent_trials": 1,
+        "environment": {
+          "import_path": "trajlab.capture.passk:PassKPreinstalledEnvironment",
+          "kwargs": {
+            "snapshot_path": "/srv/trajlab/jobs/_passk-pk2/haiku-foodstuff-checker/it01/changed.tar.gz"
+          }
+        },
+        "agents": [
+          {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-haiku-5.5",
+            "kwargs": {
+              "version": "2.1.318",
+              "config": "configs/claude-code/settings.hooks.json"
+            }
+          }
+        ],
+        "datasets": [
+          {
+            "name": "terminal-bench/terminal-bench",
+            "ref": "sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+            "task_names": [
+              "terminal-bench/foodstuff-beta-activity"
+            ]
+          }
+        ]
+      },
+      "trials": [
+        {
+          "trial_id": "b315a7bc-0d83-44a7-9543-a54b644ae5a3",
+          "trial_name": "foodstuff-beta-activity__R5cGnLX",
+          "task_name": "terminal-bench/foodstuff-beta-activity",
+          "job_id": "cffd201a-5b7f-486c-a119-7ceca621f721",
+          "job_dir": "pk2-haiku-foodstuff-checker-it01",
+          "claude_session_id": "6af1214d-ed00-4386-92c0-c7a9f42bc0d5"
+        }
+      ]
+    }
+  ],
+  "storage": "/srv/trajlab/jobs"
+}
