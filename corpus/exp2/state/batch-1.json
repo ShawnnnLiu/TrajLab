@@ -1,0 +1,107 @@
+{
+  "budget": 20,
+  "arms": [
+    "state"
+  ],
+  "label": "none: probe of 2026-12-03, the state arm (ADR-0026)",
+  "lanes": [
+    {
+      "run": "trend-mv-a",
+      "store": "corpus/stores/mvcc-lsm-compaction-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "mvcc-lsm-compaction",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "mvcc-lsm-compaction__tBuSNjq"
+      ]
+    },
+    {
+      "run": "trend-mv-b",
+      "store": "corpus/stores/mvcc-lsm-compaction-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "mvcc-lsm-compaction",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "mvcc-lsm-compaction__tBuSNjq"
+      ]
+    },
+    {
+      "run": "trend-mv-c",
+      "store": "corpus/stores/mvcc-lsm-compaction-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "mvcc-lsm-compaction",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "mvcc-lsm-compaction__tBuSNjq"
+      ]
+    },
+    {
+      "run": "roots3-fb",
+      "store": "corpus/stores/foodstuff-beta-activity-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v3",
+      "budget": 20,
+      "task": "foodstuff-beta-activity",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "foodstuff-beta-activity__s2hWQjo",
+        "foodstuff-beta-activity__p8WVqXp",
+        "foodstuff-beta-activity__KsVCQH6"
+      ]
+    },
+    {
+      "run": "roots7-sw",
+      "store": "corpus/stores/session-window-debug-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v6",
+      "budget": 20,
+      "task": "session-window-debug",
+      "config": "configs/harbor/tb40-passk-fresh-v6.json",
+      "trials": [
+        "session-window-debug__j4cBxiA",
+        "session-window-debug__84Hnz27",
+        "session-window-debug__WK4kBtU"
+      ]
+    },
+    {
+      "run": "roots9-pa",
+      "store": "corpus/stores/protein-autointerp-disulfide-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v9",
+      "budget": 20,
+      "task": "protein-autointerp-disulfide",
+      "config": "configs/harbor/tb40-passk-fresh-v9.json",
+      "trials": [
+        "protein-autointerp-disulfide__r7QAAxh",
+        "protein-autointerp-disulfide__adqagCc",
+        "protein-autointerp-disulfide__DU6evhJ"
+      ]
+    },
+    {
+      "run": "roots9-rp",
+      "store": "corpus/stores/roy-polymorph-cn-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v9",
+      "budget": 20,
+      "task": "roy-polymorph-cn",
+      "config": "configs/harbor/tb40-passk-fresh-v9.json",
+      "trials": [
+        "roy-polymorph-cn__zzzengg",
+        "roy-polymorph-cn__aFCWLMP",
+        "roy-polymorph-cn__xxZ4Ufq"
+      ]
+    },
+    {
+      "run": "roots13-pp",
+      "store": "corpus/stores/payments-pipeline-fix-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v12",
+      "budget": 20,
+      "task": "payments-pipeline-fix",
+      "config": "configs/harbor/tb40-passk-fresh-v12.json",
+      "trials": [
+        "payments-pipeline-fix__Fg2v3fC",
+        "payments-pipeline-fix__G5pzazW",
+        "payments-pipeline-fix__wncUqdN"
+      ]
+    }
+  ]
+}

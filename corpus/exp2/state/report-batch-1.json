@@ -1,0 +1,4250 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "foodstuff-beta-activity",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    7
+   ],
+   "censored_at": [
+    20,
+    20
+   ],
+   "attempts_run": 47,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 1,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "mvcc-lsm-compaction",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    2,
+    8,
+    14
+   ],
+   "censored_at": [],
+   "attempts_run": 24,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "payments-pipeline-fix",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    2,
+    2,
+    5
+   ],
+   "censored_at": [],
+   "attempts_run": 9,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "protein-autointerp-disulfide",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "roy-polymorph-cn",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    6
+   ],
+   "censored_at": [
+    20,
+    20
+   ],
+   "attempts_run": 46,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 1,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "session-window-debug",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    1,
+    1,
+    6
+   ],
+   "censored_at": [],
+   "attempts_run": 8,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "trend-mv-a",
+   "task": "mvcc-lsm-compaction",
+   "root": "mvcc-lsm-compaction__tBuSNjq",
+   "arm": "state",
+   "counted": 14,
+   "first_pass": 14,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__tBuSNjq.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1717,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__zvzwCAT.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.185,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__FW6zgPi.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1674,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 4,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__ks73w7x.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1895,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 5,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__YiUNF3G.0004",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2347,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 6,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__pj3icFU.0005",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1777,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 7,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__ta95nVi.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2553,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 8,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__nspUJpp.0004",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.182,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 9,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__bi9cpTf.0004",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1995,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 10,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__AUfc3xL.0004",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2105,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 11,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__YUyh8GA.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.189,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 12,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__4zguj37.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1924,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 13,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__aTUx8nM.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.156,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 14,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-state-a14",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__Pw3u36P.0003",
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2179,
+     "tool_calls": 8
+    }
+   ]
+  },
+  {
+   "run": "trend-mv-b",
+   "task": "mvcc-lsm-compaction",
+   "root": "mvcc-lsm-compaction__tBuSNjq",
+   "arm": "state",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__tBuSNjq.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1632,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 2,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-state-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__pxXqNhq.0004",
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1342,
+     "tool_calls": 5
+    }
+   ]
+  },
+  {
+   "run": "trend-mv-c",
+   "task": "mvcc-lsm-compaction",
+   "root": "mvcc-lsm-compaction__tBuSNjq",
+   "arm": "state",
+   "counted": 8,
+   "first_pass": 8,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__tBuSNjq.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1395,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 2,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__gDnPDfP.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2692,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 3,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__SNq3B87.0006",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1383,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 4,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__HFVM9wU.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1677,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 5,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__YWVq87s.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1857,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 6,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__zDBtCAH.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1421,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 7,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__TdFcSnB.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1544,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 8,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-state-a8",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:mvcc-lsm-compaction__YzymeYA.0003",
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2237,
+     "tool_calls": 8
+    }
+   ]
+  },
+  {
+   "run": "roots3-fb",
+   "task": "foodstuff-beta-activity",
+   "root": "foodstuff-beta-activity__s2hWQjo",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__s2hWQjo.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1666,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__EbFmCxC.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1511,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__HyirHk7.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.136,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__PqMrTHN.0002",
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.168,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__FTrnVRr.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1818,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__ksKhXM2.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1666,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__3YimRn7.0001",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1479,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__AMpr3WZ.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2042,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__BLXuTzy.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1485,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__LQLmDRM.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1446,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__2eT5gff.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1642,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 12,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__ne67PUW.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1371,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 13,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__ptaK563.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.177,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 14,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__8P9RgvY.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1591,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 15,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__w9UzQFP.0001",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1313,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 16,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__wrQPAY7.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1905,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 17,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__EVJMPjo.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1688,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 18,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__Th2fCnc.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1574,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 19,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__c3EHTAb.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1599,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 20,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__W6mDUQY.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1505,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots3-fb",
+   "task": "foodstuff-beta-activity",
+   "root": "foodstuff-beta-activity__p8WVqXp",
+   "arm": "state",
+   "counted": 7,
+   "first_pass": 7,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__p8WVqXp.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1205,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__7mDqtQb.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0905,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__68MobMk.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1499,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__VxSn6Ei.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1018,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__ysT3MQf.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2211,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__fiPGw9X.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1315,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-state-a7",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__Dm5EtLY.0002",
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1465,
+     "tool_calls": 8
+    }
+   ]
+  },
+  {
+   "run": "roots3-fb",
+   "task": "foodstuff-beta-activity",
+   "root": "foodstuff-beta-activity__KsVCQH6",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__KsVCQH6.rebuilt",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1794,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__D52HTsp.0005",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1897,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__zRFjYAx.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1198,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__BCb5Sxz.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1172,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__oSgfZHX.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1591,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__Fa6Cjvk.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1354,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__Xgqemfd.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1468,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__wTw5LNj.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1295,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__Gur45tR.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1869,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__nuEzbaD.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.146,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__Q42v8kp.0003",
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1851,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 12,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__PdA6NYQ.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.132,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 13,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__Gk22Aur.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1511,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 14,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__R3PttaL.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1785,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 15,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__A8ALXng.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1288,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 16,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__2ReWtL6.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0929,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 17,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__PgSgeqX.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1223,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 18,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__zJBCwM6.0002",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.112,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 19,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__dpmPbhL.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1318,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 20,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:foodstuff-beta-activity__9XCqF9S.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1183,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__j4cBxiA",
+   "arm": "state",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-state-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:session-window-debug__j4cBxiA.rebuilt",
+     "graded": null,
+     "checks_passed": 7,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2206,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__84Hnz27",
+   "arm": "state",
+   "counted": 6,
+   "first_pass": 6,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__84Hnz27-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:session-window-debug__84Hnz27.rebuilt",
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1932,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-sw-session-window-debug__84Hnz27-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:session-window-debug__vzRSwH4.0003",
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.233,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-sw-session-window-debug__84Hnz27-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:session-window-debug__J37uABr.0002",
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2453,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-sw-session-window-debug__84Hnz27-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:session-window-debug__cdXcEaS.0004",
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2628,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-sw-session-window-debug__84Hnz27-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:session-window-debug__wEnJddj.0005",
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4112,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-sw-session-window-debug__84Hnz27-state-a6",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:session-window-debug__fFowvaD.0005",
+     "graded": null,
+     "checks_passed": 7,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2873,
+     "tool_calls": 12
+    }
+   ]
+  },
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__WK4kBtU",
+   "arm": "state",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-state-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:session-window-debug__WK4kBtU.rebuilt",
+     "graded": null,
+     "checks_passed": 7,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1525,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots9-pa",
+   "task": "protein-autointerp-disulfide",
+   "root": "protein-autointerp-disulfide__r7QAAxh",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__r7QAAxh.rebuilt",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1035,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__cpqMZKR.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1233,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__dAPLzsf.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.092,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__FXC4NMY.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0996,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__HfwAc9i.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1095,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__tLjbXJc.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1201,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__FYj9Rm5.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1149,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__JokBLVD.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1312,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__TLMGDSc.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0952,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__YivtmEV.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1275,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__SqPD7vK.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1388,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__pS834mn.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0992,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__iGMPR8S.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1013,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__5fdzkM2.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1274,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__zB4XLRL.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0882,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__zjSeugq.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1081,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__sJ5uWWp.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.112,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__Vg8mfUB.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1179,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__mNqMx8a.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0889,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__tquGECD.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1294,
+     "tool_calls": 4
+    }
+   ]
+  },
+  {
+   "run": "roots9-pa",
+   "task": "protein-autointerp-disulfide",
+   "root": "protein-autointerp-disulfide__adqagCc",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__adqagCc.rebuilt",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0868,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__SHnpqfq.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0942,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__AjFCA69.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1061,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__sF3Fhci.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0734,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__Dy8fTHS.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0712,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__FBWoc4C.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1021,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__36UAwdN.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1221,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__9QiVBdP.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0806,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__TsrEmCW.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0789,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__VEcsZMT.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0943,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__KaUZ3J4.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1095,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__GBxXRya.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0885,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__XdWSs4j.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1138,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__XXso8wL.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0922,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__CJcfBV3.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0807,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__Vmvs66D.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1191,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__n539RDn.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1005,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__9fXhrrB.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0739,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__oB5H4pv.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0854,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__95PnQgb.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0766,
+     "tool_calls": 3
+    }
+   ]
+  },
+  {
+   "run": "roots9-pa",
+   "task": "protein-autointerp-disulfide",
+   "root": "protein-autointerp-disulfide__DU6evhJ",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__DU6evhJ.rebuilt",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0954,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__KhvscT9.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0983,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__ZETEeMH.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0734,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__Qv6mRHV.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0869,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__giNrFpo.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0892,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__MGfrSzU.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0932,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__SKVcFJt.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0877,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__tQ5aK4g.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0944,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__nFzKHXA.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1388,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__cjBoEq4.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0871,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__4DM6TRV.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0773,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__Sr8J2tQ.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1076,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__vc9fYtm.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0712,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__NvFkSGR.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0818,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__ChNypnJ.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0798,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__ssugDmG.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0959,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__QAkX88S.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0817,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__bnN4nVH.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0706,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__sRMJyG4.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0958,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:protein-autointerp-disulfide__443DoQ6.0001",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.089,
+     "tool_calls": 4
+    }
+   ]
+  },
+  {
+   "run": "roots9-rp",
+   "task": "roy-polymorph-cn",
+   "root": "roy-polymorph-cn__zzzengg",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__zzzengg.rebuilt",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0886,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__t9YcQSS.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1099,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__x9UNty5.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2199,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__mY9Sn45.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1727,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__4ERdB2C.0007",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1158,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__cz62xX5.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0912,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__F5FM9qQ.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1284,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__YZx9Y26.0007",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.099,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__NraFUeC.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1163,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__22PvwFJ.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1065,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__aEcYXCX.0003",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1172,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__R4n9cUB.0003",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1035,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__bX5WqcC.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1069,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__9MzaKv3.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.11,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__vuhqGwy.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1088,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__yeT9h4T.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1289,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__C4cdzNs.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0827,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__eVWm8wX.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1619,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__bKLRoNz.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1442,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__fzjWvs3.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1357,
+     "tool_calls": 8
+    }
+   ]
+  },
+  {
+   "run": "roots9-rp",
+   "task": "roy-polymorph-cn",
+   "root": "roy-polymorph-cn__aFCWLMP",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__aFCWLMP.rebuilt",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1042,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__FUEUbNs.0002",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0793,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__wQVg3dj.0003",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1132,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__jLFMJas.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.11,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__zVRAtVG.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1721,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__exPeuC3.0008",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0656,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__mZKYqPv.0003",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1143,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__oPtJWph.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1309,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__8GeCfAU.0003",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0931,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__ex3CaCs.0002",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0894,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__TfAdvUT.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0709,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__GTK4Uza.0003",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1084,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__2NUfW8T.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1327,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__6zaqTZ8.0006",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1837,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__GH5j55V.0008",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1496,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__zWmYnNp.0007",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.198,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__MRmPDmp.0006",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.134,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__XnbbrH8.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0711,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__MawHwy5.0003",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1128,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__ZDSd7Bu.0006",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.163,
+     "tool_calls": 9
+    }
+   ]
+  },
+  {
+   "run": "roots9-rp",
+   "task": "roy-polymorph-cn",
+   "root": "roy-polymorph-cn__xxZ4Ufq",
+   "arm": "state",
+   "counted": 6,
+   "first_pass": 6,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__xxZ4Ufq.rebuilt",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0787,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__3zegqog.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1323,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__ibkNyLp.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1117,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__2YqN7my.0006",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1432,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__5j7eerv.0007",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0959,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-state-a6",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:roy-polymorph-cn__6ukbiPf.0004",
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1207,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots13-pp",
+   "task": "payments-pipeline-fix",
+   "root": "payments-pipeline-fix__Fg2v3fC",
+   "arm": "state",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [
+    "roots13-pp-payments-pipeline-fix__Fg2v3fC-state-a1: infra (ApiRateLimitError)"
+   ],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots13-pp-payments-pipeline-fix__Fg2v3fC-state-a1-r1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:payments-pipeline-fix__Fg2v3fC.rebuilt",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1891,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 2,
+     "job": "roots13-pp-payments-pipeline-fix__Fg2v3fC-state-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 24.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:payments-pipeline-fix__bPAGt6X.0004",
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3652,
+     "tool_calls": 65
+    }
+   ]
+  },
+  {
+   "run": "roots13-pp",
+   "task": "payments-pipeline-fix",
+   "root": "payments-pipeline-fix__G5pzazW",
+   "arm": "state",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots13-pp-payments-pipeline-fix__G5pzazW-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:payments-pipeline-fix__G5pzazW.rebuilt",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8355,
+     "tool_calls": 35
+    },
+    {
+     "attempt": 2,
+     "job": "roots13-pp-payments-pipeline-fix__G5pzazW-state-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 26.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:payments-pipeline-fix__FMKiLSS.0017",
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.6918,
+     "tool_calls": 57
+    }
+   ]
+  },
+  {
+   "run": "roots13-pp",
+   "task": "payments-pipeline-fix",
+   "root": "payments-pipeline-fix__wncUqdN",
+   "arm": "state",
+   "counted": 5,
+   "first_pass": 5,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [
+    "roots13-pp-payments-pipeline-fix__wncUqdN-state-a5: infra (ApiRateLimitError)"
+   ],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots13-pp-payments-pipeline-fix__wncUqdN-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:payments-pipeline-fix__wncUqdN.rebuilt",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2438,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 2,
+     "job": "roots13-pp-payments-pipeline-fix__wncUqdN-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:payments-pipeline-fix__EtKGsqa.0005",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4149,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 3,
+     "job": "roots13-pp-payments-pipeline-fix__wncUqdN-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:payments-pipeline-fix__KHLzqs2.0007",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8366,
+     "tool_calls": 40
+    },
+    {
+     "attempt": 4,
+     "job": "roots13-pp-payments-pipeline-fix__wncUqdN-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 20.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:payments-pipeline-fix__muUUk7z.0021",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3694,
+     "tool_calls": 56
+    },
+    {
+     "attempt": 5,
+     "job": "roots13-pp-payments-pipeline-fix__wncUqdN-state-a5-r1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 36.8,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:payments-pipeline-fix__dsb2NVN.0022",
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6408,
+     "tool_calls": 77
+    }
+   ]
+  }
+ ]
+}

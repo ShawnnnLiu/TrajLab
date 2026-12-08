@@ -1,0 +1,1186 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "ks-solver-cpp",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots9-ks",
+   "task": "ks-solver-cpp",
+   "root": "ks-solver-cpp__CPHZMDf",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__CPHZMDf.rebuilt",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.376,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__U7grZrp.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2314,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__HZ5JwFo.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3157,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__n5SvumK.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3306,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__mSaZa2f.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.347,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__5P78fVu.0008",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4901,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__EswJzbt.0011",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3468,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__dDjBzp5.0009",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2282,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__6K49fot.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2566,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__JpY3Pti.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3829,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__5Jem5kk.0011",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2221,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__SCYgRXP.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2615,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__DyeWx4V.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2194,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 20.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__ifUZ28e.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5978,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 15.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__7kPDV6v.0017",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.257,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__DT36rZ7.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3033,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__VubrZqe.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2522,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__e4BeoaC.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2196,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__wxGHKxP.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2453,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__2rzhb4M.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4239,
+     "tool_calls": 17
+    }
+   ]
+  },
+  {
+   "run": "roots9-ks",
+   "task": "ks-solver-cpp",
+   "root": "ks-solver-cpp__oqGHJ9g",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__oqGHJ9g.rebuilt",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2674,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__yiD5mpH.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2069,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 20.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__uEjvx7c.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5216,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__5WaScQJ.0018",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1248,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__zdkDUCD.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.324,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__JvkMRdE.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4052,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__d9vtZso.0011",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2956,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__3kfiegD.0013",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3991,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__JPB8EmD.0015",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2019,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__vsR2CAU.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2899,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__W4P6HgD.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3474,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__ctr4ppa.0009",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2914,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__dSwgeo9.0008",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2156,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__CNitCkP.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3857,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 18.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__XJC5Fw6.0008",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6371,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__houv2PL.0013",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2925,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__bfqxmvW.0008",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2869,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__a63fXbk.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.342,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__QZXjEvz.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5116,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__P3jzs5G.0009",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5818,
+     "tool_calls": 22
+    }
+   ]
+  },
+  {
+   "run": "roots9-ks",
+   "task": "ks-solver-cpp",
+   "root": "ks-solver-cpp__ypCKqEA",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__ypCKqEA.rebuilt",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3281,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__krmk85q.0009",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3043,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__ncp5GHN.0008",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.275,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__HMemWPu.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1992,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__FG2gGMq.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.286,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__pRC7d2A.0009",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3125,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__ydB68Zo.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3007,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__kLzJsc7.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6037,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__AbMCYj7.0011",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3647,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__3MAauJn.0008",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2107,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 19.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__hzgbuQr.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6685,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__q8QxxjP.0017",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.403,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 33.8,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__Zk2j4yt.0009",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8477,
+     "tool_calls": 41
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 15.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__8bHMNU7.0022",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5089,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__SdufG7k.0012",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3007,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__NyDjTsn.0009",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3141,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__shHpY5z.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3675,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 34.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__zkrGpNS.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1567,
+     "tool_calls": 36
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__m97CDTd.0025",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5347,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:ks-solver-cpp__kW32VBa.0009",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3941,
+     "tool_calls": 16
+    }
+   ]
+  }
+ ]
+}

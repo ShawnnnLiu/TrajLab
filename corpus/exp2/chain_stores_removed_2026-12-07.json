@@ -1,0 +1,224 @@
+{
+ "removed_at": "2026-12-07T03:46:00-05:00",
+ "owner_word": "2026-12-06: \"i would collect the data needed for the graph visualization and then delete some chains\"; asked which stores, chose \"All pushed runs' stores\" (every record-engine chain store of trend, roots2 to roots11 and roots13)",
+ "why": "the host disk filled on 2026-12-04 while the state arm's batch 4 roots were verified (docs/experiments/exp2/2026-12-03_state-arm-chains.md)",
+ "collected_first": "docs/experiments/exp2/figures/2026-12-06_paper_state/chains.json (control, record-engine and state chains; scripts/2026-11-28_exp2_paper_data.py); each run's report.json, roots.json and plan.json are kept",
+ "removed": {
+  "corpus/exp2/roots10/roots10-bc/biped-contact-dynamics__6DEuKzM/record-engine/store": {
+   "gb": 0.013
+  },
+  "corpus/exp2/roots10/roots10-bc/biped-contact-dynamics__CRPSoZY/record-engine/store": {
+   "gb": 0.007
+  },
+  "corpus/exp2/roots10/roots10-bc/biped-contact-dynamics__vmyudzm/record-engine/store": {
+   "gb": 0.013
+  },
+  "corpus/exp2/roots11/roots11-hj/html-js-filter__Q4DcDre/record-engine/store": {
+   "gb": 0.007
+  },
+  "corpus/exp2/roots11/roots11-hj/html-js-filter__RVs9i5d/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots11/roots11-hj/html-js-filter__aDihr7N/record-engine/store": {
+   "gb": 0.012
+  },
+  "corpus/exp2/roots13/roots13-pp/payments-pipeline-fix__Fg2v3fC/record-engine/store": {
+   "gb": 0.005
+  },
+  "corpus/exp2/roots13/roots13-pp/payments-pipeline-fix__G5pzazW/record-engine/store": {
+   "gb": 0.339
+  },
+  "corpus/exp2/roots13/roots13-pp/payments-pipeline-fix__wncUqdN/record-engine/store": {
+   "gb": 0.169
+  },
+  "corpus/exp2/roots2/roots2-cf/cargo-flight-dispatch__bDs5eTh/record-engine/store": {
+   "gb": 0.009
+  },
+  "corpus/exp2/roots2/roots2-cf/cargo-flight-dispatch__bSzbWSE/record-engine/store": {
+   "gb": 0.009
+  },
+  "corpus/exp2/roots2/roots2-cf/cargo-flight-dispatch__mgPKvT9/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots2/roots2-fi/freecad-impeller__LPimWJZ/record-engine/store": {
+   "gb": 0.028
+  },
+  "corpus/exp2/roots2/roots2-fi/freecad-impeller__YuYCMWv/record-engine/store": {
+   "gb": 0.04
+  },
+  "corpus/exp2/roots2/roots2-fi/freecad-impeller__ry3EYjH/record-engine/store": {
+   "gb": 0.058
+  },
+  "corpus/exp2/roots2/roots2-fs/freecad-spring-clip__GuzeuQx/record-engine/store": {
+   "gb": 0.013
+  },
+  "corpus/exp2/roots2/roots2-fs/freecad-spring-clip__MowrVSh/record-engine/store": {
+   "gb": 0.347
+  },
+  "corpus/exp2/roots2/roots2-fs/freecad-spring-clip__R8iqvAj/record-engine/store": {
+   "gb": 0.012
+  },
+  "corpus/exp2/roots3/roots3-bs/bun-sourcemap-leak__6aw2V5e/record-engine/store": {
+   "gb": 0.01
+  },
+  "corpus/exp2/roots3/roots3-bs/bun-sourcemap-leak__AWGyw3U/record-engine/store": {
+   "gb": 0.01
+  },
+  "corpus/exp2/roots3/roots3-bs/bun-sourcemap-leak__HzphLyv/record-engine/store": {
+   "gb": 0.012
+  },
+  "corpus/exp2/roots3/roots3-fb/foodstuff-beta-activity__KsVCQH6/record-engine/store": {
+   "gb": 0.461
+  },
+  "corpus/exp2/roots3/roots3-fb/foodstuff-beta-activity__p8WVqXp/record-engine/store": {
+   "gb": 0.016
+  },
+  "corpus/exp2/roots3/roots3-fb/foodstuff-beta-activity__s2hWQjo/record-engine/store": {
+   "gb": 0.022
+  },
+  "corpus/exp2/roots4/roots4-wr/wal-recovery-ordering__Us63h7N/record-engine/store": {
+   "gb": 0.01
+  },
+  "corpus/exp2/roots4/roots4-wr/wal-recovery-ordering__jQ8pDsF/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots4/roots4-wr/wal-recovery-ordering__yTJbbKx/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots5/roots5-lc/layout-config-recreation2__EGoEQ8h/record-engine/store": {
+   "gb": 0.097
+  },
+  "corpus/exp2/roots5/roots5-lc/layout-config-recreation2__mX4cMaF/record-engine/store": {
+   "gb": 0.011
+  },
+  "corpus/exp2/roots5/roots5-lc/layout-config-recreation2__oSM85xp/record-engine/store": {
+   "gb": 0.038
+  },
+  "corpus/exp2/roots6/roots6-av/atrx-vep-crispr__2rQmNqC/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots6/roots6-av/atrx-vep-crispr__6zUStrp/record-engine/store": {
+   "gb": 0.004
+  },
+  "corpus/exp2/roots6/roots6-av/atrx-vep-crispr__V525sES/record-engine/store": {
+   "gb": 0.007
+  },
+  "corpus/exp2/roots7/roots7-fp/freecad-platform-drawing__59ZCEyD/record-engine/store": {
+   "gb": 0.006
+  },
+  "corpus/exp2/roots7/roots7-fp/freecad-platform-drawing__GNv7SLw/record-engine/store": {
+   "gb": 0.006
+  },
+  "corpus/exp2/roots7/roots7-fp/freecad-platform-drawing__QchNvkk/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots7/roots7-gm/glycan-ms2-elucidation__JVwvGia/record-engine/store": {
+   "gb": 0.02
+  },
+  "corpus/exp2/roots7/roots7-gm/glycan-ms2-elucidation__QFgYyYb/record-engine/store": {
+   "gb": 0.014
+  },
+  "corpus/exp2/roots7/roots7-gm/glycan-ms2-elucidation__XB4j2N9/record-engine/store": {
+   "gb": 0.016
+  },
+  "corpus/exp2/roots7/roots7-ok/ontology-kg-querying__5AzQrFB/record-engine/store": {
+   "gb": 0.24
+  },
+  "corpus/exp2/roots7/roots7-ok/ontology-kg-querying__8Fzx57H/record-engine/store": {
+   "gb": 0.48
+  },
+  "corpus/exp2/roots7/roots7-ok/ontology-kg-querying__CPLteYG/record-engine/store": {
+   "gb": 0.181
+  },
+  "corpus/exp2/roots7/roots7-sw/session-window-debug__84Hnz27/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots7/roots7-sw/session-window-debug__WK4kBtU/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots7/roots7-sw/session-window-debug__j4cBxiA/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots8/roots8-mh/music-harmony__5gSg2ge/record-engine/store": {
+   "gb": 4.759
+  },
+  "corpus/exp2/roots8/roots8-mh/music-harmony__SizoS6i/record-engine/store": {
+   "gb": 4.642
+  },
+  "corpus/exp2/roots8/roots8-mh/music-harmony__oJi53ze/record-engine/store": {
+   "gb": 4.219
+  },
+  "corpus/exp2/roots8/roots8-sq/sglang-qwen-burst__asPk3KY/record-engine/store": {
+   "gb": 0.012
+  },
+  "corpus/exp2/roots9/roots9-ks/ks-solver-cpp__CPHZMDf/record-engine/store": {
+   "gb": 1.017
+  },
+  "corpus/exp2/roots9/roots9-ks/ks-solver-cpp__oqGHJ9g/record-engine/store": {
+   "gb": 0.354
+  },
+  "corpus/exp2/roots9/roots9-ks/ks-solver-cpp__ypCKqEA/record-engine/store": {
+   "gb": 0.997
+  },
+  "corpus/exp2/roots9/roots9-pa/protein-autointerp-disulfide__DU6evhJ/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots9/roots9-pa/protein-autointerp-disulfide__adqagCc/record-engine/store": {
+   "gb": 0.007
+  },
+  "corpus/exp2/roots9/roots9-pa/protein-autointerp-disulfide__r7QAAxh/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/roots9/roots9-rp/roy-polymorph-cn__aFCWLMP/record-engine/store": {
+   "gb": 0.02
+  },
+  "corpus/exp2/roots9/roots9-rp/roy-polymorph-cn__xxZ4Ufq/record-engine/store": {
+   "gb": 0.006
+  },
+  "corpus/exp2/roots9/roots9-rp/roy-polymorph-cn__zzzengg/record-engine/store": {
+   "gb": 0.006
+  },
+  "corpus/exp2/trend/trend-gs-a/gsea-proteomics__mwYeuLZ/record-engine/store": {
+   "gb": 3.11
+  },
+  "corpus/exp2/trend/trend-gs-b/gsea-proteomics__mwYeuLZ/record-engine/store": {
+   "gb": 1.566
+  },
+  "corpus/exp2/trend/trend-gs-c/gsea-proteomics__mwYeuLZ/record-engine/store": {
+   "gb": 6.631
+  },
+  "corpus/exp2/trend/trend-mv-a/mvcc-lsm-compaction__tBuSNjq/record-engine/store": {
+   "gb": 0.029
+  },
+  "corpus/exp2/trend/trend-mv-b/mvcc-lsm-compaction__tBuSNjq/record-engine/store": {
+   "gb": 0.024
+  },
+  "corpus/exp2/trend/trend-mv-c/mvcc-lsm-compaction__tBuSNjq/record-engine/store": {
+   "gb": 0.021
+  },
+  "corpus/exp2/trend/trend-pp-a/production-planning__ukYKBeW/record-engine/store": {
+   "gb": 0.008
+  },
+  "corpus/exp2/trend/trend-pp-b/production-planning__ukYKBeW/record-engine/store": {
+   "gb": 0.005
+  },
+  "corpus/exp2/trend/trend-pp-c/production-planning__ukYKBeW/record-engine/store": {
+   "gb": 0.005
+  },
+  "corpus/exp2/trend/trend-vf-a/vf2-speedup-networkx__7bK2c3L/record-engine/store": {
+   "gb": 0.918
+  },
+  "corpus/exp2/trend/trend-vf-b/vf2-speedup-networkx__7bK2c3L/record-engine/store": {
+   "gb": 0.544
+  },
+  "corpus/exp2/trend/trend-vf-c/vf2-speedup-networkx__7bK2c3L/record-engine/store": {
+   "gb": 1.023
+  }
+ },
+ "kept": "every trial directory under corpus/exp2/<run>-jobs, each chain's attempts.jsonl and ingests.jsonl, the corpus stores under corpus/stores, and the record-engine chain stores of roots12 and roots14",
+ "lost": "queries on what these chains' record-engine retries did and wrote (steps and per-call file changes of the root and each ingested retry); the retries' images were pruned, so the stores cannot be rebuilt",
+ "note": "sizes are du's per store within one pass; blobs are hard-linked with corpus/stores, so the space freed is the host's figure below",
+ "stores": 70,
+ "gb_by_du": 32.75,
+ "host_gb_freed": 34.05
+}

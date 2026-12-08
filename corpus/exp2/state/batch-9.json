@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "state"
+  ],
+  "label": "none: probe of 2026-12-03, the state arm (ADR-0026)",
+  "lanes": [
+    {
+      "run": "roots2-fs",
+      "store": "corpus/stores/freecad-spring-clip-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v2",
+      "budget": 20,
+      "task": "freecad-spring-clip",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "freecad-spring-clip__MowrVSh",
+        "freecad-spring-clip__R8iqvAj",
+        "freecad-spring-clip__GuzeuQx"
+      ]
+    }
+  ]
+}

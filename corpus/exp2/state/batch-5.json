@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "state"
+  ],
+  "label": "none: probe of 2026-12-03, the state arm (ADR-0026)",
+  "lanes": [
+    {
+      "run": "roots2-fi",
+      "store": "corpus/stores/freecad-impeller-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v2",
+      "budget": 20,
+      "task": "freecad-impeller",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "freecad-impeller__ry3EYjH",
+        "freecad-impeller__YuYCMWv",
+        "freecad-impeller__LPimWJZ"
+      ]
+    }
+  ]
+}

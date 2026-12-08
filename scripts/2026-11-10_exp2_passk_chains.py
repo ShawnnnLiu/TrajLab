@@ -39,6 +39,12 @@ What differs from `trajlab exp2 run`, which cannot start on macOS, and only that
             cut to a preview; `attempt_filters` counts queries that filter on `attempt_idx`.
             `api_key_sources` must be `["none"]`: the subscription.
 
+Extended on 2026-12-03 for the `state` arm's chains (ADR-0026, `--arms state`; plans written by
+`scripts/2026-12-03_exp2_state_roots.py`): a lane may carry its own `budget`, which `run` and
+`report` use in place of the plan's for that lane; `--prune-ingested` also removes a state
+retry's checkpoint images once no attempt starts from them; and `report` gives each state
+attempt's `start_image`.
+
 A watcher must hold the jobs dir with the corpus's policy, since each failed record-engine
 attempt is ingested from its per-call checkpoints:
 
@@ -124,7 +130,7 @@ def lane_settings(found: dict[str, Any]) -> list[Exp2Settings]:
             corpus_store=Path(lane["store"]),
             corpus_config=Path(lane.get("config", CORPUS_CONFIG)),
             trials=lane["trials"],
-            budget=found["budget"],
+            budget=lane.get("budget", found["budget"]),
             arms=found["arms"],
             test=TEST,
         )
@@ -308,6 +314,8 @@ def attempt_row(attempt: AttemptResult, jobs_dir: Path) -> dict[str, Any]:
         "minutes": round((attempt.finished_at - attempt.started_at).total_seconds() / 60, 1),
         "prompt_delivered": attempt.prompt_delivered,
     }
+    if attempt.start_image is not None:
+        row["start_image"] = attempt.start_image
     if attempt.trial_name is None:
         return row
     trial = jobs_dir / attempt.job_name / attempt.trial_name
@@ -373,7 +381,8 @@ def report(args: argparse.Namespace) -> None:
                         "arm": arm,
                         "counted": len(counted),
                         "first_pass": first,
-                        "finished": first is not None or len(counted) >= budget,
+                        "budget": made.budget,
+                        "finished": first is not None or len(counted) >= made.budget,
                         "not_counted": [
                             f"{a.job_name}: {a.outcome} ({a.exception_type or a.note})"
                             for a in attempts

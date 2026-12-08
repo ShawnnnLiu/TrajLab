@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "state"
+  ],
+  "label": "none: probe of 2026-12-03, the state arm (ADR-0026)",
+  "lanes": [
+    {
+      "run": "roots7-ok",
+      "store": "corpus/stores/ontology-kg-querying-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v6",
+      "budget": 20,
+      "task": "ontology-kg-querying",
+      "config": "configs/harbor/tb40-passk-fresh-v6.json",
+      "trials": [
+        "ontology-kg-querying__CPLteYG",
+        "ontology-kg-querying__5AzQrFB",
+        "ontology-kg-querying__8Fzx57H"
+      ]
+    }
+  ]
+}

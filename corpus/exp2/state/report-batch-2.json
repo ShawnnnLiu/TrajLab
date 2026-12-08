@@ -1,0 +1,5370 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "atrx-vep-crispr",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    1,
+    6
+   ],
+   "censored_at": [
+    20
+   ],
+   "attempts_run": 27,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 2,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "bun-sourcemap-leak",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "cargo-flight-dispatch",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "freecad-platform-drawing",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    1,
+    2,
+    4
+   ],
+   "censored_at": [],
+   "attempts_run": 7,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "glycan-ms2-elucidation",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "wal-recovery-ordering",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    8
+   ],
+   "censored_at": [
+    20,
+    20
+   ],
+   "attempts_run": 48,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 1,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots2-cf",
+   "task": "cargo-flight-dispatch",
+   "root": "cargo-flight-dispatch__bSzbWSE",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__bSzbWSE.rebuilt",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4286,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__SDjwCyN.0007",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2392,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__kMpQZcD.0005",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3027,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__TpXRSwL.0008",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2289,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__VeCmYoA.0005",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2696,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__KsVGBjT.0005",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2737,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__Dzkq8cJ.0006",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3052,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__9p3RLG5.0004",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2729,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__XWZ8vDL.0006",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2557,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__UMjN8yG.0005",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2722,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__SSB8hQP.0005",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2106,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__UQssME5.0005",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1814,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__iKWk6mY.0003",
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2435,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__xH6iant.0004",
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3621,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__ZMdN8Mj.0004",
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2143,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__DgrbsYZ.0005",
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2762,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__FWi7g4b.0006",
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3357,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__unDNSqh.0004",
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3397,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__GqrVFbi.0007",
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2584,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__oxBTEws.0005",
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2575,
+     "tool_calls": 7
+    }
+   ]
+  },
+  {
+   "run": "roots2-cf",
+   "task": "cargo-flight-dispatch",
+   "root": "cargo-flight-dispatch__bDs5eTh",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__bDs5eTh.rebuilt",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2602,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__NT3sFBe.0004",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.262,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__gh5md4Z.0005",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2725,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__WpeQLNt.0005",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3356,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__SiCPBC9.0006",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1863,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__SXmVVcS.0003",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3322,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__VAWYZze.0005",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.303,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__HFWVyNL.0003",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2291,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__f9vbJSp.0005",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3034,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__tBcat8L.0005",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.247,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__YzNbVed.0006",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2153,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__UkqTB2k.0003",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1856,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__D8Skzmw.0004",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2234,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__wXV6cof.0004",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1953,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__SkLgbBC.0004",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.231,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__iC2n9VS.0005",
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2454,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__FsCTrgH.0004",
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2806,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__9fjS7Nv.0006",
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2368,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__7XzsviH.0005",
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2366,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__XGQ2AcK.0005",
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.28,
+     "tool_calls": 14
+    }
+   ]
+  },
+  {
+   "run": "roots2-cf",
+   "task": "cargo-flight-dispatch",
+   "root": "cargo-flight-dispatch__mgPKvT9",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__mgPKvT9.rebuilt",
+     "graded": null,
+     "checks_passed": 17,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3225,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__pdtRA4z.0006",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4308,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__vWu3wqk.0007",
+     "graded": null,
+     "checks_passed": 17,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2912,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__6tKssJF.0006",
+     "graded": null,
+     "checks_passed": 17,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3599,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__LqYHyTk.0004",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3819,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.6,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__9mHwEt8.0003",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3003,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__TWNYcSn.0002",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3719,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__DvujJme.0004",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2735,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__rkZff5p.0005",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2586,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__zFC6DDM.0004",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2517,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__nrh4S9M.0004",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2503,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__Evrr8CR.0003",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1652,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__J95ppsT.0004",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2081,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__RVSUxgN.0003",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3067,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__hj4hA4N.0004",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2107,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__E39L2zE.0003",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3305,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__vndND5K.0003",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2365,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__53Qt7Ub.0004",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1767,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__Am4B7Su.0003",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1622,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:cargo-flight-dispatch__m9UVgeN.0003",
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.227,
+     "tool_calls": 7
+    }
+   ]
+  },
+  {
+   "run": "roots3-bs",
+   "task": "bun-sourcemap-leak",
+   "root": "bun-sourcemap-leak__AWGyw3U",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__AWGyw3U.rebuilt",
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1844,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__AYzxhH4.0004",
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2105,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__pLGGFFE.0006",
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.181,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__zZCs4Vb.0004",
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1959,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__cPTiXJN.0005",
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2499,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__yfbJz7N.0007",
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2125,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__nWxKRMt.0005",
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1614,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__6dYCSih.0003",
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1511,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__k5yZMZG.0003",
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2596,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__xieqTwv.0006",
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1988,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__KGuZ6re.0005",
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1894,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 12,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__Sdd7cn7.0005",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.237,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 13,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__2n8e6PJ.0007",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1905,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 14,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__qSDYyaa.0006",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1758,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 15,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__guiWtK4.0003",
+     "graded": null,
+     "checks_passed": 29,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2445,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 16,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__jJ2jSTB.0006",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2108,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 17,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__BZxDsJH.0005",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1719,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 18,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__rATjYqC.0003",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1694,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 19,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__QZiyXo5.0004",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3595,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 20,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__LRiG7tT.0008",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2236,
+     "tool_calls": 12
+    }
+   ]
+  },
+  {
+   "run": "roots3-bs",
+   "task": "bun-sourcemap-leak",
+   "root": "bun-sourcemap-leak__6aw2V5e",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__6aw2V5e.rebuilt",
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2019,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__xambwip.0006",
+     "graded": null,
+     "checks_passed": 28,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1296,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__gaLXzZQ.0002",
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2568,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__vpsYkuR.0006",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1502,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__kknt5Ps.0003",
+     "graded": null,
+     "checks_passed": 26,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1595,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__noTKyvk.0003",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1965,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__KLvns6i.0005",
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2058,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__nqtVXLY.0005",
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2001,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__6ko42be.0005",
+     "graded": null,
+     "checks_passed": 28,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2251,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__ozRcpXL.0005",
+     "graded": null,
+     "checks_passed": 28,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1879,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__3YTvNK7.0006",
+     "graded": null,
+     "checks_passed": 28,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1729,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 12,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__jDMobin.0007",
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1917,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 13,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__PDZV2AK.0006",
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2051,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 14,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__UUAoqnQ.0005",
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2142,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 15,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__QQx2f7G.0005",
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.246,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 16,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__hc9e7EC.0005",
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2272,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 17,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__378bGHs.0007",
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.315,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 18,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__R3N8y7j.0010",
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.269,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 19,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__Yd5g9pu.0005",
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.203,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 20,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__7qnDQ5J.0004",
+     "graded": null,
+     "checks_passed": 31,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.236,
+     "tool_calls": 12
+    }
+   ]
+  },
+  {
+   "run": "roots3-bs",
+   "task": "bun-sourcemap-leak",
+   "root": "bun-sourcemap-leak__HzphLyv",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__HzphLyv.rebuilt",
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1791,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__V5F7Bb6.0005",
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1533,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__AZFxCdK.0004",
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1498,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__BUtPsrd.0005",
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.212,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__WJjBFcB.0006",
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1785,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__2YnPq7g.0004",
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1936,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__PggZC5F.0004",
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1959,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__ULCMeKn.0005",
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2169,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__TjHoiqP.0006",
+     "graded": null,
+     "checks_passed": 29,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.204,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__FhN4U7A.0005",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2041,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__XbvqAig.0006",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.213,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 12,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__u7tZHKw.0005",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2013,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 13,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__HVdSr3y.0005",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2066,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 14,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__TJpCwyV.0006",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2212,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 15,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__HK3yDtU.0005",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2185,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 16,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__4PPyBtw.0006",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2178,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 17,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__PcBdYtP.0005",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.257,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 18,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__7E8iM5r.0006",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2516,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 19,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__pWnF4SE.0008",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2265,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 20,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:bun-sourcemap-leak__RWbtQu2.0006",
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.248,
+     "tool_calls": 11
+    }
+   ]
+  },
+  {
+   "run": "roots4-wr",
+   "task": "wal-recovery-ordering",
+   "root": "wal-recovery-ordering__yTJbbKx",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__yTJbbKx.rebuilt",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1729,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__6f48Lfm.0003",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2267,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 3,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__fzFx6vg.0005",
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1709,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 4,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__xcqoivu.0002",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2106,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 5,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__kNLrDhm.0006",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2335,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 6,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__2t4nJ9h.0004",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2655,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 7,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__hxczGF8.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2804,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 8,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__ae2ACgj.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2556,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 9,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__CXmq79m.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.297,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 10,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__ZzQhxn4.0004",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2644,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 11,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__5j9WqUb.0004",
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2564,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 12,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__ym9LTyL.0003",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3453,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 13,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__CJwrjNv.0009",
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2219,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 14,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__c9fbHc6.0003",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3321,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 15,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__bjABMi2.0006",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2552,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 16,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__y28vDwt.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.363,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 17,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__Mv9iNfw.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2663,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 18,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__A6wTFaU.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2548,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 19,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__yauHUk8.0003",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 20,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__ybvC24m.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.318,
+     "tool_calls": 10
+    }
+   ]
+  },
+  {
+   "run": "roots4-wr",
+   "task": "wal-recovery-ordering",
+   "root": "wal-recovery-ordering__Us63h7N",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__Us63h7N.rebuilt",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1262,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__obztaEK.0003",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3015,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 3,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__DQj8HUX.0007",
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2205,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 4,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__vNBuVrt.0004",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2129,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 5,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__ceRQ344.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2485,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 6,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__nkmZLuk.0005",
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.23,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 7,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__rDESR8d.0002",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3142,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 8,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__9ZYPL7C.0008",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1972,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 9,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__3mT8h3u.0004",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2867,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 10,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__u8LGnkJ.0005",
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3091,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 11,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__VrzVrMp.0004",
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2918,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 12,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__93aR7ZN.0005",
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2957,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 13,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__5MrWKXZ.0006",
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3202,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 14,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__mkdh2Uf.0006",
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2829,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 15,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__8HQwApP.0005",
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3348,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 16,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__HQDPUYV.0005",
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2658,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 17,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__ywm7QDp.0004",
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2415,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 18,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__L4G56zo.0004",
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2461,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 19,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__AfLRvdA.0003",
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4699,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 20,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__CD8Soor.0011",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2276,
+     "tool_calls": 7
+    }
+   ]
+  },
+  {
+   "run": "roots4-wr",
+   "task": "wal-recovery-ordering",
+   "root": "wal-recovery-ordering__jQ8pDsF",
+   "arm": "state",
+   "counted": 8,
+   "first_pass": 8,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__jQ8pDsF.rebuilt",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1832,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 2,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__9ebTg9W.0004",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2378,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 3,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__E9EXZi3.0004",
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2476,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 4,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__rYRexiR.0004",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2687,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 5,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__Uz4xdPf.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3065,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 6,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__dzAaMSQ.0007",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3584,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 7,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__gRdneVB.0005",
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1627,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 8,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-state-a8",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:wal-recovery-ordering__LUnsmCx.0002",
+     "graded": null,
+     "checks_passed": 97,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2987,
+     "tool_calls": 11
+    }
+   ]
+  },
+  {
+   "run": "roots6-av",
+   "task": "atrx-vep-crispr",
+   "root": "atrx-vep-crispr__V525sES",
+   "arm": "state",
+   "counted": 6,
+   "first_pass": 6,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots6-av-atrx-vep-crispr__V525sES-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__V525sES.rebuilt",
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9234,
+     "tool_calls": 28
+    },
+    {
+     "attempt": 2,
+     "job": "roots6-av-atrx-vep-crispr__V525sES-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__KdttBGp.0013",
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6214,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 3,
+     "job": "roots6-av-atrx-vep-crispr__V525sES-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__NoiYexJ.0004",
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6484,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 4,
+     "job": "roots6-av-atrx-vep-crispr__V525sES-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__wacvoMY.0006",
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.565,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 5,
+     "job": "roots6-av-atrx-vep-crispr__V525sES-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__9TQrm8z.0005",
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5684,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 6,
+     "job": "roots6-av-atrx-vep-crispr__V525sES-state-a6",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__F6974hg.0006",
+     "graded": null,
+     "checks_passed": 16,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8304,
+     "tool_calls": 25
+    }
+   ]
+  },
+  {
+   "run": "roots6-av",
+   "task": "atrx-vep-crispr",
+   "root": "atrx-vep-crispr__2rQmNqC",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__2rQmNqC.rebuilt",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0693,
+     "tool_calls": 34
+    },
+    {
+     "attempt": 2,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__iJ2t3P2.0015",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7338,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 3,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__3VrhebT.0008",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6367,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 4,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__JnrDuUn.0004",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8933,
+     "tool_calls": 30
+    },
+    {
+     "attempt": 5,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__h5C5fS9.0013",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8185,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 6,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__Vnyss5k.0007",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8825,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 7,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__dxRAtoA.0008",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6603,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 8,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__UnmKjE6.0008",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4911,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 9,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__WbSDCZE.0004",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6981,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 10,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__NdWm2Zr.0007",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9002,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 11,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__YpEav2i.0005",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4236,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 12,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__h6LEifQ.0002",
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6808,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 13,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__KAsHm9f.0005",
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8127,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 14,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__bKVk6CE.0006",
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5269,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 15,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__xobdwjx.0003",
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5117,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 16,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__7XGDMyt.0003",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8259,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 17,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__joGKdob.0004",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8847,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 18,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__Ukmuhk5.0005",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7454,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 19,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__9oyzG8g.0002",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7629,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 20,
+     "job": "roots6-av-atrx-vep-crispr__2rQmNqC-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__qVjiVvD.0003",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1506,
+     "tool_calls": 26
+    }
+   ]
+  },
+  {
+   "run": "roots6-av",
+   "task": "atrx-vep-crispr",
+   "root": "atrx-vep-crispr__6zUStrp",
+   "arm": "state",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots6-av-atrx-vep-crispr__6zUStrp-state-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:atrx-vep-crispr__6zUStrp.rebuilt",
+     "graded": null,
+     "checks_passed": 16,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0461,
+     "tool_calls": 30
+    }
+   ]
+  },
+  {
+   "run": "roots7-fp",
+   "task": "freecad-platform-drawing",
+   "root": "freecad-platform-drawing__GNv7SLw",
+   "arm": "state",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-platform-drawing__GNv7SLw.rebuilt",
+     "graded": 0.65,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2265,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-state-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-platform-drawing__yJXWp5w.0010",
+     "graded": 1.0,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1307,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots7-fp",
+   "task": "freecad-platform-drawing",
+   "root": "freecad-platform-drawing__QchNvkk",
+   "arm": "state",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-fp-freecad-platform-drawing__QchNvkk-state-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-platform-drawing__QchNvkk.rebuilt",
+     "graded": 1.0,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1603,
+     "tool_calls": 8
+    }
+   ]
+  },
+  {
+   "run": "roots7-fp",
+   "task": "freecad-platform-drawing",
+   "root": "freecad-platform-drawing__59ZCEyD",
+   "arm": "state",
+   "counted": 4,
+   "first_pass": 4,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-fp-freecad-platform-drawing__59ZCEyD-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-platform-drawing__59ZCEyD.rebuilt",
+     "graded": 0.7895,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1056,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-fp-freecad-platform-drawing__59ZCEyD-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-platform-drawing__XnmMj3a.0004",
+     "graded": 0.7855309936225986,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1412,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-fp-freecad-platform-drawing__59ZCEyD-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-platform-drawing__MM2R5H9.0006",
+     "graded": 0.7855309936223259,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1471,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-fp-freecad-platform-drawing__59ZCEyD-state-a4",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-platform-drawing__cRDtexD.0006",
+     "graded": 1.0,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1797,
+     "tool_calls": 9
+    }
+   ]
+  },
+  {
+   "run": "roots7-gm",
+   "task": "glycan-ms2-elucidation",
+   "root": "glycan-ms2-elucidation__JVwvGia",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__JVwvGia.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3263,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__JwnvnPt.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2728,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__ne7kwpy.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3267,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__rMDz6hi.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4982,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__QBTMbXp.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4333,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__nREh5c6.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.338,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__nvkuZJB.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5232,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__raUNMik.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4881,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__n9qKwkt.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3871,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__3HFrEXs.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6228,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__x7waXjs.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.299,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__4TXqpzc.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3492,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__6RvFak7.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3345,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__PB3i3Gh.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3809,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__VJMTwVx.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5558,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__x3JyVLt.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6656,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 17,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__FKP34Pk.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1835,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 18,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__CKzBZas.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3827,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 19,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__GsCtP8w.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3269,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 20,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__LkXN4sq.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3973,
+     "tool_calls": 11
+    }
+   ]
+  },
+  {
+   "run": "roots7-gm",
+   "task": "glycan-ms2-elucidation",
+   "root": "glycan-ms2-elucidation__XB4j2N9",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__XB4j2N9.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2525,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__UgqHZmU.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3563,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__DrFGYB9.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.346,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__jVpVXiV.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2967,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__B2MZi5W.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2884,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__Utdfeuc.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4272,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__Re7EwXv.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.27,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__H3peUe3.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4745,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__DVayUYN.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3371,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__nRQd2Lw.0005",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1973,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__R8ueijM.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3556,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__5Jca69P.0005",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.291,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__jRgMH6U.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3626,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__5UoqBjW.0007",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4576,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__3wmNZqp.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.373,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__f6VZUkm.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2857,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 17,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.6,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__Tnn2qcF.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4871,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 18,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__vZLnqGR.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3193,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 19,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__hWGu7b5.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2146,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 20,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__ACMKBno.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1738,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots7-gm",
+   "task": "glycan-ms2-elucidation",
+   "root": "glycan-ms2-elucidation__QFgYyYb",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__QFgYyYb.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.605,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__t7vfvuG.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2654,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__qD7pHEq.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3103,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__ghJrH3s.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3687,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__wgT5RJU.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4567,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__bpjWaLB.0007",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4566,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__MGSPZYF.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3457,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__aDmjtJA.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5208,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__7CBVGp8.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3101,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__NUFa3HC.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4877,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__RGugwwp.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2401,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__uEdqsGc.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4759,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__3pGjZ2S.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2148,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__vdSXBJ8.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5401,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__6MeJGFf.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5686,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__AXKMhSr.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4174,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 17,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__zUboZtv.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3589,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 18,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__WBahWf6.0002",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2517,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 19,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__jEkgArL.0001",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3034,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 20,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:glycan-ms2-elucidation__uLaErna.0003",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2322,
+     "tool_calls": 10
+    }
+   ]
+  }
+ ]
+}

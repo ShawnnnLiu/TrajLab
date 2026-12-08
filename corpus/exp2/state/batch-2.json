@@ -1,0 +1,87 @@
+{
+  "budget": 20,
+  "arms": [
+    "state"
+  ],
+  "label": "none: probe of 2026-12-03, the state arm (ADR-0026)",
+  "lanes": [
+    {
+      "run": "roots2-cf",
+      "store": "corpus/stores/cargo-flight-dispatch-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v2",
+      "budget": 20,
+      "task": "cargo-flight-dispatch",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "cargo-flight-dispatch__bSzbWSE",
+        "cargo-flight-dispatch__bDs5eTh",
+        "cargo-flight-dispatch__mgPKvT9"
+      ]
+    },
+    {
+      "run": "roots3-bs",
+      "store": "corpus/stores/bun-sourcemap-leak-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "bun-sourcemap-leak",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "bun-sourcemap-leak__AWGyw3U",
+        "bun-sourcemap-leak__6aw2V5e",
+        "bun-sourcemap-leak__HzphLyv"
+      ]
+    },
+    {
+      "run": "roots4-wr",
+      "store": "corpus/stores/wal-recovery-ordering-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v4",
+      "budget": 20,
+      "task": "wal-recovery-ordering",
+      "config": "configs/harbor/tb40-passk-fresh-v4.json",
+      "trials": [
+        "wal-recovery-ordering__yTJbbKx",
+        "wal-recovery-ordering__Us63h7N",
+        "wal-recovery-ordering__jQ8pDsF"
+      ]
+    },
+    {
+      "run": "roots6-av",
+      "store": "corpus/stores/atrx-vep-crispr-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v5",
+      "budget": 20,
+      "task": "atrx-vep-crispr",
+      "config": "configs/harbor/tb40-passk-fresh-v5.json",
+      "trials": [
+        "atrx-vep-crispr__V525sES",
+        "atrx-vep-crispr__2rQmNqC",
+        "atrx-vep-crispr__6zUStrp"
+      ]
+    },
+    {
+      "run": "roots7-fp",
+      "store": "corpus/stores/freecad-platform-drawing-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v6",
+      "budget": 20,
+      "task": "freecad-platform-drawing",
+      "config": "configs/harbor/tb40-passk-fresh-v6.json",
+      "trials": [
+        "freecad-platform-drawing__GNv7SLw",
+        "freecad-platform-drawing__QchNvkk",
+        "freecad-platform-drawing__59ZCEyD"
+      ]
+    },
+    {
+      "run": "roots7-gm",
+      "store": "corpus/stores/glycan-ms2-elucidation-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v6",
+      "budget": 20,
+      "task": "glycan-ms2-elucidation",
+      "config": "configs/harbor/tb40-passk-fresh-v6.json",
+      "trials": [
+        "glycan-ms2-elucidation__JVwvGia",
+        "glycan-ms2-elucidation__XB4j2N9",
+        "glycan-ms2-elucidation__QFgYyYb"
+      ]
+    }
+  ]
+}

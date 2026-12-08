@@ -1,0 +1,1186 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "vf2-speedup-networkx",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "trend-vf-a",
+   "task": "vf2-speedup-networkx",
+   "root": "vf2-speedup-networkx__7bK2c3L",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__7bK2c3L.rebuilt",
+     "graded": 2428.1,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8695,
+     "tool_calls": 28
+    },
+    {
+     "attempt": 2,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__7nRo6xM.0014",
+     "graded": 2571.4,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3652,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 3,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__ec3keXM.0013",
+     "graded": 2570.8,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6239,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 4,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__52h62bo.0013",
+     "graded": 2559.2,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4953,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 5,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__phdjXDf.0014",
+     "graded": 2486.0,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4288,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 6,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__FTc4K9b.0014",
+     "graded": 2454.9,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.609,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 7,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__sxfk8NW.0015",
+     "graded": 2416.4,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4088,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 8,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__TYzewJ8.0014",
+     "graded": 2450.9,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4595,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 9,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__bDpTQ6C.0011",
+     "graded": 2314.3,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3499,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 10,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__4mjPiQd.0010",
+     "graded": 2452.0,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4692,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 11,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 21.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__87Zewg4.0014",
+     "graded": 2438.8,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6494,
+     "tool_calls": 27
+    },
+    {
+     "attempt": 12,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 40.5,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__WiBsdga.0020",
+     "graded": 3030.0,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6558,
+     "tool_calls": 61
+    },
+    {
+     "attempt": 13,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__46aFfm8.0039",
+     "graded": 3039.3,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3897,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 14,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__6svQ58b.0010",
+     "graded": 3027.9,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2607,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 15,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__AgALvnt.0008",
+     "graded": 3007.3,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4239,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 16,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__echvctk.0010",
+     "graded": 3080.3,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2094,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 17,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__8bvrLuP.0005",
+     "graded": 4437.0,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5848,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 18,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__kqohYeV.0016",
+     "graded": 4241.0,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4029,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 19,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__2wZrXYL.0012",
+     "graded": 3985.3,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4986,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 20,
+     "job": "trend-vf-a-vf2-speedup-networkx__7bK2c3L-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__XdBcEY5.0017",
+     "graded": 4268.4,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3129,
+     "tool_calls": 13
+    }
+   ]
+  },
+  {
+   "run": "trend-vf-b",
+   "task": "vf2-speedup-networkx",
+   "root": "vf2-speedup-networkx__7bK2c3L",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__7bK2c3L.rebuilt",
+     "graded": 2096.2,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5146,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 2,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__Ekg3FdQ.0015",
+     "graded": 2176.6,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4561,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 3,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__uTUqvnS.0011",
+     "graded": 2138.0,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.294,
+     "tool_calls": 42
+    },
+    {
+     "attempt": 4,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__BrCSMGi.0021",
+     "graded": 2146.2,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6163,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 5,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__BuUwKDQ.0012",
+     "graded": 2147.1,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4943,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 6,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__uoge432.0014",
+     "graded": 2110.1,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3441,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 7,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__c5GUh3h.0010",
+     "graded": 2126.1,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3951,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 8,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__m59tE6E.0012",
+     "graded": 2155.8,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.414,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 9,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__GmyJSgx.0013",
+     "graded": 2153.5,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6796,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 10,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__PoUomsS.0014",
+     "graded": 3498.0,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.548,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 11,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__k8p5ou2.0019",
+     "graded": 2864.1,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2853,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 12,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__ix3J6Hr.0009",
+     "graded": 2868.4,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.893,
+     "tool_calls": 37
+    },
+    {
+     "attempt": 13,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__U3UKL2P.0023",
+     "graded": 2854.2,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3629,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 14,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__iLCnTex.0009",
+     "graded": 2924.6,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3581,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 15,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__iVFP699.0010",
+     "graded": 2934.8,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8042,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 16,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__RR4V5a2.0020",
+     "graded": 2715.9,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6435,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 17,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__L4FZpEu.0012",
+     "graded": 3894.4,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9954,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 18,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__4Z2znbJ.0023",
+     "graded": 3749.5,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4977,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 19,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__LEuu25h.0014",
+     "graded": 3952.2,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.509,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 20,
+     "job": "trend-vf-b-vf2-speedup-networkx__7bK2c3L-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__f3cQity.0013",
+     "graded": 3882.6,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4516,
+     "tool_calls": 17
+    }
+   ]
+  },
+  {
+   "run": "trend-vf-c",
+   "task": "vf2-speedup-networkx",
+   "root": "vf2-speedup-networkx__7bK2c3L",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__7bK2c3L.rebuilt",
+     "graded": 2241.9,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.423,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 2,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__juysUfu.0010",
+     "graded": 2246.8,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6026,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 3,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__YrRdaDY.0016",
+     "graded": 2180.7,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.933,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 4,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__9UHj9nY.0017",
+     "graded": 2206.1,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3289,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 5,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__5PUMQ6h.0009",
+     "graded": 2179.3,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0117,
+     "tool_calls": 39
+    },
+    {
+     "attempt": 6,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__SLWRn59.0022",
+     "graded": 2189.6,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4019,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 7,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__bMAfCRY.0012",
+     "graded": 2073.4,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2203,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 8,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__QCWR33J.0008",
+     "graded": 2084.7,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4018,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 9,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__WhqPDor.0011",
+     "graded": 2147.8,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.361,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 10,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__v2vkHsB.0012",
+     "graded": 2782.6,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6173,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 11,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__VYzdEU8.0018",
+     "graded": 2859.3,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9355,
+     "tool_calls": 33
+    },
+    {
+     "attempt": 12,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__ZYbNutT.0029",
+     "graded": 2823.1,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3594,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 13,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__DVVVXUx.0013",
+     "graded": 2936.0,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6221,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 14,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__wqXKqHG.0016",
+     "graded": 2796.8,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5364,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 15,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__cHKw37t.0014",
+     "graded": 2754.3,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3632,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 16,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__BN2SLPF.0015",
+     "graded": 2727.0,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4049,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 17,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__awJKU8S.0015",
+     "graded": 2919.1,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3979,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 18,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__YQ8GHpv.0014",
+     "graded": 3001.2,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5949,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 19,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__kFhsTbr.0012",
+     "graded": 2517.6,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3654,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 20,
+     "job": "trend-vf-c-vf2-speedup-networkx__7bK2c3L-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:vf2-speedup-networkx__XG6BjHH.0013",
+     "graded": 2986.6,
+     "checks_passed": 59,
+     "checks_total": 60,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5349,
+     "tool_calls": 22
+    }
+   ]
+  }
+ ]
+}
