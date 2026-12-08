@@ -6,6 +6,10 @@ and the trial directories under `<run>-jobs`, and writes `<out>/chains.json`. A 
 change here: write its `report.json`, then rerun this and the figures script. `--runs` limits the
 runs read (the paper's 21 tasks are `trend` and `roots2` to `roots10`).
 
+On 2026-12-06 the `state` arm's run (`corpus/exp2/state`, ADR-0026) was added: its lanes carry the
+source runs' names, so its chains pair with theirs by lane and root, and a chain's budget is its
+own where the report has one (layout-config-recreation2's is 10 in a report whose budget is 20).
+
 Per chain: run, lane, task, root, arm, budget, finished, first pass. Per counted attempt:
 
     retry        its index in the chain, from 1
@@ -152,7 +156,9 @@ def load_run(exp2: Path, run: str, repo: Path) -> tuple[list[dict[str, Any]], di
             if found not in seen:
                 seen.append(found)
             raw = (
-                attempt["graded"] if attempt.get("graded") is not None else attempt["checks_passed"]
+                attempt["graded"]
+                if attempt.get("graded") is not None
+                else attempt.get("checks_passed")
             )
             mark = pass_mark(chain["task"], trial, attempt.get("checks_total"))
             score = None if raw is None or not mark else min(1.0, max(0.0, raw / mark))
@@ -181,7 +187,7 @@ def load_run(exp2: Path, run: str, repo: Path) -> tuple[list[dict[str, Any]], di
                 "task": chain["task"],
                 "root": chain["root"],
                 "arm": chain["arm"],
-                "budget": report["budget"],
+                "budget": chain.get("budget", report["budget"]),
                 "finished": chain["finished"],
                 "first_pass": chain["first_pass"],
                 "not_counted": len(chain["not_counted"]),

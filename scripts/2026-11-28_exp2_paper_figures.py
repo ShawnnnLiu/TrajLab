@@ -41,7 +41,12 @@ Rules:
   on the others every failed retry repeats by construction. `--repeat-tasks all` uses every task.
   A retry is drawn when at least `MIN_FAILED` retries failed at it.
 - `drawn.json` `test` is the exact sign test over tasks on chains resolved (ties dropped), and the
-  resampled interval of the difference in the share of chains resolved at the last retry.
+  resampled interval of the difference in the share of chains resolved at the last retry, for
+  every pair of arms; with more than one pair, `sign_test_p_holm` is the p-value Holm-adjusted
+  over the pairs.
+- With more than two arms (the `state` arm, 2026-12-08): the end labels of panel (a) are moved
+  apart where two arms end together, each tied to its line by a stroke of the arm's colour, and
+  `per_task_pairs` sets the arms' markers side by side at each count, in legend order.
 - `--tasks` keeps only the named tasks (a subset arm's comparison).
 
     uv run python scripts/2026-11-28_exp2_paper_data.py --exp2 corpus/exp2 \
@@ -82,12 +87,19 @@ class Arm:
     dash: tuple[float, ...] | str
 
 
-# Arm id -> paper label. Colours are categorical slots 1 to 3 of the dataviz reference palette;
-# marker and line style repeat the arm, so no arm is told by colour alone.
+# Arm id -> paper label, in drawing order (the first is the baseline of `per_task_pairs`, the
+# last the arm it is ordered by). Colours are categorical slots of the dataviz reference palette;
+# marker and line style repeat the arm, so no arm is told by colour alone. Aqua is the one
+# palette hue that clears the validator's all-pairs floors against both orange and blue (OKLab
+# distance x100: 27.6 and 24.0 unsimulated, 9.2 at worst under protan and deutan simulation), so
+# it goes to the third arm that has run. No palette hue passes as a fourth beside these three
+# (yellow against orange is 13.7, under the floor of 15): `answer-list`, which no run has yet,
+# cannot share a figure with `state` as coloured here.
 ARMS: dict[str, Arm] = {
     "control": Arm("Control", "#eb6834", "o", (4, 2)),
+    "state": Arm("Kept files", "#1baf7a", "^", (5, 1.3, 1, 1.3)),
     "record-engine": Arm("Query", "#2a78d6", "D", "solid"),
-    "answer-list": Arm("Answer list", "#1baf7a", "s", (1, 1.5)),
+    "answer-list": Arm("Answer list", "#eda100", "s", (1, 1.5)),
 }
 INK, INK_2, MUTED = "#0b0b0b", "#52514e", "#898781"
 GRID, AXIS, SURFACE, NEUTRAL = "#e1e0d9", "#c3c2b7", "#ffffff", "#d5d4cc"
@@ -200,6 +212,7 @@ def rounded(values: Any) -> list[float | None]:
 def resolved_panel(ax: Axes, data: Data, km: bool = False) -> dict[str, Any]:
     retries = np.arange(0, data.budget + 1)
     drawn = {}
+    ends: list[tuple[float, Arm, str]] = []
     for arm in data.arms:
         spec = ARMS[arm]
         chains = data.of(arm)
@@ -219,16 +232,7 @@ def resolved_panel(ax: Axes, data: Data, km: bool = False) -> dict[str, Any]:
         ax.step(retries, ys, where="post", color=spec.color, lw=1.8, ls=_dash(spec))
         ax.plot(retries[-1], ys[-1], spec.marker, color=spec.color, ms=5, mec=SURFACE, mew=0.8)
         passed = sum(c["first_pass"] is not None for c in chains)
-        ax.annotate(
-            f"{spec.label}\n{passed} of {len(chains)}",
-            (retries[-1], ys[-1]),
-            xytext=(7, 0),
-            textcoords="offset points",
-            va="center",
-            color=INK_2,
-            fontsize=7.5,
-            linespacing=1.15,
-        )
+        ends.append((float(ys[-1]), spec, f"{spec.label}\n{passed} of {len(chains)}"))
         drawn[arm] = {
             "chains": len(chains),
             "passed": passed,
@@ -242,7 +246,39 @@ def resolved_panel(ax: Axes, data: Data, km: bool = False) -> dict[str, Any]:
     ax.set_xlabel("Retry")
     ax.set_ylabel("Chains resolved (%)")
     frame(ax)
+    # End labels: two lines of 7.5 pt each; where two arms end together the labels are moved
+    # apart and a stroke of the arm's colour ties each to its line.
+    points_per_unit = ax.get_position().height * ax.figure.get_figheight() * 72 / 100
+    placed = _spread([y for y, _, _ in ends], 23 / points_per_unit)
+    for (y, spec, text), at in zip(ends, placed, strict=True):
+        lift = (at - y) * points_per_unit
+        if abs(lift) > 0.5:
+            ax.annotate("", (retries[-1], y), xytext=(6.5, lift), textcoords="offset points",
+                        arrowprops={"arrowstyle": "-", "color": spec.color, "lw": 0.9,
+                                    "shrinkA": 0, "shrinkB": 3})  # fmt: skip
+        ax.annotate(text, (retries[-1], y), xytext=(7, lift), textcoords="offset points",
+                    va="center", color=INK_2, fontsize=7.5, linespacing=1.15)  # fmt: skip
     return drawn
+
+
+def _spread(values: list[float], gap: float) -> list[float]:
+    """The values moved apart, as little as it takes, until neighbours are `gap` apart."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    at = [values[i] for i in order]
+    for _ in range(200):
+        moved = False
+        for i in range(1, len(at)):
+            short = gap - (at[i] - at[i - 1])
+            if short > 1e-9:
+                at[i - 1] -= short / 2
+                at[i] += short / 2
+                moved = True
+        if not moved:
+            break
+    out = [0.0] * len(values)
+    for i, value in zip(order, at, strict=True):
+        out[i] = value
+    return out
 
 
 def _dash(spec: Arm) -> Any:
@@ -475,14 +511,19 @@ def per_task(data: Data, out: Path) -> dict[str, Any]:
     fig, ax = plt.subplots(figsize=(NARROW, 0.62 + 0.165 * len(order)), facecolor=SURFACE)
     height = 0.62 + 0.165 * len(order)
     fig.subplots_adjust(left=0.5, right=0.96, top=1 - 0.3 / height, bottom=0.36 / height)
+    # Two arms sit one on the other, the baseline's marker the larger; more are set side by side.
+    apart = len(data.arms) > 2
+    dodge = dict(zip(data.arms, np.linspace(-0.2, 0.2, len(data.arms)), strict=True))
     for y, task in enumerate(order):
         values = [counts[task][arm] for arm in data.arms]
         ax.plot([min(values), max(values)], [y, y], color=AXIS, lw=1.4, zorder=1)
         for arm in data.arms:
             spec = ARMS[arm]
-            big = arm == first
-            ax.plot(counts[task][arm], y, spec.marker, color=spec.color, ms=7.5 if big else 4.2,
-                    mec=SURFACE, mew=0.8, zorder=2 if big else 3)  # fmt: skip
+            big = arm == first and not apart
+            x = counts[task][arm] + (dodge[arm] if apart else 0.0)
+            size = 4.6 if apart else 7.5 if big else 4.2
+            ax.plot(x, y, spec.marker, color=spec.color, ms=size, mec=SURFACE, mew=0.8,
+                    zorder=2 if big else 3)  # fmt: skip
     top = max(sizes)
     ax.set_yticks(range(len(order)), order)
     ax.tick_params(axis="y", labelcolor=INK_2, labelsize=7)
@@ -496,7 +537,7 @@ def per_task(data: Data, out: Path) -> dict[str, Any]:
     fig.legend(
         handles=[
             Line2D([], [], marker=ARMS[a].marker, ls="", color=ARMS[a].color,
-                   ms=6.5 if a == first else 4.2, label=ARMS[a].label)
+                   ms=4.6 if apart else 6.5 if a == first else 4.2, label=ARMS[a].label)
             for a in data.arms
         ],
         loc="upper right", bbox_to_anchor=(0.97, 1.0), ncols=len(data.arms), frameon=False,
@@ -528,10 +569,14 @@ def by_cost(data: Data, out: Path) -> dict[str, Any]:
         ax.plot(spend, share, color=spec.color, lw=1.6, ls=_dash(spec))
         ax.plot(spend[[k - 1 for k in marks]], share[[k - 1 for k in marks]], spec.marker,
                 color=spec.color, ms=4.5, mec=SURFACE, mew=0.7, label=spec.label)  # fmt: skip
+        # Retry numbers: under the baseline's points, over the last arm's, up and to the left of
+        # an arm between them.
+        between = arm not in (data.arms[0], data.arms[-1])
         for k in marks:
-            ax.annotate(f"{k}", (spend[k - 1], share[k - 1]), xytext=(0, 5 if arm != "control"
-                        else -9), textcoords="offset points", ha="center", color=MUTED,
-                        fontsize=6.5)  # fmt: skip
+            ax.annotate(f"{k}", (spend[k - 1], share[k - 1]),
+                        xytext=(-3 if between else 0, 5 if arm != "control" else -9),
+                        textcoords="offset points", ha="right" if between else "center",
+                        color=MUTED, fontsize=6.5)  # fmt: skip
         drawn[arm] = {
             "chains": len(chains),
             "unpriced_attempts": sum(a["cost_usd"] is None for c in chains for a in c["attempts"]),
@@ -609,8 +654,8 @@ def test(data: Data) -> dict[str, Any]:
     if len(data.arms) < 2:
         return {}
     out = {}
-    base = data.arms[0]
-    for arm in data.arms[1:]:
+    pairs = [(arm, base) for i, base in enumerate(data.arms) for arm in data.arms[i + 1 :]]
+    for arm, base in pairs:
         tasks = [t for t in data.tasks if data.of(arm, t) and data.of(base, t)]
         diffs = {
             t: sum(c["first_pass"] is not None for c in data.of(arm, t))
@@ -638,6 +683,15 @@ def test(data: Data) -> dict[str, Any]:
             "interval": [round(float(low[0]), 4), round(float(high[0]), 4)],
             "per_task": {t: d for t, d in diffs.items() if d},
         }  # fmt: skip
+    tested = sorted(
+        (k for k, v in out.items() if v["sign_test_p_two_sided"] is not None),
+        key=lambda k: out[k]["sign_test_p_two_sided"],
+    )
+    if len(out) > 1:
+        held = 0.0
+        for rank, key in enumerate(tested):
+            held = max(held, min(1.0, (len(tested) - rank) * out[key]["sign_test_p_two_sided"]))
+            out[key]["sign_test_p_holm"] = round(held, 5)
     return out
 
 
