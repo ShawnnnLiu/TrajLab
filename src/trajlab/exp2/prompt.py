@@ -8,6 +8,9 @@ run.
 
 - `control` gets round 2's four protocol steps (`PROTOCOL_STEPS`), as in `tb40-exp2`, with one
   sentence on checks added to step 2 (`CONTROL_CHECKS`, ADR-0025).
+- `state` gets control's text with one paragraph between the note and the steps
+  (`STATE_INTRO`, ADR-0026): the environment is as the last attempt left it, and no record is
+  kept.
 - The two record arms get one text (ADR-0024): what the record holds (`RECORD_INTRO`), how to
   reach it (the arm's only own paragraph: `ENGINE_ACCESS` or `FILES_ACCESS`, each ending with how
   to read a long value past the shell's output cap, `OUTPUT_CAP`), protocol steps that work from
@@ -77,6 +80,13 @@ def protocol_steps(protocol: str = REPAIR_PROTOCOL) -> str:
 
 # control's steps.
 PROTOCOL_STEPS = protocol_steps()
+
+# ADR-0026 item 3: the one paragraph `state` has and control does not. The steps are control's:
+# step 1's evidence is "the files in the environment", which here include the earlier work.
+STATE_INTRO = (
+    "You are in the environment as the last of those attempts left it: the files it created "
+    "and changed are in place. No record of what the attempts did or said is kept."
+)
 
 # -- the record arms (ADR-0024) ---------------------------------------------------------------
 
@@ -331,8 +341,11 @@ def note(k: int) -> str:
 
 def prefix(arm: Exp2Arm, k: int) -> str:
     """Everything before the task instruction: the agent's `repair_note`."""
-    body = PROTOCOL_STEPS if arm == "control" else record_text(arm)
-    return "\n\n".join([note(k), body])
+    if arm == "control":
+        return "\n\n".join([note(k), PROTOCOL_STEPS])
+    if arm == "state":
+        return "\n\n".join([note(k), STATE_INTRO, PROTOCOL_STEPS])
+    return "\n\n".join([note(k), record_text(arm)])
 
 
 def render(prefix_text: str, instruction: str) -> str:

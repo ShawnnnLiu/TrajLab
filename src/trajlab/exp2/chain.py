@@ -391,3 +391,48 @@ def prune_ingested(
         )
     logger.info("pruned %d checkpoint images of %s", len(removed), trial_dir.name)
     return len(removed)
+
+
+def prune_carried(
+    trial_dir: Path,
+    *,
+    keep_final: bool,
+    tag_lookup: Callable[[str], str | None] = checkpoint_tag,
+    remove_image: Callable[[str], bool] = remove_checkpoint_image,
+) -> int:
+    """Remove the checkpoint images of a `state` retry (ADR-0026): all of them, or with
+    `keep_final` all but its last, which the next attempt starts from. It is called again
+    without `keep_final` once that attempt is counted. Opt-in, as `prune_ingested` is, and never
+    called on a root failure. Every checkpoint record stays; `agent/checkpoints/pruned.json`
+    lists what was removed and, in `kept_seq`, the checkpoint kept. Returns the number removed
+    by this call."""
+    directory = trial_dir / "agent" / CHECKPOINTS_DIRNAME
+    records = sorted(_records(trial_dir), key=lambda record: record.seq)
+    if not records:
+        return 0
+    pruned_path = directory / PRUNED_FILENAME
+    before = json.loads(pruned_path.read_text())["removed"] if pruned_path.is_file() else []
+    gone = {entry["seq"] for entry in before}
+    kept = records[-1].seq if keep_final else None
+    removed = []
+    for record in records:
+        if record.seq in gone or record.seq == kept:
+            continue
+        tag = tag_lookup(record.checkpoint_id)
+        if tag is not None and remove_image(tag):
+            removed.append({"seq": record.seq, "checkpoint_id": record.checkpoint_id})
+    pruned_path.write_text(
+        json.dumps(
+            {
+                "kept_seq": kept,
+                "removed": [*before, *removed],
+                "reason": "a state retry's checkpoints, but the last while the next attempt "
+                "needs it (trajlab exp2 run --prune-ingested, ADR-0026)",
+                "at": datetime.now(UTC).isoformat(),
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    logger.info("pruned %d checkpoint images of %s", len(removed), trial_dir.name)
+    return len(removed)

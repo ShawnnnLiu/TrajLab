@@ -33,12 +33,12 @@ configs/claude-code/       settings.hooks.json: PostToolUse hook wiring
 configs/tasks/             task-name lists per subset
 src/trajlab/cli.py         typer app: run | watch | repair | postprocess | manifest | validate | store build|derive|export|query|serve | exp2 prereg|check|run | trace | gt
 src/trajlab/contracts/     CheckpointRecord, TrialRecord, ATIF step extras, ProcessSnapshot/CallChanges, TrialLabels, store rows, Exp 2 retry-loop records
-src/trajlab/capture/       harbor_runner, corpus manifest, trial/container discovery, preinstall (custom environment, ADR-0008), trace site and labels (ADR-0015)
+src/trajlab/capture/       harbor_runner, corpus manifest, trial/container discovery, preinstall (custom environment, ADR-0008), trace site and labels (ADR-0015), resume (start from a checkpoint image, or from one built out of a rebuilt final state, ADR-0026)
 src/trajlab/checkpoint/    hook/ (PostToolUse hook script; delivery per ADR-0003), watcher, changes (ADR-0010), diffs and processes (--extras, ADR-0015), backends/, join
 src/trajlab/atif/          load, compaction recovery, jobs (background-job notices, ADR-0020), postprocess, validate
 src/trajlab/store/         Exp 2 store (ADR-0014): schema, steps, reconcile (deltas from checkpoint top layers, with write times), docker_images, build; derive (derived views, ADR-0018; step_jobs and delta_attribution, ADR-0020), describe (schema text), export (record-files bundle) (ADR-0018); query, query_child, serve, query.sh (the record-engine query tool, ADR-0019)
 src/trajlab/groundtruth/   ground truth by verifier replay (ADR-0013): extract, replay, admission, counterfactual fixes, items
-src/trajlab/exp2/          the Exp 2 retry loop (ADR-0022): prompt and leak check, arms and an attempt's job config, chain store (seed, ingest), loop, preregistration
+src/trajlab/exp2/          the Exp 2 retry loop (ADR-0022): prompt and leak check, arms and an attempt's job config, chain store (seed, ingest), loop, preregistration; state (the `state` arm: a root's final files rebuilt from its store, and the image an attempt starts from, ADR-0026)
 scripts/                   dated one-offs (2026-09-25_baseline.py); never imported by src/
 tests/fixtures/hello-world-trial/   one small real trial dir; every test runs against it
 corpus/manifests/          committed; corpus/jobs/ ignored
