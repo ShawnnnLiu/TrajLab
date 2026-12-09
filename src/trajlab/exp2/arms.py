@@ -1,5 +1,5 @@
-"""The three arms, one attempt's Harbor job config, and the record-engine arm's query server
-(ADR-0016, ADR-0019, ADR-0022).
+"""The arms, one attempt's Harbor job config, and the record-engine arm's query server
+(ADR-0016, ADR-0019, ADR-0022; the `state` arm, ADR-0026).
 
 Every attempt is Exp 1's `fresh` repair job (`trajlab.capture.repair_launcher.repair_job_config`):
 the corpus job's model, agent settings, hooks, and timeouts, the pre-installed task image, a new
@@ -10,6 +10,8 @@ differ only in that note's evidence sentence and in what the agent can reach:
     record-files   the chain's bundle, a read-only bind mount at /logs/agent/record
     record-engine  /logs/agent/bin/query, answered from the chain's store by a server this
                    module runs for the attempt's duration
+    state          nothing, but its container starts from the image holding the files of the
+                   attempt before it (Exp 1's `state` repair job) instead of the task image
 """
 
 import logging
@@ -20,7 +22,7 @@ from typing import Any
 from harbor.models.job.config import JobConfig
 
 from trajlab.capture.repair_launcher import repair_job_config
-from trajlab.contracts import RECORD_MOUNT, ArmConfig, Exp2Arm
+from trajlab.contracts import RECORD_ARMS, RECORD_MOUNT, ArmConfig, Exp2Arm
 from trajlab.store.query import (
     DEFAULT_MEMORY_LIMIT,
     DEFAULT_ROW_CAP,
@@ -46,9 +48,10 @@ def arm_config(
     engine = arm == "record-engine"
     return ArmConfig(
         arm=arm,
-        ingests=arm != "control",
+        ingests=arm in RECORD_ARMS,
         mounts_bundle=arm == "record-files",
         serves_queries=engine,
+        carries_state=arm == "state",
         query_cap=cap if engine else None,
         query_timeout_s=timeout_s if engine else None,
         query_memory_limit=memory_limit if engine else None,
@@ -72,19 +75,23 @@ def job_config(
     jobs_dir: Path,
     repair_note: str,
     bundle: Path | None,
+    start_image: str | None = None,
 ) -> dict[str, Any]:
     """One attempt's Harbor job config: one trial of `task`, as the corpus job ran it, with the
-    retry prompt's prefix as the agent's note and, for record-files, the bundle mounted."""
+    retry prompt's prefix as the agent's note; for record-files, the bundle mounted; for state,
+    the container started from `start_image`."""
     if arm.mounts_bundle != (bundle is not None):
         raise ValueError(f"arm {arm.arm}: a bundle exactly when it mounts one")
+    if arm.carries_state != (start_image is not None):
+        raise ValueError(f"arm {arm.arm}: a start image exactly when it carries the files forward")
     config = repair_job_config(
         corpus_config,
         task_name=task,
-        arm="fresh",
+        arm="state" if arm.carries_state else "fresh",
         job_name=name,
         jobs_dir=jobs_dir,
         attempts=1,
-        checkpoint_image=None,
+        checkpoint_image=start_image,
         session_file=None,
     )
     config["agents"][0]["kwargs"]["repair_note"] = repair_note

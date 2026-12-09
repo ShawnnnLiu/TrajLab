@@ -1,0 +1,42 @@
+{
+  "budget": 20,
+  "arms": [
+    "state"
+  ],
+  "label": "none: probe of 2026-12-03, the state arm (ADR-0026)",
+  "lanes": [
+    {
+      "run": "trend-vf-a",
+      "store": "corpus/stores/vf2-speedup-networkx-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "vf2-speedup-networkx",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "vf2-speedup-networkx__7bK2c3L"
+      ]
+    },
+    {
+      "run": "trend-vf-b",
+      "store": "corpus/stores/vf2-speedup-networkx-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "vf2-speedup-networkx",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "vf2-speedup-networkx__7bK2c3L"
+      ]
+    },
+    {
+      "run": "trend-vf-c",
+      "store": "corpus/stores/vf2-speedup-networkx-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "vf2-speedup-networkx",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "vf2-speedup-networkx__7bK2c3L"
+      ]
+    }
+  ]
+}

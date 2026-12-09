@@ -1,0 +1,94 @@
+{
+  "budget": 20,
+  "arms": [
+    "state"
+  ],
+  "label": "none: probe of 2026-12-03, the state arm (ADR-0026)",
+  "lanes": [
+    {
+      "run": "trend-pp-a",
+      "store": "corpus/stores/production-planning-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "production-planning",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "production-planning__ukYKBeW"
+      ]
+    },
+    {
+      "run": "trend-pp-b",
+      "store": "corpus/stores/production-planning-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "production-planning",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "production-planning__ukYKBeW"
+      ]
+    },
+    {
+      "run": "trend-pp-c",
+      "store": "corpus/stores/production-planning-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "production-planning",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "production-planning__ukYKBeW"
+      ]
+    },
+    {
+      "run": "roots5-lc",
+      "store": "corpus/stores/layout-config-recreation2-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v4",
+      "budget": 10,
+      "task": "layout-config-recreation2",
+      "config": "configs/harbor/tb40-passk-fresh-v4.json",
+      "trials": [
+        "layout-config-recreation2__mX4cMaF",
+        "layout-config-recreation2__oSM85xp",
+        "layout-config-recreation2__EGoEQ8h"
+      ]
+    },
+    {
+      "run": "roots8-mh",
+      "store": "corpus/stores/music-harmony-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v7",
+      "budget": 20,
+      "task": "music-harmony",
+      "config": "configs/harbor/tb40-passk-fresh-v7.json",
+      "trials": [
+        "music-harmony__SizoS6i",
+        "music-harmony__oJi53ze",
+        "music-harmony__5gSg2ge"
+      ]
+    },
+    {
+      "run": "roots10-bc",
+      "store": "corpus/stores/biped-contact-dynamics-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v9",
+      "budget": 20,
+      "task": "biped-contact-dynamics",
+      "config": "configs/harbor/tb40-passk-fresh-v9.json",
+      "trials": [
+        "biped-contact-dynamics__6DEuKzM",
+        "biped-contact-dynamics__vmyudzm",
+        "biped-contact-dynamics__CRPSoZY"
+      ]
+    },
+    {
+      "run": "roots11-hj",
+      "store": "corpus/stores/html-js-filter-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v10",
+      "budget": 20,
+      "task": "html-js-filter",
+      "config": "configs/harbor/tb40-passk-fresh-v10.json",
+      "trials": [
+        "html-js-filter__RVs9i5d",
+        "html-js-filter__Q4DcDre",
+        "html-js-filter__aDihr7N"
+      ]
+    }
+  ]
+}

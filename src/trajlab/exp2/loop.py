@@ -19,6 +19,12 @@ the registry or Docker was unreachable, or `trajlab run` refused). A record-engi
 its query server for exactly the attempt's duration; the server is stopped before the attempt
 is ingested (ADR-0019 item 8).
 Ingests run in worker threads, so a slow `docker image save` delays only its own chain.
+
+A `state` attempt (ADR-0026) starts from the image holding the files of the attempt before it:
+attempt 1 from the root failure's rebuilt final state, attempt t from the last checkpoint of
+attempt t-1, or from that attempt's own start image if it changed nothing. A chain whose start
+image is not in Docker stops. Nothing is ingested; with `prune_ingested`, a counted attempt's
+checkpoint images are removed but the last, and that one once the attempt after it is counted.
 """
 
 import json
@@ -66,6 +72,7 @@ from trajlab.contracts import (
 )
 from trajlab.exp2 import chain as chains
 from trajlab.exp2 import leaks, prompt
+from trajlab.exp2 import state as states
 from trajlab.exp2.arms import INPUTS_DIRNAME, QueryServer, arm_config, job_config, job_name
 from trajlab.exp2.prereg import instructions
 
@@ -260,6 +267,7 @@ def attempt_result(
         prompt_delivered=delivered,
         store_trials=launch.store_trials,
         bundle=launch.bundle,
+        start_image=launch.start_image,
         queries=queries,
         query_tool_ready=ready,
         preregistration=launch.preregistration,
@@ -317,6 +325,10 @@ class Exp2Runner:
     disk_free_gb: Callable[[Path], float] = _disk_free_gb
     clock: Callable[[], float] = time.monotonic
     alive: Callable[[int, str], bool] = pid_alive
+    root_image: Callable[[str], str] = states.rebuilt_tag
+    final_image: Callable[[Path], tuple[bool, str | None]] = states.final_image
+    image_exists: Callable[[str], bool] = states.image_exists
+    prune_carried: Callable[..., int] = chains.prune_carried
 
     chains: list[Chain] = field(default_factory=list, init=False)
     running: dict[str, Running] = field(default_factory=dict, init=False)
@@ -392,6 +404,32 @@ class Exp2Runner:
             )
         return held, bundle
 
+    def _start_image(self, chain: Chain, state: ChainState) -> str | None:
+        """state: the image holding the files the attempt before this one left, by tag."""
+        if not chain.arm.carries_state:
+            return None
+        if state.attempt_idx == 1:
+            image: str | None = self.root_image(chain.root.trial_name)
+        else:
+            parent = next(
+                a
+                for a in reversed(chains.read_attempts(chain.dir))
+                if a.counted and a.trial_id == state.parent_trial_id
+            )
+            assert parent.trial_name is not None
+            made, image = self.final_image(self.jobs_dir / parent.job_name / parent.trial_name)
+            if not made:
+                image = parent.start_image  # it changed nothing: its files are its start's
+            elif image is None:
+                raise chains.ChainError(
+                    f"the last checkpoint image of attempt {parent.attempt_idx} is gone"
+                )
+        if image is None or not self.image_exists(image):
+            raise chains.ChainError(
+                f"attempt {state.attempt_idx} starts from {image}, which is not in Docker"
+            )
+        return image
+
     def _prompt(self, chain: Chain, k: int) -> tuple[str, str]:
         """The prompt's prefix (the agent's note) and the whole rendered prompt, refused unless
         the prefix is the preregistered one and the prompt names no check and quotes no
@@ -420,6 +458,7 @@ class Exp2Runner:
             return
         try:
             held, bundle = self._store_for(chain, state)
+            start_image = self._start_image(chain, state)
             note, text = self._prompt(chain, state.attempt_idx)
             config = job_config(
                 json.loads(Path(self.settings.corpus_config).read_text()),
@@ -429,6 +468,7 @@ class Exp2Runner:
                 jobs_dir=self.jobs_dir,
                 repair_note=note,
                 bundle=bundle,
+                start_image=start_image,
             )
         except (ValueError, OSError, duckdb.Error) as error:
             logger.error("%s: not launched: %s", chain.name, error)
@@ -449,6 +489,7 @@ class Exp2Runner:
             prompt_bytes=len(text.encode("utf-8")),
             store_trials=held,
             bundle=None if bundle is None else str(bundle),
+            start_image=start_image,
             preregistration=self.preregistration,
             started_at=datetime.now(UTC),
         )
@@ -538,6 +579,11 @@ class Exp2Runner:
             )
             if result.prompt_delivered is False:
                 logger.error("%s: the agent's first message is not the rendered prompt", name)
+            if self.prune_ingested and entry.chain.arm.carries_state:
+                if result.counted:
+                    self._prune_state(entry.chain, result)
+                elif result.trial_name is not None:  # run again: nothing starts from it
+                    self.prune_carried(self.jobs_dir / name / result.trial_name, keep_final=False)
             if result.exception_type == USAGE_LIMIT_EXCEPTION:
                 self._pause(self.usage_backoff_s, "usage-limit pause")
                 logger.warning("usage limit: launches paused for %.0f s", self.usage_backoff_s)
@@ -547,6 +593,25 @@ class Exp2Runner:
                     "%s: Harbor did not start; launches paused for %.0f s",
                     name,
                     self.start_backoff_s,
+                )
+
+    def _prune_state(self, chain: Chain, counted: AttemptResult) -> None:
+        """Remove the checkpoint images a state chain no longer starts from: the counted
+        attempt's but its last, and, once it has a last of its own or the chain is over, every
+        earlier retry's. The root failure's rebuilt image is never removed: other chains of the
+        root start from it."""
+        assert counted.trial_name is not None
+        trial_dir = self.jobs_dir / counted.job_name / counted.trial_name
+        over = counted.outcome == "passed" or counted.attempt_idx >= self.settings.budget
+        made, _ = self.final_image(trial_dir)
+        self.prune_carried(trial_dir, keep_final=not over)
+        if not (made or over):
+            return  # the next attempt starts from an earlier retry's last checkpoint
+        for earlier in chains.read_attempts(chain.dir):
+            if earlier.counted and earlier.attempt_idx < counted.attempt_idx:
+                assert earlier.trial_name is not None
+                self.prune_carried(
+                    self.jobs_dir / earlier.job_name / earlier.trial_name, keep_final=False
                 )
 
     def _pause(self, seconds: float, reason: str) -> None:

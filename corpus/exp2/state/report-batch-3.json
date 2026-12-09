@@ -1,0 +1,3649 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "biped-contact-dynamics",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    1,
+    10,
+    15
+   ],
+   "censored_at": [],
+   "attempts_run": 26,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "html-js-filter",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    2,
+    19
+   ],
+   "censored_at": [
+    20
+   ],
+   "attempts_run": 41,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 2,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "layout-config-recreation2",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    1,
+    1,
+    1
+   ],
+   "censored_at": [],
+   "attempts_run": 3,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "music-harmony",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    17
+   ],
+   "censored_at": [
+    20,
+    20
+   ],
+   "attempts_run": 57,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 1,
+     "known": 3
+    }
+   ]
+  },
+  {
+   "task": "production-planning",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [
+    1
+   ],
+   "censored_at": [
+    20,
+    20
+   ],
+   "attempts_run": 41,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 1,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "trend-pp-a",
+   "task": "production-planning",
+   "root": "production-planning__ukYKBeW",
+   "arm": "state",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-pp-a-production-planning__ukYKBeW-state-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 12.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__ukYKBeW.rebuilt",
+     "graded": null,
+     "checks_passed": 20,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.9308,
+     "tool_calls": 29
+    }
+   ]
+  },
+  {
+   "run": "trend-pp-b",
+   "task": "production-planning",
+   "root": "production-planning__ukYKBeW",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__ukYKBeW.rebuilt",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9816,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 2,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 19.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__SPzTvQg.0015",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1477,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 3,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 20.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__sXd6bBc.0019",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0661,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 4,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__92YupCe.0021",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8804,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 5,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__NcH4a3P.0015",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8665,
+     "tool_calls": 34
+    },
+    {
+     "attempt": 6,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__7ehtWN8.0027",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6358,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 7,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__PuM6FWK.0005",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0711,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 8,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__HSPgYwt.0016",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.6496,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 9,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__xBqxs7K.0018",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2416,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 10,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__HUWqGFa.0016",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.703,
+     "tool_calls": 35
+    },
+    {
+     "attempt": 11,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 30.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__s97egB6.0019",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6149,
+     "tool_calls": 53
+    },
+    {
+     "attempt": 12,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 23.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__xyDWMMh.0024",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.8057,
+     "tool_calls": 57
+    },
+    {
+     "attempt": 13,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__vGUJYnu.0025",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.6781,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 14,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__NTg5ie8.0014",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8072,
+     "tool_calls": 33
+    },
+    {
+     "attempt": 15,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__eomoPpr.0019",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8867,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 16,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 24.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__7KN5c5G.0013",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.138,
+     "tool_calls": 36
+    },
+    {
+     "attempt": 17,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__mM5rqgw.0027",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9909,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 18,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__pysfsxB.0011",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3278,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 19,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__mrAoTdo.0008",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0944,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 20,
+     "job": "trend-pp-b-production-planning__ukYKBeW-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__aKMByDk.0010",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.1753,
+     "tool_calls": 39
+    }
+   ]
+  },
+  {
+   "run": "trend-pp-c",
+   "task": "production-planning",
+   "root": "production-planning__ukYKBeW",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__ukYKBeW.rebuilt",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3538,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 2,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__KRPP7YX.0011",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2056,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 3,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__MSprAkB.0012",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.9921,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 4,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__fbTmYdo.0018",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.0992,
+     "tool_calls": 34
+    },
+    {
+     "attempt": 5,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__YdZCTJY.0019",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.629,
+     "tool_calls": 34
+    },
+    {
+     "attempt": 6,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__ptmphi2.0026",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1416,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 7,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__bb6eofC.0010",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.7125,
+     "tool_calls": 28
+    },
+    {
+     "attempt": 8,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__vQh8Eqw.0024",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9291,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 9,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__h5kk8qQ.0017",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.283,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 10,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__5qNbZdS.0020",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.4321,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 11,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__bHeAdKP.0016",
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1831,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 12,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__HuugE9E.0016",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1176,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 13,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__YMLfjcj.0013",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1959,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 14,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 29.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__yzqF5Sq.0011",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8945,
+     "tool_calls": 42
+    },
+    {
+     "attempt": 15,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__G6ha2FR.0031",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.9087,
+     "tool_calls": 39
+    },
+    {
+     "attempt": 16,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__PZjarRV.0025",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0814,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 17,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__NXSauDS.0009",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3553,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 18,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__dLYUa8r.0004",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.4971,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 19,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__vJewe9c.0011",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0486,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 20,
+     "job": "trend-pp-c-production-planning__ukYKBeW-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:production-planning__uwhjMNP.0010",
+     "graded": null,
+     "checks_passed": 18,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7944,
+     "tool_calls": 19
+    }
+   ]
+  },
+  {
+   "run": "roots5-lc",
+   "task": "layout-config-recreation2",
+   "root": "layout-config-recreation2__mX4cMaF",
+   "arm": "state",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 10,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots5-lc-layout-config-recreation2__mX4cMaF-state-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 54.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:layout-config-recreation2__mX4cMaF.rebuilt",
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 9,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8626,
+     "tool_calls": 48
+    }
+   ]
+  },
+  {
+   "run": "roots5-lc",
+   "task": "layout-config-recreation2",
+   "root": "layout-config-recreation2__oSM85xp",
+   "arm": "state",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 10,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots5-lc-layout-config-recreation2__oSM85xp-state-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 70.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:layout-config-recreation2__oSM85xp.rebuilt",
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 9,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3245,
+     "tool_calls": 22
+    }
+   ]
+  },
+  {
+   "run": "roots5-lc",
+   "task": "layout-config-recreation2",
+   "root": "layout-config-recreation2__EGoEQ8h",
+   "arm": "state",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 10,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots5-lc-layout-config-recreation2__EGoEQ8h-state-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:layout-config-recreation2__EGoEQ8h.rebuilt",
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 9,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1824,
+     "tool_calls": 13
+    }
+   ]
+  },
+  {
+   "run": "roots8-mh",
+   "task": "music-harmony",
+   "root": "music-harmony__SizoS6i",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__SizoS6i.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2347,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 2,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__xcCzaku.0008",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3879,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 3,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__4nDyFRC.0009",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3635,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 4,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__7xxpU35.0009",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3663,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 5,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__wBAbMHn.0007",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3266,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 6,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__X3fxgMS.0006",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2548,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 7,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__RBTNbDc.0006",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2871,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 8,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__wuQrz2e.0007",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.194,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 9,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__exaPFb3.0006",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.201,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 10,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__EvYBDL5.0003",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3738,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 11,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__YHz3A64.0011",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3221,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 12,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__tHP6koF.0010",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3764,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 13,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__g6FG5fw.0009",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2581,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 14,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__GJ3ShjS.0005",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2332,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 15,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__vu523xW.0006",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2659,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 16,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__DpSaFTD.0004",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2627,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 17,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__JesZCeq.0005",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4482,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 18,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__8avwLsT.0007",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5508,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 19,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__XGijacf.0016",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3488,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 20,
+     "job": "roots8-mh-music-harmony__SizoS6i-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__HxcVAHv.0006",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2239,
+     "tool_calls": 9
+    }
+   ]
+  },
+  {
+   "run": "roots8-mh",
+   "task": "music-harmony",
+   "root": "music-harmony__oJi53ze",
+   "arm": "state",
+   "counted": 17,
+   "first_pass": 17,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__oJi53ze.rebuilt",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3362,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 2,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__VXiJ6w6.0005",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4293,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 3,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__SewXufF.0009",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2934,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 4,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__6bwzDeW.0007",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4138,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 5,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__KznRbVS.0014",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3646,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 6,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__bjGQePB.0009",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2437,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 7,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__8vrzHeR.0006",
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3503,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 8,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__Dy6e3SR.0011",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4142,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 9,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__Vgh3CVv.0009",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4846,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 10,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__gh3spim.0010",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4887,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 11,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__LPH8heU.0016",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2955,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 12,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__uiXp3Yv.0007",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4269,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 13,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__DQNdqiM.0008",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3659,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 14,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__STMhAKR.0009",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3538,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 15,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__aYGxTQQ.0011",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3535,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 16,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__jaUJsBV.0006",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5879,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 17,
+     "job": "roots8-mh-music-harmony__oJi53ze-state-a17",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__KG4r4eX.0015",
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6212,
+     "tool_calls": 22
+    }
+   ]
+  },
+  {
+   "run": "roots8-mh",
+   "task": "music-harmony",
+   "root": "music-harmony__5gSg2ge",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__5gSg2ge.rebuilt",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2656,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 2,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__D3U6rB5.0010",
+     "graded": null,
+     "checks_passed": 5,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2562,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 3,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__FLm4kWr.0006",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4189,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 4,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__VsWCgLe.0010",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.349,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 5,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__FcL8Dzn.0007",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3927,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 6,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__CGNj4gP.0008",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2526,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 7,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__aVPE4hF.0006",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3556,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 8,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__HEsKCmi.0008",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4223,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 9,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__tTxqxSV.0005",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.336,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 10,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__4a9kFGd.0010",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6038,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 11,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__28JvXRH.0010",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3294,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 12,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__vEaAWJG.0009",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3838,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 13,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__ZGZPi5j.0010",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2288,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 14,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__EBaR7ui.0007",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2487,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 15,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__BegYDLv.0007",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5105,
+     "tool_calls": 27
+    },
+    {
+     "attempt": 16,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__Dk3o7vN.0014",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4695,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 17,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__j2MpciX.0013",
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3933,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 18,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__swT6CNm.0009",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3315,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 19,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__NTMj9vd.0007",
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1514,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 20,
+     "job": "roots8-mh-music-harmony__5gSg2ge-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:music-harmony__in5TQKU.0004",
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3127,
+     "tool_calls": 11
+    }
+   ]
+  },
+  {
+   "run": "roots10-bc",
+   "task": "biped-contact-dynamics",
+   "root": "biped-contact-dynamics__6DEuKzM",
+   "arm": "state",
+   "counted": 10,
+   "first_pass": 10,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 63.8,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__6DEuKzM.rebuilt",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9773,
+     "tool_calls": 36
+    },
+    {
+     "attempt": 2,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 45.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__EFxBAKF.0018",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5593,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 3,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 60.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__4bTmr5P.0011",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4392,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 4,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 55.5,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__hwexvrw.0009",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5193,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 5,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 53.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__Zm2ztJE.0009",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5988,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 6,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 108.9,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__TYEjiqD.0013",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6796,
+     "tool_calls": 33
+    },
+    {
+     "attempt": 7,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 92.5,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__HdmDq7r.0020",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1949,
+     "tool_calls": 55
+    },
+    {
+     "attempt": 8,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 205.2,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__L4T29fV.0034",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.5194,
+     "tool_calls": 69
+    },
+    {
+     "attempt": 9,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 45.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__G7x6i4T.0043",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9544,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 10,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-state-a10",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 113.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__VrSagtX.0015",
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.295,
+     "tool_calls": 95
+    }
+   ]
+  },
+  {
+   "run": "roots10-bc",
+   "task": "biped-contact-dynamics",
+   "root": "biped-contact-dynamics__vmyudzm",
+   "arm": "state",
+   "counted": 15,
+   "first_pass": 15,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 87.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__vmyudzm.rebuilt",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7003,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 2,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 233.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__uWLB8vH.0019",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 4.7202,
+     "tool_calls": 143
+    },
+    {
+     "attempt": 3,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__xTbDEPE.0084",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2817,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 4,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 28.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__ioDRHxM.0006",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6197,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 5,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 22.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__o2CB67p.0010",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.748,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 6,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__ketDLyp.0010",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3974,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 7,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 27.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__bULi4in.0006",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6527,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 8,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 61.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__ohwQg9m.0011",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6738,
+     "tool_calls": 30
+    },
+    {
+     "attempt": 9,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 28.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__Vjb7uNx.0015",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.444,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 10,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 23.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__REXVk8u.0009",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8057,
+     "tool_calls": 45
+    },
+    {
+     "attempt": 11,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 20.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__HAywx67.0023",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4691,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 12,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 56.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__9vFrCH6.0007",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7615,
+     "tool_calls": 28
+    },
+    {
+     "attempt": 13,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 66.9,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__YuzjAdc.0012",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9253,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 14,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 21.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__D9mPyod.0018",
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3517,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 15,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-state-a15",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 32.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__izJUbmF.0005",
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0814,
+     "tool_calls": 37
+    }
+   ]
+  },
+  {
+   "run": "roots10-bc",
+   "task": "biped-contact-dynamics",
+   "root": "biped-contact-dynamics__CRPSoZY",
+   "arm": "state",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots10-bc-biped-contact-dynamics__CRPSoZY-state-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 18.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:biped-contact-dynamics__CRPSoZY.rebuilt",
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6099,
+     "tool_calls": 22
+    }
+   ]
+  },
+  {
+   "run": "roots11-hj",
+   "task": "html-js-filter",
+   "root": "html-js-filter__RVs9i5d",
+   "arm": "state",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots11-hj-html-js-filter__RVs9i5d-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__RVs9i5d.rebuilt",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0961,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots11-hj-html-js-filter__RVs9i5d-state-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__goFEyT9.0003",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.183,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots11-hj",
+   "task": "html-js-filter",
+   "root": "html-js-filter__Q4DcDre",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__Q4DcDre.rebuilt",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0586,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 2,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__CovB2fR.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0937,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 3,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__QYJxniS.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1664,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 4,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__3gts3Ud.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1637,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 5,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__s8XPfKf.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1377,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 6,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__F3QgLYu.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1126,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 7,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__7ZEjiPj.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1236,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 8,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__TrhFWJU.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1172,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 9,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__DcY8qq4.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0985,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 10,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__vjexhdD.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.126,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 11,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__fjEQ4Ag.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1381,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 12,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__hNt25E5.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0969,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 13,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__NwsnrKY.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0885,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 14,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__sdCBdRt.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1094,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 15,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__VUUYovD.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1277,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 16,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__tUSFxjd.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1609,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 17,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__786qAX2.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1353,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 18,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__Ucm243m.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0679,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 19,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__fAyRGZN.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1768,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 20,
+     "job": "roots11-hj-html-js-filter__Q4DcDre-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__WRMtLun.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0927,
+     "tool_calls": 3
+    }
+   ]
+  },
+  {
+   "run": "roots11-hj",
+   "task": "html-js-filter",
+   "root": "html-js-filter__aDihr7N",
+   "arm": "state",
+   "counted": 19,
+   "first_pass": 19,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__aDihr7N.rebuilt",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1002,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__BwZLUbE.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1216,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 3,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__pdoMbTo.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1075,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 4,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__tfCzWYf.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1444,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 5,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__7U4QD5k.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1754,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 6,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__bzqWuqC.0010",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0733,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 7,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__xqgt5yy.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0638,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 8,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__8ZfT3rb.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1895,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 9,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__3XNNynY.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1372,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 10,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__JZomCnQ.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1389,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 11,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__M6Aad4N.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1357,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 12,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__6EvGNG5.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1067,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 13,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__4eTWFBX.0003",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1495,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 14,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__3kAtXRF.0005",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1386,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 15,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__6CHBDka.0006",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0631,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 16,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__soex4En.0002",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1283,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 17,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__5mjiQ9w.0004",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2263,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 18,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__tt2XpQi.0007",
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1219,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 19,
+     "job": "roots11-hj-html-js-filter__aDihr7N-state-a19",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:html-js-filter__ZyYdGrV.0004",
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2349,
+     "tool_calls": 9
+    }
+   ]
+  }
+ ]
+}

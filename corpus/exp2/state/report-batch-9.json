@@ -1,0 +1,1066 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "freecad-spring-clip",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots2-fs",
+   "task": "freecad-spring-clip",
+   "root": "freecad-spring-clip__MowrVSh",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__MowrVSh.rebuilt",
+     "graded": 0.29010361752211994,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5332,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__6vF5uuv.0017",
+     "graded": 0.29010361752211994,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.703,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__qQHMbng.0025",
+     "graded": 0.29010361752211994,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3194,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__JGJpjwK.0009",
+     "graded": 0.29010361752211994,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5974,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__CBeKFcb.0017",
+     "graded": 0.29010361752211994,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2112,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__hHQdrbW.0006",
+     "graded": 0.29010361752211994,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4893,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__XovyBKi.0013",
+     "graded": 0.29010361752211994,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3393,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__5qSwxLz.0012",
+     "graded": 0.29010361752211994,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4461,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__9745Lt9.0011",
+     "graded": 0.2901036175221216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5002,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__Rj8E2Vd.0016",
+     "graded": 0.2901036175221216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3612,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__d3X4SxB.0012",
+     "graded": 0.2901036175221216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4777,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__zqKpDhr.0016",
+     "graded": 0.2901036175221216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6967,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__XtRcpR2.0023",
+     "graded": 0.2901036175221216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9609,
+     "tool_calls": 30
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__ZRt53TH.0021",
+     "graded": 0.2901036175221216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7475,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__jCCtuqe.0017",
+     "graded": 0.2901036175221216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6767,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__TQ2ErhT.0019",
+     "graded": 0.2901036175221216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4437,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__UEmh3M5.0012",
+     "graded": 0.2901036175221216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3635,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__F5LAUQN.0010",
+     "graded": 0.1782575281830783,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8437,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__KRasR28.0023",
+     "graded": 0.1782575281830783,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4454,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__wBUvepg.0015",
+     "graded": 0.17825752818307783,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3298,
+     "tool_calls": 16
+    }
+   ]
+  },
+  {
+   "run": "roots2-fs",
+   "task": "freecad-spring-clip",
+   "root": "freecad-spring-clip__R8iqvAj",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__R8iqvAj.rebuilt",
+     "graded": 0.16165342694578871,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6558,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__d7RQxR4.0019",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6733,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__ZQk8pk4.0018",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4198,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__Qx2vY5c.0011",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3249,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__tTEX7Pi.0010",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2623,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__96wuoEo.0009",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4429,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__ad7wnZs.0010",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4413,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__wEPZcvh.0013",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2965,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__mri429b.0007",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5524,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__LG5nrRw.0016",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4717,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__TTCEuby.0017",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4975,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__vHZuEgm.0010",
+     "graded": 0.10974292673500162,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4465,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__w6S3y9p.0015",
+     "graded": 0.11916449293150291,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2509,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__FRw893R.0008",
+     "graded": 0.11916449293150291,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2637,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__pwinvFh.0007",
+     "graded": 0.11916449293150291,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6424,
+     "tool_calls": 30
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__J9Af3zr.0020",
+     "graded": 0.11916449293150291,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5039,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__f3dGvv8.0011",
+     "graded": 0.06423880076731255,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1981,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__n86vwVr.0022",
+     "graded": 0.06423880076731271,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3816,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.1,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__7UAAPCd.0012",
+     "graded": 0.06423880076731228,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6386,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__vTmGv2U.0022",
+     "graded": 0.0642388007673127,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9356,
+     "tool_calls": 42
+    }
+   ]
+  },
+  {
+   "run": "roots2-fs",
+   "task": "freecad-spring-clip",
+   "root": "freecad-spring-clip__GuzeuQx",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__GuzeuQx.rebuilt",
+     "graded": 0.12206422306327479,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7098,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__vzie8Sv.0022",
+     "graded": 0.12206422306327416,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2952,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__2HdeoVJ.0010",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8756,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__ThfD8ah.0016",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5966,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__oxZitBm.0020",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2092,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__BfM76Xj.0009",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1766,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__zL8oMfD.0008",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1786,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__L5UQsyt.0007",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.259,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__WCNKQeH.0010",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2784,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__AWhNRsy.0012",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2667,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__MfBt3T8.0011",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2856,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__um2utzu.0011",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5311,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__2HabDUE.0016",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4578,
+     "tool_calls": 28
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__tcJGBB7.0022",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3017,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__asCfNhg.0010",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2876,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__W3my63z.0012",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3345,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__aQyWpeP.0015",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4527,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.8,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__8uTg5gs.0016",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6788,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__Cz5mrWB.0018",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3612,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-spring-clip__JRuKHbf.0013",
+     "graded": 0.15599367417479046,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2029,
+     "tool_calls": 10
+    }
+   ]
+  }
+ ]
+}

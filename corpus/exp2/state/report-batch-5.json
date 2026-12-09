@@ -1,0 +1,1066 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "freecad-impeller",
+   "arm": "state",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots2-fi",
+   "task": "freecad-impeller",
+   "root": "freecad-impeller__ry3EYjH",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__ry3EYjH.rebuilt",
+     "graded": 0.06385979596571176,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1616,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__Pg7VPLp.0006",
+     "graded": 0.06385979596571176,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2305,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__Sx9oBUr.0012",
+     "graded": 0.06385979596571176,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1734,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__LdLEwwe.0007",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2064,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__YKSuGQd.0006",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1807,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__pNjEw5h.0007",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1981,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__PuFy9DG.0008",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2201,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__bot9U9N.0010",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4759,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__cMsKaCx.0021",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1737,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__qVjryh2.0006",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.245,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__KSV4LQq.0013",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2596,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__rLJD3EL.0013",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2349,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__d9g4xQ4.0009",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2058,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__79H6ZcP.0010",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2401,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__24ztsJH.0010",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1585,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__8XmGr66.0005",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2422,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__Ut4Urqq.0011",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.177,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__2oEUeeS.0007",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1956,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__9VsB22W.0008",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2482,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__bowm4na.0011",
+     "graded": 0.11759520514252562,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1505,
+     "tool_calls": 8
+    }
+   ]
+  },
+  {
+   "run": "roots2-fi",
+   "task": "freecad-impeller",
+   "root": "freecad-impeller__YuYCMWv",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__YuYCMWv.rebuilt",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1689,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__qEvBg2m.0007",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2316,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__MmhXU49.0011",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2031,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__zDyXEKR.0012",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1804,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__KKD9TdZ.0007",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2756,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__DmfB6gL.0010",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1472,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__EvxZ2A3.0005",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1961,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__UuMsse4.0011",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1996,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__uxkEefD.0010",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.157,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__jrSuXQ4.0007",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1972,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__5eLRx6t.0009",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2574,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__g7J9nv7.0011",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2099,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__XSPZSrZ.0010",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.183,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__wd38kZd.0010",
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1494,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__PYJJYx4.0005",
+     "graded": 0.11759520289109669,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1461,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__RQgPPWL.0006",
+     "graded": 0.11759520868181221,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2049,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__bSi28Pe.0009",
+     "graded": 0.11759520868181221,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3261,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__sxoV5hm.0019",
+     "graded": 0.11759520868181221,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3283,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__Y9mgr2M.0018",
+     "graded": 0.11759520868181221,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2145,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__eBhqjyk.0009",
+     "graded": 0.11759520868181221,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3047,
+     "tool_calls": 18
+    }
+   ]
+  },
+  {
+   "run": "roots2-fi",
+   "task": "freecad-impeller",
+   "root": "freecad-impeller__LPimWJZ",
+   "arm": "state",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__LPimWJZ.rebuilt",
+     "graded": 0.0638597519028966,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1956,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__ZPCCiZE.0009",
+     "graded": 0.0638597519028966,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.205,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__HsRLZvH.0010",
+     "graded": 0.0638597519028966,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1452,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__UoxapKZ.0006",
+     "graded": 0.07115388146165176,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2751,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__HjWkQCy.0012",
+     "graded": 0.07115388245982956,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2811,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__AgUauyh.0013",
+     "graded": 0.07826048139709764,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.254,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__4HzjGDh.0013",
+     "graded": 0.07826048124409309,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1657,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__mmVQCEm.0007",
+     "graded": 0.07826048119104458,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2331,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__Fey3cZ4.0011",
+     "graded": 0.07826048119104458,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.316,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__NwQFh34.0017",
+     "graded": 0.07826048124409309,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.257,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__u3uTbAe.0010",
+     "graded": 0.07826048138525697,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1717,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__PwnzsEC.0007",
+     "graded": 0.07826048127697008,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1943,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__zcvvBhC.0007",
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2606,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__iitwoJC.0011",
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.157,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__DtsWaNa.0007",
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2347,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__o53PgaX.0011",
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2516,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__kDyP8Ui.0013",
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2795,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__sm4iWmW.0012",
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2091,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__BFpyuP2.0010",
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3039,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-state-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "start_image": "trajlab-checkpoint:freecad-impeller__nbbA3ZD.0012",
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2076,
+     "tool_calls": 10
+    }
+   ]
+  }
+ ]
+}

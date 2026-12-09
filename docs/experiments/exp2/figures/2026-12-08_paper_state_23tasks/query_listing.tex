@@ -1,0 +1,10 @@
+% roots7/roots7-ok-ontology-kg-querying__8Fzx57H-record-engine-a13 (ontology-kg-querying__urGVCga), q_1795188815_806: 5 rows in 163 ms
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible]
+$ /logs/agent/bin/query "SELECT d.path, d.step_idx, length(d.hunk) l FROM deltas d JOIN trials t USING (trial_id) WHERE t.attempt_idx=12 AND d.path LIKE '/app/%' ORDER BY d.step_idx"
+{"path":"/app/pipeline.py","step_idx":42,"l":13669}
+{"path":"/app/pipeline.py","step_idx":43,"l":13732}
+{"path":"/app/cross_border_operational_points.rq","step_idx":44,"l":2108}
+{"path":"/app/qualified_cross_border_points.rq","step_idx":44,"l":1628}
+{"path":"/app/requirements.txt","step_idx":46,"l":63}
+-- 5 rows
+\end{lstlisting}

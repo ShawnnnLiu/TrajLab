@@ -172,3 +172,16 @@ class RepairClaudeCode(ClaudeCode):
         await self.exec_as_root(
             environment, command=f"chown {ids[1]}:{ids[2]} {path} && chmod 600 {path}"
         )
+
+
+class StartOnlyClaudeCode(ClaudeCode):
+    """Harbor's Claude Code agent, installed and never run: the trial starts its environment and
+    the verifier grades the files as the environment started with them. Used to check a state
+    rebuilt from a store against the trial it was rebuilt from (ADR-0026); it is Claude Code so
+    that the pre-installed image is the one a retry starts from."""
+
+    @override
+    async def run(
+        self, instruction: str, environment: BaseEnvironment, context: AgentContext
+    ) -> None:
+        return None

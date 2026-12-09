@@ -27,9 +27,15 @@ RECORD_MOUNT = "/logs/agent/record"
 # control       no record: an independent resample under the same prompt
 # record-files  the record of prior attempts as files, the bundle at RECORD_MOUNT
 # record-engine the same record through the query tool
-Exp2Arm = Literal["control", "record-files", "record-engine"]
+# state         no record: the attempt starts in the files the attempt before it left (ADR-0026)
+Exp2Arm = Literal["control", "record-files", "record-engine", "state"]
+# The preregistered design's arms (ADR-0016), and the default of `trajlab exp2 prereg`. `state`
+# is named when it is wanted: it needs the checkpoint images of each attempt's predecessor.
 EXP2_ARMS: tuple[Exp2Arm, ...] = ("control", "record-files", "record-engine")
 RECORD_ARMS: frozenset[Exp2Arm] = frozenset({"record-files", "record-engine"})
+# What `trajlab.capture.resume.RebuiltStateEnvironment` writes in a trial dir whose start image
+# it built from a store (ADR-0026).
+REBUILT_STATE_FILENAME = "trajlab-rebuilt-state.json"
 
 # passed  the verifier's reward is 1
 # failed  the attempt ran and did not pass: reward below 1, or the agent's own failure
@@ -60,6 +66,12 @@ class ArmConfig(_Model):
         description="A query server (`trajlab.store.serve`) answers /logs/agent/bin/query from "
         "the chain's store for the attempt's duration."
     )
+    carries_state: bool = Field(
+        default=False,
+        description="The attempt's container starts from the files the attempt before it left: "
+        "that attempt's final checkpoint image, and for attempt 1 the root failure's final "
+        "state (ADR-0026). False starts every attempt from the task image.",
+    )
     query_cap: int | None = Field(default=None, ge=1, description="Rows an answer holds at most.")
     query_timeout_s: float | None = Field(default=None, gt=0)
     query_memory_limit: str | None = None
@@ -73,6 +85,8 @@ class ArmConfig(_Model):
             raise ValueError(f"arm {self.arm}: only record-files mounts the bundle")
         if self.serves_queries != (self.arm == "record-engine"):
             raise ValueError(f"arm {self.arm}: only record-engine serves queries")
+        if self.carries_state != (self.arm == "state"):
+            raise ValueError(f"arm {self.arm}: only state carries the files forward")
         required = (self.query_cap, self.query_timeout_s, self.query_memory_limit)
         if self.serves_queries and any(value is None for value in required):
             raise ValueError(f"arm {self.arm}: query settings exactly when it serves queries")
@@ -118,6 +132,11 @@ class AttemptResult(_Model):
     bundle: str | None = Field(
         default=None, description="record-files: the host dir mounted at RECORD_MOUNT."
     )
+    start_image: str | None = Field(
+        default=None,
+        description="state: the image the attempt's container started from, by tag: the final "
+        "checkpoint of the attempt before it, or the root failure's rebuilt final state.",
+    )
     queries: int | None = Field(
         default=None, ge=0, description="record-engine: entries of the attempt's query log."
     )
@@ -146,8 +165,10 @@ class AttemptResult(_Model):
             raise ValueError("a lost attempt has no result")
         if (self.failure_kind is not None) != (self.outcome in ("failed", "infra")):
             raise ValueError("failure_kind is set exactly for failed and infra attempts")
-        if self.arm == "control" and self.store_trials:
-            raise ValueError("control has no store")
+        if self.arm not in RECORD_ARMS and self.store_trials:
+            raise ValueError(f"{self.arm} has no store")
+        if (self.start_image is not None) != (self.arm == "state"):
+            raise ValueError("start_image is set exactly for state")
         if self.arm in RECORD_ARMS and len(self.store_trials) != self.attempt_idx:
             raise ValueError(
                 f"attempt {self.attempt_idx} ran with {len(self.store_trials)} trials in its "
@@ -187,6 +208,7 @@ class AttemptLaunch(_Model):
     prompt_bytes: int = Field(ge=1)
     store_trials: tuple[UUID, ...] = ()
     bundle: str | None = None
+    start_image: str | None = None
     preregistration: str | None = None
     started_at: AwareDatetime
     pid: int | None = Field(default=None, description="Of its `trajlab run` process.")
@@ -226,6 +248,61 @@ class IngestResult(_Model):
         if self.images_pruned and not self.ok:
             raise ValueError("images are pruned only after a finished ingest")
         return self
+
+
+class RebuiltPath(_Model):
+    """One path of a rebuilt final state, as the store's last delta row for it gives it."""
+
+    path: str = Field(pattern=r"^/")
+    kind: Literal["file", "dir", "symlink"]
+    mode: str = Field(pattern=r"^[0-7]{4}$")
+    owner: str = Field(pattern=r"^\d+:\d+$", description="uid:gid.")
+    sha256: str | None = Field(
+        default=None, pattern=SHA256, description="Of a file's bytes; null for the other kinds."
+    )
+    in_archive: bool = Field(
+        description="The archive holds the path. False for a path whose content is the start "
+        "image's and whose mode or owner alone changed: it is set in place."
+    )
+
+
+class RebuiltState(_Model):
+    """A trial's final files, rebuilt from its store's delta rows (ADR-0026): what the archive
+    beside this file holds, and what is removed from the start image before it is unpacked."""
+
+    trial_name: str = Field(min_length=1)
+    trial_id: UUID
+    store: str = Field(min_length=1, description="The store the rows were read from.")
+    reconcile_method: str = Field(min_length=1, description="The store's, from `store_meta`.")
+    archive_sha256: str = Field(pattern=SHA256, description="Of the tar archive.")
+    paths: tuple[RebuiltPath, ...]
+    removed: tuple[str, ...] = Field(
+        description="Paths the trial deleted, and paths whose kind it changed: removed before "
+        "the archive is unpacked."
+    )
+    file_bytes: int = Field(ge=0, description="Sum of the archive's file sizes.")
+    unrestorable: tuple[str, ...] = Field(
+        default=(),
+        description="Paths left out, each with its reason: a kind that is neither file, "
+        "directory, nor symlink, or a path the store wrote with an escaped byte.",
+    )
+
+
+class RebuiltStateRecord(_Model):
+    """The image a trial started from when that image was built from a `RebuiltState`."""
+
+    trial_name: str = Field(min_length=1, description="The trial whose final state it is.")
+    image: str = Field(min_length=1, description="The tag the image was given.")
+    image_id: str = Field(min_length=1)
+    derived_image: str = Field(min_length=1, description="The start image it was built on.")
+    archive_sha256: str = Field(pattern=SHA256)
+    built: bool = Field(description="False when the tag already named an image built on it.")
+    paths_checked: int = Field(ge=0, description="Paths whose kind, mode, and owner were read.")
+    files_checked: int = Field(ge=0, description="Files whose sha256 was read in the image.")
+    unchecked: tuple[str, ...] = Field(
+        default=(), description="Paths not read back: their names hold a newline or backslash."
+    )
+    recorded_at: AwareDatetime
 
 
 class RootFailure(_Model):
@@ -310,6 +387,7 @@ __all__ = [
     "COUNTED_OUTCOMES",
     "EXP2_ARMS",
     "INGESTS_FILENAME",
+    "REBUILT_STATE_FILENAME",
     "RECORD_ARMS",
     "RECORD_MOUNT",
     "ArmConfig",
@@ -319,4 +397,7 @@ __all__ = [
     "Exp2Arm",
     "IngestResult",
     "QueryLogEntry",
+    "RebuiltPath",
+    "RebuiltState",
+    "RebuiltStateRecord",
 ]
