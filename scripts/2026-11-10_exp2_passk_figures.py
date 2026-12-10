@@ -48,8 +48,8 @@ import numpy as np  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
 ARMS = ("control", "record-engine")
-LABEL = {"control": "Control (no record)", "record-engine": "Record engine (growing record)"}
-TICK = {"control": "Control", "record-engine": "Record engine"}
+LABEL = {"control": "Control (no record)", "record-engine": "Query-engine (growing record)"}
+TICK = {"control": "Control", "record-engine": "Query-engine"}
 # Categorical slots 1 and 2 of the dataviz reference palette, checked on white with its
 # validator (CVD and normal-vision separation, contrast); the marker shape repeats the arm.
 COLOR = {"control": "#2a78d6", "record-engine": "#eb6834"}

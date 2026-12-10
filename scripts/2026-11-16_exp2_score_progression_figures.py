@@ -19,7 +19,7 @@ Reads the JSON that `scripts/2026-11-10_exp2_passk_chains.py report` printed for
 the later runs' root scores, `corpus/exp2/roots{2,3}/roots.json`. Writes one figure, as PNG
 (300 dpi) and PDF, to `--out`:
 
-    score_by_retry   one row per task, control on the left and record-engine on the right with a
+    score_by_retry   one row per task, control on the left and query-engine on the right with a
                      shared score axis; one line per chain, its marker shape naming the chain;
                      retry 0 (hollow) is the chain's root; a star is the chain's pass, after which
                      a chain has no more attempts; the dashed line is the task's pass line
@@ -47,7 +47,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-ARMS = {"control": "Control (no record)", "record-engine": "Record-engine"}
+ARMS = {"control": "Control (no record)", "record-engine": "Query-engine"}
 COLORS = {"control": "#eb6834", "record-engine": "#2a78d6"}
 MARKERS = ["o", "s", "^"]
 INK = "#3b3a36"

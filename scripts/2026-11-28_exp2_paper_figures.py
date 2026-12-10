@@ -45,8 +45,11 @@ Rules:
   every pair of arms; with more than one pair, `sign_test_p_holm` is the p-value Holm-adjusted
   over the pairs.
 - With more than two arms (the `state` arm, 2026-12-08): the end labels of panel (a) are moved
-  apart where two arms end together, each tied to its line by a stroke of the arm's colour, and
-  `per_task_pairs` sets the arms' markers side by side at each count, in legend order.
+  apart where two arms end together, each led by the arm's marker and tied to its line's end by
+  a stroke of the arm's colour; `per_task_pairs` sets the arms' markers side by side at each
+  count, in legend order; `resolved_by_cost` numbers the retries of the first and last arm only.
+- Text is bold throughout, legend keys carry each arm's dash as well as its marker, and markers
+  are scaled to one area (`MARKER_AREA`), for slides as well as print (2026-12-09).
 - `--tasks` keeps only the named tasks (a subset arm's comparison).
 
     uv run python scripts/2026-11-28_exp2_paper_data.py --exp2 corpus/exp2 \
@@ -72,6 +75,8 @@ from matplotlib.axes import Axes  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
+from matplotlib.patheffects import withStroke  # noqa: E402
+from matplotlib.transforms import Affine2D, ScaledTranslation  # noqa: E402
 from scipy.stats import binomtest, rankdata  # noqa: E402
 
 SEED = 20261128
@@ -112,6 +117,13 @@ READS = {
     "deltas": ("File changes", RAMP[4]),
 }
 WIDE, NARROW = 7.0, 3.4
+# A ring of the surface around text drawn over lines, so it reads where it crosses one.
+HALO = [withStroke(linewidth=2.4, foreground=SURFACE)]
+
+
+# Markers drawn at one `ms` differ in area (a triangle has half a diamond's): each arm's marker is
+# scaled to a circle's area, so no arm looks smaller than another.
+MARKER_AREA = {"o": 1.0, "D": 0.89, "^": 1.25, "s": 0.89}
 
 
 def style() -> None:
@@ -120,18 +132,31 @@ def style() -> None:
             "font.family": "sans-serif",
             "font.sans-serif": ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
             "font.size": 8,
+            "font.weight": "bold",
             "axes.labelsize": 8,
-            "axes.labelcolor": INK_2,
+            "axes.labelweight": "bold",
+            "axes.titleweight": "bold",
+            "axes.labelcolor": INK,
             "axes.edgecolor": AXIS,
             "axes.linewidth": 0.8,
-            "xtick.color": MUTED,
-            "ytick.color": MUTED,
+            "xtick.color": INK_2,
+            "ytick.color": INK_2,
             "xtick.labelsize": 7.5,
             "ytick.labelsize": 7.5,
             "legend.fontsize": 7.5,
             "pdf.fonttype": 42,
         }
     )
+
+
+def marker_size(spec: Arm, ms: float) -> float:
+    return ms * MARKER_AREA.get(spec.marker, 1.0)
+
+
+def handle(spec: Arm, lw: float, ms: float) -> Line2D:
+    """A legend key with the arm's line, dash and marker, so the key reads in grayscale too."""
+    return Line2D([], [], color=spec.color, lw=lw, ls=_dash(spec), marker=spec.marker,
+                  ms=marker_size(spec, ms), mec=SURFACE, mew=0.7, label=spec.label)  # fmt: skip
 
 
 def frame(ax: Axes, grid: str = "y") -> None:
@@ -230,7 +255,6 @@ def resolved_panel(ax: Axes, data: Data, km: bool = False) -> dict[str, Any]:
         ys, lows, highs = (100 * np.concatenate([[0.0], v]) for v in (point, low, high))
         ax.fill_between(retries, lows, highs, step="post", color=spec.color, alpha=0.16, lw=0)
         ax.step(retries, ys, where="post", color=spec.color, lw=1.8, ls=_dash(spec))
-        ax.plot(retries[-1], ys[-1], spec.marker, color=spec.color, ms=5, mec=SURFACE, mew=0.8)
         passed = sum(c["first_pass"] is not None for c in chains)
         ends.append((float(ys[-1]), spec, f"{spec.label}\n{passed} of {len(chains)}"))
         drawn[arm] = {
@@ -247,18 +271,34 @@ def resolved_panel(ax: Axes, data: Data, km: bool = False) -> dict[str, Any]:
     ax.set_ylabel("Chains resolved (%)")
     frame(ax)
     # End labels: two lines of 7.5 pt each; where two arms end together the labels are moved
-    # apart and a stroke of the arm's colour ties each to its line.
+    # apart. A stroke of the arm's colour runs from the line's end to the arm's marker, which
+    # leads the label (so two lines ending together never stack their markers).
     points_per_unit = ax.get_position().height * ax.figure.get_figheight() * 72 / 100
     placed = _spread([y for y, _, _ in ends], 23 / points_per_unit)
     for (y, spec, text), at in zip(ends, placed, strict=True):
         lift = (at - y) * points_per_unit
-        if abs(lift) > 0.5:
-            ax.annotate("", (retries[-1], y), xytext=(6.5, lift), textcoords="offset points",
-                        arrowprops={"arrowstyle": "-", "color": spec.color, "lw": 0.9,
-                                    "shrinkA": 0, "shrinkB": 3})  # fmt: skip
-        ax.annotate(text, (retries[-1], y), xytext=(7, lift), textcoords="offset points",
-                    va="center", color=INK_2, fontsize=7.5, linespacing=1.15)  # fmt: skip
+        _end_key(ax, retries[-1], y, lift, spec)
+        ax.annotate(text, (retries[-1], y), xytext=(LABEL_AT, lift), textcoords="offset points",
+                    va="center", color=INK, fontsize=7.5, linespacing=1.15,
+                    annotation_clip=False)  # fmt: skip
     return drawn
+
+
+MARK_AT, LABEL_AT = 12.0, 17.5  # points right of the last retry
+
+
+def _end_key(ax: Axes, x: float, y: float, lift: float, spec: Arm) -> None:
+    """From the line's end at (`x`, `y`) to its label, `lift` points up: a stroke (level, a
+    slant, level) and the arm's marker. Drawn in points from the data point, so it keeps its
+    shape at any size and in the PDF."""
+    at_point = (
+        Affine2D().scale(1 / 72) + ax.figure.dpi_scale_trans + ScaledTranslation(x, y, ax.transData)
+    )
+    ax.add_line(Line2D([0.0, 3.0, 7.0, MARK_AT], [0.0, 0.0, lift, lift], transform=at_point,
+                       color=spec.color, lw=1.1, solid_capstyle="round", solid_joinstyle="round",
+                       clip_on=False))  # fmt: skip
+    ax.plot([MARK_AT], [lift], spec.marker, transform=at_point, color=spec.color,
+            ms=marker_size(spec, 5.5), mec=SURFACE, mew=0.8, clip_on=False)  # fmt: skip
 
 
 def _spread(values: list[float], gap: float) -> list[float]:
@@ -304,9 +344,8 @@ def repeat_panel(ax: Axes, data: Data, legend: bool) -> dict[str, Any]:
             lw=0,
         )
         ax.plot(retries, ys, color=spec.color, lw=1.4, ls=_dash(spec))
-        ax.plot(
-            retries, ys, spec.marker, color=spec.color, ms=4, mec=SURFACE, mew=0.7, label=spec.label
-        )
+        ax.plot(retries, ys, spec.marker, color=spec.color, ms=marker_size(spec, 4.2), mec=SURFACE,
+                mew=0.7)  # fmt: skip
         drawn[arm] = {
             "failed_by_retry": [int(v) for v in failed.sum(axis=0)],
             "repeats_by_retry": [int(v) for v in repeats.sum(axis=0)],
@@ -323,7 +362,14 @@ def repeat_panel(ax: Axes, data: Data, legend: bool) -> dict[str, Any]:
     ax.set_ylabel("Failed retries that repeat\nan earlier outcome (%)")
     frame(ax)
     if legend:
-        ax.legend(frameon=False, loc="lower right", labelcolor=INK_2, handletextpad=0.4)
+        ax.legend(
+            handles=[handle(ARMS[a], 1.4, 4.2) for a in data.arms],
+            frameon=False,
+            loc="lower right",
+            labelcolor=INK,
+            handlelength=2.6,
+            handletextpad=0.5,
+        )
     return drawn
 
 
@@ -336,7 +382,7 @@ def repeat_data(data: Data, which: str) -> Data:
 
 def main_figures(data: Data, repeats: Data, out: Path) -> dict[str, Any]:
     fig, (left, right) = plt.subplots(1, 2, figsize=(WIDE, 2.45), facecolor=SURFACE)
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.9, bottom=0.165, wspace=0.42)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.9, bottom=0.165, wspace=0.62)
     drawn = {"resolved": resolved_panel(left, data)}
     drawn["repeats"] = repeat_panel(right, repeats, legend=True)
     drawn["repeats"]["tasks"] = repeats.tasks
@@ -345,7 +391,7 @@ def main_figures(data: Data, repeats: Data, out: Path) -> dict[str, Any]:
     save(fig, out, "resolved_and_repeats")
 
     fig, ax = plt.subplots(figsize=(NARROW, 2.4), facecolor=SURFACE)
-    fig.subplots_adjust(left=0.14, right=0.8, top=0.95, bottom=0.17)
+    fig.subplots_adjust(left=0.14, right=0.75, top=0.95, bottom=0.17)
     resolved_panel(ax, data)
     save(fig, out, "resolved_by_retry")
 
@@ -361,7 +407,7 @@ def km_figure(data: Data, out: Path) -> dict[str, Any]:
     if not cut:
         return {"written": False, "why": "no chain stops without a pass before the last retry"}
     fig, ax = plt.subplots(figsize=(NARROW, 2.4), facecolor=SURFACE)
-    fig.subplots_adjust(left=0.14, right=0.8, top=0.95, bottom=0.17)
+    fig.subplots_adjust(left=0.14, right=0.75, top=0.95, bottom=0.17)
     drawn = resolved_panel(ax, data, km=True)
     ax.set_ylabel("Chains resolved (%, Kaplan-Meier)")
     save(fig, out, "resolved_km")
@@ -390,8 +436,8 @@ def failed_score(data: Data, out: Path) -> dict[str, Any]:
         ax.vlines(xs, [r[2] for r in rows], [r[4] for r in rows], color=spec.color, lw=2.6,
                   alpha=0.4, capstyle="round")  # fmt: skip
         ax.plot(xs, [r[3] for r in rows], color=spec.color, lw=1.0, ls=_dash(spec), alpha=0.8)
-        ax.plot(xs, [r[3] for r in rows], spec.marker, color=spec.color, ms=4, mec=SURFACE,
-                mew=0.7, label=spec.label)  # fmt: skip
+        ax.plot(xs, [r[3] for r in rows], spec.marker, color=spec.color, ms=marker_size(spec, 4.2),
+                mec=SURFACE, mew=0.7)  # fmt: skip
         # Within-chain trend: Spearman's rho of score on retry over a chain's failed retries.
         rhos: dict[str, list[float]] = {}
         for chain in data.of(arm):
@@ -435,7 +481,8 @@ def failed_score(data: Data, out: Path) -> dict[str, Any]:
     ax.set_xlabel("Retry")
     ax.set_ylabel("Score of failed retries\n(fraction of the pass mark)")
     frame(ax)
-    ax.legend(frameon=False, loc="lower right", labelcolor=INK_2, handletextpad=0.4)
+    ax.legend(handles=[handle(ARMS[a], 1.0, 4.2) for a in data.arms], frameon=False,
+              loc="lower right", labelcolor=INK, handlelength=2.6, handletextpad=0.5)  # fmt: skip
     save(fig, out, "failed_score_by_retry")
     return drawn
 
@@ -489,7 +536,7 @@ def query_reads(data: Data, out: Path) -> dict[str, Any]:
     axes[-1, 0].set_xlabel("Retry (retries run, above the bars)")
     fig.legend(
         handles=[Patch(color=color, label=label) for label, color in reversed(READS.values())],
-        loc="upper left", bbox_to_anchor=(0.01, 1.0), ncols=2, frameon=False, labelcolor=INK_2,
+        loc="upper left", bbox_to_anchor=(0.01, 1.0), ncols=2, frameon=False, labelcolor=INK,
         fontsize=6.8, handlelength=1.1, handletextpad=0.5, columnspacing=1.0,
     )  # fmt: skip
     save(fig, out, "query_reads_by_retry")
@@ -515,15 +562,16 @@ def per_task(data: Data, out: Path) -> dict[str, Any]:
     apart = len(data.arms) > 2
     dodge = dict(zip(data.arms, np.linspace(-0.2, 0.2, len(data.arms)), strict=True))
     for y, task in enumerate(order):
-        values = [counts[task][arm] for arm in data.arms]
-        ax.plot([min(values), max(values)], [y, y], color=AXIS, lw=1.4, zorder=1)
-        for arm in data.arms:
+        # The stroke spans the markers as drawn, so with the arms set apart it meets each one.
+        xs = [counts[task][arm] + (dodge[arm] if apart else 0.0) for arm in data.arms]
+        ax.plot([min(xs), max(xs)], [y, y], color=AXIS, lw=1.4, solid_capstyle="round",
+                zorder=1)  # fmt: skip
+        for arm, x in zip(data.arms, xs, strict=True):
             spec = ARMS[arm]
             big = arm == first and not apart
-            x = counts[task][arm] + (dodge[arm] if apart else 0.0)
-            size = 4.6 if apart else 7.5 if big else 4.2
-            ax.plot(x, y, spec.marker, color=spec.color, ms=size, mec=SURFACE, mew=0.8,
-                    zorder=2 if big else 3)  # fmt: skip
+            ms = 5.0 if apart else 7.5 if big else 4.2
+            ax.plot(x, y, spec.marker, color=spec.color, ms=marker_size(spec, ms), mec=SURFACE,
+                    mew=0.8, zorder=2 if big else 3)  # fmt: skip
     top = max(sizes)
     ax.set_yticks(range(len(order)), order)
     ax.tick_params(axis="y", labelcolor=INK_2, labelsize=7)
@@ -536,12 +584,13 @@ def per_task(data: Data, out: Path) -> dict[str, Any]:
     ax.spines["left"].set_visible(False)
     fig.legend(
         handles=[
-            Line2D([], [], marker=ARMS[a].marker, ls="", color=ARMS[a].color,
-                   ms=4.6 if apart else 6.5 if a == first else 4.2, label=ARMS[a].label)
+            Line2D([], [], marker=ARMS[a].marker, ls="", color=ARMS[a].color, mec=SURFACE,
+                   mew=0.8, ms=marker_size(ARMS[a], 5.0 if apart else 6.5 if a == first else 4.2),
+                   label=ARMS[a].label)
             for a in data.arms
         ],
         loc="upper right", bbox_to_anchor=(0.97, 1.0), ncols=len(data.arms), frameon=False,
-        labelcolor=INK_2, handletextpad=0.3, columnspacing=1.2,
+        labelcolor=INK, handletextpad=0.3, columnspacing=1.2,
     )  # fmt: skip
     save(fig, out, "per_task_pairs")
     return {"order_bottom_to_top": order, "chains_resolved": counts}
@@ -568,15 +617,16 @@ def by_cost(data: Data, out: Path) -> dict[str, Any]:
         )  # fmt: skip
         ax.plot(spend, share, color=spec.color, lw=1.6, ls=_dash(spec))
         ax.plot(spend[[k - 1 for k in marks]], share[[k - 1 for k in marks]], spec.marker,
-                color=spec.color, ms=4.5, mec=SURFACE, mew=0.7, label=spec.label)  # fmt: skip
-        # Retry numbers: under the baseline's points, over the last arm's, up and to the left of
-        # an arm between them.
-        between = arm not in (data.arms[0], data.arms[-1])
-        for k in marks:
-            ax.annotate(f"{k}", (spend[k - 1], share[k - 1]),
-                        xytext=(-3 if between else 0, 5 if arm != "control" else -9),
-                        textcoords="offset points", ha="right" if between else "center",
-                        color=MUTED, fontsize=6.5)  # fmt: skip
+                color=spec.color, ms=marker_size(spec, 4.5), mec=SURFACE, mew=0.7)  # fmt: skip
+        # Retry numbers: under the baseline's points and over the last arm's. An arm between them
+        # runs close to one or the other, so its numbers would sit on a line; it is left
+        # unnumbered, its markers at the same retries as the arms around it.
+        if arm in (data.arms[0], data.arms[-1]):
+            for k in marks:
+                ax.annotate(f"{k}", (spend[k - 1], share[k - 1]),
+                            xytext=(0, 5 if arm != data.arms[0] else -9),
+                            textcoords="offset points", ha="center", color=INK_2,
+                            fontsize=6.5, path_effects=HALO)  # fmt: skip
         drawn[arm] = {
             "chains": len(chains),
             "unpriced_attempts": sum(a["cost_usd"] is None for c in chains for a in c["attempts"]),
@@ -588,7 +638,8 @@ def by_cost(data: Data, out: Path) -> dict[str, Any]:
     ax.set_xlabel("Mean spend per chain so far ($); numbers mark the retry")
     ax.set_ylabel("Chains resolved (%)")
     frame(ax)
-    ax.legend(frameon=False, loc="upper left", labelcolor=INK_2, handletextpad=0.4)
+    ax.legend(handles=[handle(ARMS[a], 1.6, 4.5) for a in data.arms], frameon=False,
+              loc="upper left", labelcolor=INK, handlelength=2.6, handletextpad=0.5)  # fmt: skip
     save(fig, out, "resolved_by_cost")
     return drawn
 
@@ -598,11 +649,15 @@ def sequences(data: Data, tasks: list[str], out: Path) -> dict[str, Any]:
     if not tasks:
         return {}
     rows = max(sum(len(data.of(arm, t)) for arm in data.arms) for t in tasks)
-    height = 0.63 + len(tasks) * (0.36 + 0.17 * (rows + len(data.arms) - 1))
+    # In inches: a row of cells, the gap between two tasks (one row of tick labels and the next
+    # task's title), and the margins above (legend) and below (axis label).
+    row, gap, top, bottom = 0.155, 0.5, 0.5, 0.42
+    panel = row * (rows + 0.55 * len(data.arms) - 0.45)
+    height = top + bottom + len(tasks) * panel + (len(tasks) - 1) * gap
     fig, axes = plt.subplots(len(tasks), 1, figsize=(WIDE, height), facecolor=SURFACE,
                              squeeze=False)  # fmt: skip
-    fig.subplots_adjust(left=0.1, right=0.99, top=1 - 0.5 / height, bottom=0.42 / height,
-                        hspace=0.55)  # fmt: skip
+    fig.subplots_adjust(left=0.1, right=0.99, top=1 - top / height, bottom=bottom / height,
+                        hspace=gap / panel)  # fmt: skip
     drawn = {}
     for ax, task in zip(axes[:, 0], tasks, strict=True):
         y, ticks, drawn[task] = 0.0, [], {}
@@ -644,7 +699,7 @@ def sequences(data: Data, tasks: list[str], out: Path) -> dict[str, Any]:
         Line2D([], [], marker="s", ls="", mfc=SURFACE, mec=INK, ms=6.5, label="Pass"),
     ]  # fmt: skip
     fig.legend(handles=keys, loc="upper left", bbox_to_anchor=(0.005, 1.0), ncols=len(keys),
-               frameon=False, labelcolor=INK_2, handlelength=1.1, handletextpad=0.5,
+               frameon=False, labelcolor=INK, handlelength=1.1, handletextpad=0.5,
                columnspacing=1.4)  # fmt: skip
     save(fig, out, "answer_sequences")
     return drawn
