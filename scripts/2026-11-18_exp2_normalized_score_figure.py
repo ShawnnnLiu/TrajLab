@@ -1,8 +1,8 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["matplotlib>=3.9"]
+# dependencies = ["matplotlib>=3.9", "numpy>=2"]
 # ///
-"""Figure of the normalized score by retry, pooled over the Exp 2 chain probes.
+"""Figures of the normalized score by retry, pooled over the Exp 2 chain probes.
 
 Run notes: the six notes in `docs/experiments/exp2/` dated 2026-11-14 to 2026-11-18 (trend,
 roots2 to roots6): twelve tasks, three chains per task and arm. All are probes on the
@@ -10,13 +10,19 @@ development Mac; the runs are pooled, the first under earlier wording than ADR-0
 layout-config-recreation2 with budget 10.
 
 Reads each run's `report.json` (`scripts/2026-11-10_exp2_passk_chains.py report`) and
-`roots.json`. Writes `normalized_score_by_retry` as PNG (300 dpi) and PDF to `--out`: per retry
-and arm, a dot at the median and a stick over the middle 50% of chains.
+`roots.json`. Writes two figures, as PNG (300 dpi) and PDF, to `--out`:
+
+    normalized_score_by_retry        per retry and arm, a dot at the median and a stick over
+                                     the middle 50% of chains
+    mean_normalized_score_by_retry   per retry and arm, the mean over chains and a 95%
+                                     percentile bootstrap interval that resamples tasks (the
+                                     three chains of a task share its roots); 10,000
+                                     resamples, seed 20261118, the same draw for both arms
 
 A chain's score at a retry is the verifier's score over the task's pass mark, capped at 1
 (tests passed over tests; freecad `combined_raw` over 0.5; vf2 speedup over 5000). Retry 0 is
 the chain's root. A chain that passed is held at 1.0 for the retries after it, and a chain
-that ran out of budget early is held at its last score. No test is drawn: 36 chains per arm.
+that ran out of budget early is held at its last score. No test is drawn: these are probes.
 
 On 2026-11-26 roots7 to roots10 were added (the notes of 2026-11-20, 2026-11-25, 2026-11-26):
 21 tasks, 63 chains per arm; freecad-platform-drawing's pass mark is 0.9.
@@ -24,11 +30,13 @@ On 2026-11-26 roots7 to roots10 were added (the notes of 2026-11-20, 2026-11-25,
 On 2026-11-28, for the paper's appendix: `--no-title` leaves the title to the caption, and
 `--runs` names the runs to pool (default `RUNS`).
 
-Prints JSON to stdout: per arm and retry, the chains, those still running, those passed, and
-the quartiles drawn.
+Prints JSON to stdout: per arm and retry, the chains, those still running, those passed, the
+quartiles, and the mean with its interval; per retry, record-engine minus control, with its
+interval from the same resamples.
 
     uv run --script scripts/2026-11-18_exp2_normalized_score_figure.py \
-        --exp2 corpus/exp2 --out docs/experiments/exp2/figures/2026-11-18_normalized_score
+        --exp2 corpus/exp2 --runs trend roots2 roots3 roots4 roots5 roots6 \
+        --out docs/experiments/exp2/figures/2026-11-18_normalized_score
 """
 
 import argparse
@@ -37,6 +45,7 @@ import statistics
 from pathlib import Path
 
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -44,8 +53,12 @@ import matplotlib.pyplot as plt
 RUNS = ["trend", "roots2", "roots3", "roots4", "roots5", "roots6", "roots7", "roots8", "roots9",
         "roots10"]  # fmt: skip
 BUDGET = 20
-ARMS = {"control": "Control (no record)", "record-engine": "Query-engine (record-engine)"}
+ARMS = {"control": "Control (no record)", "record-engine": "Query-engine"}
 COLORS = {"control": "#eb6834", "record-engine": "#2a78d6"}
+# Line and marker per arm, so the arms stay apart in grayscale print.
+STYLES = {"control": ("--", "o"), "record-engine": ("-", "s")}
+SEED = 20261118
+RESAMPLES = 10_000
 # Roots of the 2026-11-13 run, from its design note (one root per task).
 TREND_ROOTS = {
     "production-planning": 19,
@@ -62,8 +75,8 @@ PASS_MARK = {
 }
 
 
-def load(exp2: Path, runs: list[str]) -> tuple[dict[str, list[tuple[list[float], int, bool]]], int]:
-    """arm -> [(score per retry 0..BUDGET, attempts run + 1, passed)], one per chain."""
+def load(exp2: Path, runs: list[str]) -> dict[str, list[tuple[list[float], int, bool, str]]]:
+    """arm -> [(score per retry 0..BUDGET, attempts run + 1, passed, task)], one per chain."""
     roots: dict[str, float] = dict(TREND_ROOTS)
     for run in runs:
         path = exp2 / run / "roots.json"
@@ -71,12 +84,10 @@ def load(exp2: Path, runs: list[str]) -> tuple[dict[str, list[tuple[list[float],
             for found in json.loads(path.read_text()).values():
                 for row in found["attempts"]:
                     roots[row["trial"]] = row["score"]
-    out: dict[str, list[tuple[list[float], int, bool]]] = {}
-    tasks: set[str] = set()
+    out: dict[str, list[tuple[list[float], int, bool, str]]] = {}
     for run in runs:
         for chain in json.loads((exp2 / run / "report.json").read_text())["chains"]:
             attempts = chain["attempts"]
-            tasks.add(chain["task"])
             scores = [a["graded"] if a.get("graded") is not None else a["checks_passed"]
                       for a in attempts]  # fmt: skip
             mark = PASS_MARK.get(chain["task"]) or attempts[0]["checks_total"]
@@ -87,8 +98,90 @@ def load(exp2: Path, runs: list[str]) -> tuple[dict[str, list[tuple[list[float],
                 row[-1] = 1.0
             live = len(row)
             row += [row[-1]] * (BUDGET + 1 - len(row))
-            out.setdefault(chain["arm"], []).append((row, live, passed))
-    return out, len(tasks)
+            out.setdefault(chain["arm"], []).append((row, live, passed, chain["task"]))
+    return out
+
+
+def mean_figure(data: dict[str, list[tuple[list[float], int, bool, str]]], out: Path) -> dict:
+    """Draw the mean by retry with intervals over tasks; return the numbers drawn."""
+    tasks = sorted({c[3] for chains in data.values() for c in chains})
+    retries = np.arange(BUDGET + 1)
+    # Per arm, the sum of chain scores and the chain count of each task: a resample of tasks
+    # weights these rows by how often each task was drawn.
+    sums = {arm: np.zeros((len(tasks), len(retries))) for arm in ARMS}
+    counts = {arm: np.zeros(len(tasks)) for arm in ARMS}
+    for arm in ARMS:
+        for row, _, _, task in data[arm]:
+            sums[arm][tasks.index(task)] += row
+            counts[arm][tasks.index(task)] += 1
+    rng = np.random.default_rng(SEED)
+    drawn_tasks = rng.integers(0, len(tasks), size=(RESAMPLES, len(tasks)))
+    weights = np.stack([np.bincount(d, minlength=len(tasks)) for d in drawn_tasks])
+    mean = {arm: sums[arm].sum(axis=0) / counts[arm].sum() for arm in ARMS}
+    boot = {arm: (weights @ sums[arm]) / (weights @ counts[arm])[:, None] for arm in ARMS}
+    interval = {arm: np.percentile(boot[arm], [2.5, 97.5], axis=0) for arm in ARMS}
+    diff = boot["record-engine"] - boot["control"]
+    diff_interval = np.percentile(diff, [2.5, 97.5], axis=0)
+
+    # Top: each arm's mean. Bottom: the paired difference and its interval. Per-arm intervals
+    # are left to the JSON: they are mostly the spread of task difficulty, which both arms
+    # share, and drawn together they overlap whatever the difference.
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(7.0, 5.4), sharex=True,
+                                      gridspec_kw={"height_ratios": [3, 2]})  # fmt: skip
+    for arm, color in COLORS.items():
+        linestyle, marker = STYLES[arm]
+        top.plot(retries, mean[arm], color=color, lw=1.8, ls=linestyle, marker=marker, ms=5,
+                 mec="white", mew=0.7, label=ARMS[arm])  # fmt: skip
+    n = len(data["control"])
+    top.set_ylim(0.6, 0.9)
+    top.set_ylabel("mean score as a fraction\nof the pass mark")
+    top.set_title("Mean normalized score by retry", loc="left", fontweight="bold", fontsize=10)
+    top.legend(frameon=False, fontsize=8.5, loc="lower right", title_fontsize=8,
+               title=f"mean of {n} chains per arm, {len(tasks)} tasks")  # fmt: skip
+    ink = "#3d3d3a"
+    bottom.axhline(0, color=ink, lw=0.8)
+    bottom.fill_between(retries, *diff_interval, color=ink, alpha=0.14, lw=0,
+                        label="95% interval, tasks resampled")  # fmt: skip
+    bottom.plot(retries, mean["record-engine"] - mean["control"], color=ink, lw=1.6,
+                marker="D", ms=4, mec="white", mew=0.6,
+                label="query-engine minus control")  # fmt: skip
+    bottom.set_ylabel("difference")
+    bottom.set_xlabel("retry (0 is the chain's root)")
+    bottom.legend(frameon=False, fontsize=8, loc="upper left", ncols=2)
+    bottom.set_ylim(-0.15, 0.2)
+    for ax in (top, bottom):
+        ax.set_xticks(retries)
+        ax.set_xlim(-0.4, BUDGET + 0.4)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", color="#e6e5e0", lw=0.5)
+    fig.tight_layout()
+    fig.savefig(out / "mean_normalized_score_by_retry.png", dpi=300, facecolor="white")
+    fig.savefig(out / "mean_normalized_score_by_retry.pdf", facecolor="white",
+                metadata={"CreationDate": None})  # fmt: skip
+    return {
+        "tasks": tasks,
+        "mean": {
+            arm: [
+                {
+                    "retry": int(k),
+                    "mean": round(float(mean[arm][k]), 3),
+                    "lo": round(float(interval[arm][0][k]), 3),
+                    "hi": round(float(interval[arm][1][k]), 3),
+                }
+                for k in retries
+            ]
+            for arm in ARMS
+        },
+        "record_engine_minus_control": [
+            {
+                "retry": int(k),
+                "diff": round(float(mean["record-engine"][k] - mean["control"][k]), 3),
+                "lo": round(float(diff_interval[0][k]), 3),
+                "hi": round(float(diff_interval[1][k]), 3),
+            }
+            for k in retries
+        ],
+    }
 
 
 def main() -> None:
@@ -98,7 +191,9 @@ def main() -> None:
     parser.add_argument("--runs", nargs="*", default=RUNS)
     parser.add_argument("--no-title", action="store_true")
     args = parser.parse_args()
-    data, n_tasks = load(args.exp2, args.runs)
+    data = load(args.exp2, args.runs)
+    n_tasks = len({c[3] for chains in data.values() for c in chains})
+    args.out.mkdir(parents=True, exist_ok=True)
     retries = list(range(BUDGET + 1))
     fig, ax = plt.subplots(figsize=(9.5, 4.6))
     drawn = {}
@@ -140,10 +235,9 @@ def main() -> None:
     ax.legend(frameon=False, fontsize=9, loc="lower right", title_fontsize=8,
               title=f"dot = median, stick = middle 50% of {n} chains")  # fmt: skip
     fig.tight_layout()
-    args.out.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.out / "normalized_score_by_retry.png", dpi=300, facecolor="white")
     fig.savefig(args.out / "normalized_score_by_retry.pdf", facecolor="white")
-    print(json.dumps(drawn, indent=1))  # noqa: T201
+    print(json.dumps({"median": drawn, **mean_figure(data, args.out)}, indent=1))  # noqa: T201
 
 
 if __name__ == "__main__":

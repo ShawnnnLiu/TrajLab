@@ -92,7 +92,24 @@ Free space 54 to 56 GB throughout; 56 GB at the end after `fstrim`. Kept: the th
 ## Figures (2026-11-18)
 
 - `figures/2026-11-18_score_progression/score_by_retry.{png,pdf}`: all twelve tasks, control beside record-engine (`scripts/2026-11-16_exp2_score_progression_figures.py` with `--more` and `--more-roots` for roots4 to roots6).
-- `figures/2026-11-18_normalized_score/normalized_score_by_retry.{png,pdf}`: the twelve tasks pooled, 36 chains per arm (`scripts/2026-11-18_exp2_normalized_score_figure.py --exp2 corpus/exp2`).
+- `figures/2026-11-18_normalized_score/normalized_score_by_retry.{png,pdf}`: the twelve tasks pooled, 36 chains per arm (`scripts/2026-11-18_exp2_normalized_score_figure.py --exp2 corpus/exp2 --runs trend roots2 roots3 roots4 roots5 roots6`; the default has pooled 21 tasks since 2026-11-26).
   Chains passed by retry 5, 10, 15, 20: control 11, 14, 17, 20; record-engine 14, 20, 21, 25.
   The pool mixes the first run's wording with ADR-0025's and one task at budget 10; a direction, not an effect size.
+- `figures/2026-11-18_normalized_score/mean_normalized_score_by_retry.{png,pdf}`: the same pool and the same per-chain scores, as means: each arm's mean by retry on top, record-engine minus control below with a 95% bootstrap interval that resamples the twelve tasks (10,000 resamples, seed 20261118; same script and command).
+  Mean at retry 0, 10, 20: control 0.679, 0.730, 0.800; record-engine 0.679, 0.813, 0.853.
+  Difference at retry 10: 0.083 (0.024 to 0.147); at retry 20: 0.053 (-0.002 to 0.121).
+  The interval clears zero only at retries 7, 9, 10, 14 and 15, and the difference shrinks to near 0 at retries 16 to 18, when control's late passes land.
+  Same caveats as above: a direction, not an effect size.
+- Cost, added 2026-11-19 (`scripts/2026-11-19_exp2_cost_figures.py --exp2 corpus/exp2 --out docs/experiments/exp2/figures/2026-11-19_cost`): the same pool, each attempt's `cost_usd` (API-price cost Claude Code reports; the runs were on the subscription), roots not counted.
+  `figures/2026-11-19_cost/mean_cost_by_retry.{png,pdf}`: mean cumulative cost per chain through each retry, and record-engine minus control with the same task-resampled interval as the score figure.
+  Through retry 10: control $4.23, record-engine $2.99, a difference of -$1.24 (-$2.58 to -$0.02); through retry 20: $6.52 and $5.62, -$0.90 (-$2.77 to $0.84).
+  The interval is below zero at retries 1 to 14 except 4 and 7, with an upper end of only -$0.02 to -$0.03 in places, so record-engine chains cost less mainly because they stop sooner (389 attempts against 461).
+  `figures/2026-11-19_cost/mean_normalized_cost_by_retry.{png,pdf}`: the same with each chain's cost as a percentage of what the control chains on its task spent through their last retry, so each task weighs the same.
+  Normalized, the saving is gone: through retry 10 control 66.7%, record-engine 63.6% (difference -3.1 points, -24.6 to 20.1); through retry 20, 100.0% and 102.0% (2.0 points, -33.2 to 43.2); the interval is below zero only at retry 1.
+  The dollar saving comes from the dear tasks (vf2-speedup-networkx, freecad-spring-clip, production-planning), where record-engine attempts are cheaper; on a typical task the two arms spend about the same per chain.
+  `figures/2026-11-19_cost/cost_per_attempt_by_task.{png,pdf}`: mean cost per attempt on each task.
+  Per attempt the arms are even when pooled (mean $0.52 against $0.51) but record-engine's median is higher ($0.37 against $0.29); it costs more per attempt on six tasks (bun-sourcemap-leak 2.5x, cargo-flight-dispatch 2.2x, mvcc-lsm-compaction 1.6x, then 1.1x to 1.3x), the same on freecad-impeller, and less on five (atrx-vep-crispr 0.9x; production-planning, freecad-spring-clip and vf2-speedup-networkx 0.8x; layout-config-recreation2 0.6x on three attempts each).
+- 2026-11-19: the arm `record-engine` is labeled "Query-engine" in every Exp 2 figure (11-10 pass@k, both score-progression versions, both normalized-score figures, the cost figures); the arm id in the data and these notes is unchanged.
+  Each older figure was first regenerated with its script unchanged and came out byte-identical to the committed PNG, then regenerated with the new label.
+  The 11-10 pass@k figure was regenerated from `../trajlab-fullctx/corpus/exp2/passk/report.json`, since its report is not in this checkout.
 - `make lint` clean; `pytest -q` with the waypoint test deselected: 1427 passed, 2 skipped.
