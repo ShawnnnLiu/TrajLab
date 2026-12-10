@@ -14,10 +14,11 @@ Reads each run's `report.json` (`scripts/2026-11-10_exp2_passk_chains.py report`
 
     normalized_score_by_retry        per retry and arm, a dot at the median and a stick over
                                      the middle 50% of chains
-    mean_normalized_score_by_retry   per retry and arm, the mean over chains and a 95%
-                                     percentile bootstrap interval that resamples tasks (the
-                                     three chains of a task share its roots); 10,000
-                                     resamples, seed 20261118, the same draw for both arms
+    mean_normalized_score_by_retry   top, each arm's mean over chains by retry; bottom,
+                                     query-engine minus control, with a 95% percentile
+                                     bootstrap interval that resamples tasks (the three chains
+                                     of a task share its roots); 10,000 resamples, seed
+                                     20261118, the same draw for both arms
 
 A chain's score at a retry is the verifier's score over the task's pass mark, capped at 1
 (tests passed over tests; freecad `combined_raw` over 0.5; vf2 speedup over 5000). Retry 0 is
@@ -102,7 +103,9 @@ def load(exp2: Path, runs: list[str]) -> dict[str, list[tuple[list[float], int, 
     return out
 
 
-def mean_figure(data: dict[str, list[tuple[list[float], int, bool, str]]], out: Path) -> dict:
+def mean_figure(
+    data: dict[str, list[tuple[list[float], int, bool, str]]], out: Path, title: bool
+) -> dict:
     """Draw the mean by retry with intervals over tasks; return the numbers drawn."""
     tasks = sorted({c[3] for chains in data.values() for c in chains})
     retries = np.arange(BUDGET + 1)
@@ -133,9 +136,12 @@ def mean_figure(data: dict[str, list[tuple[list[float], int, bool, str]]], out: 
         top.plot(retries, mean[arm], color=color, lw=1.8, ls=linestyle, marker=marker, ms=5,
                  mec="white", mew=0.7, label=ARMS[arm])  # fmt: skip
     n = len(data["control"])
-    top.set_ylim(0.6, 0.9)
+    # The twelve-task figure's limits, widened where another pool of runs needs it.
+    means = np.concatenate([mean[arm] for arm in ARMS])
+    top.set_ylim(min(0.6, means.min() - 0.02), max(0.9, means.max() + 0.02))
     top.set_ylabel("mean score as a fraction\nof the pass mark")
-    top.set_title("Mean normalized score by retry", loc="left", fontweight="bold", fontsize=10)
+    if title:
+        top.set_title("Mean normalized score by retry", loc="left", fontweight="bold", fontsize=10)
     top.legend(frameon=False, fontsize=8.5, loc="lower right", title_fontsize=8,
                title=f"mean of {n} chains per arm, {len(tasks)} tasks")  # fmt: skip
     ink = "#3d3d3a"
@@ -148,7 +154,7 @@ def mean_figure(data: dict[str, list[tuple[list[float], int, bool, str]]], out: 
     bottom.set_ylabel("difference")
     bottom.set_xlabel("retry (0 is the chain's root)")
     bottom.legend(frameon=False, fontsize=8, loc="upper left", ncols=2)
-    bottom.set_ylim(-0.15, 0.2)
+    bottom.set_ylim(min(-0.15, diff_interval.min() - 0.02), max(0.2, diff_interval.max() + 0.05))
     for ax in (top, bottom):
         ax.set_xticks(retries)
         ax.set_xlim(-0.4, BUDGET + 0.4)
@@ -237,7 +243,8 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(args.out / "normalized_score_by_retry.png", dpi=300, facecolor="white")
     fig.savefig(args.out / "normalized_score_by_retry.pdf", facecolor="white")
-    print(json.dumps({"median": drawn, **mean_figure(data, args.out)}, indent=1))  # noqa: T201
+    drawn |= mean_figure(data, args.out, title=not args.no_title)
+    print(json.dumps(drawn, indent=1))  # noqa: T201
 
 
 if __name__ == "__main__":
