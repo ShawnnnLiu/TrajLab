@@ -26,6 +26,11 @@ run.
   `trajlab.store.describe.comment_statements`) and one file away in record-files (the bundle's
   README, the same text).
 
+- `record-engine-raw` (ADR-0027) gets record-engine's text for a store without the derived
+  views: the guide lists the base tables only (`RAW_GUIDE`), and questions 2 to 4 are worded and
+  answered from them (`RAW_QUESTIONS`). Everything else, questions 1 and 5 included, is
+  record-engine's, byte for byte.
+
 The prefix depends only on the arm and the number of prior attempts, so the preregistration fixes
 every prefix's hash; the instruction is the root failure's own (`trials.prompt` of attempt 0).
 """
@@ -34,7 +39,7 @@ import hashlib
 from dataclasses import dataclass
 
 from trajlab.capture.repair import DIAGNOSIS_PATH, REPAIR_PROTOCOL, repair_instruction
-from trajlab.contracts import QUERY_TOOL_RELPATH, RECORD_MOUNT, Exp2Arm
+from trajlab.contracts import ENGINE_ARMS, QUERY_TOOL_RELPATH, RECORD_MOUNT, Exp2Arm
 from trajlab.store.export import HUNK_SUFFIX, HUNKS_DIRNAME, README_FILENAME
 from trajlab.store.query import DEFAULT_ROW_CAP
 
@@ -202,14 +207,26 @@ GUIDE_REST = (
 )
 
 
-def table_guide() -> str:
+# record-engine-raw (ADR-0027): the guide of a store without the derived views. The base tables'
+# entries are record-engine's, and the rest names only the tables the store still has.
+RAW_GUIDE: tuple[GuideEntry, ...] = tuple(
+    entry for entry in GUIDE if entry.table in ("trials", "steps", "deltas")
+)
+RAW_GUIDE_REST = (
+    "writes, job_notices, store_meta: more about changes, background jobs, and how the record "
+    "was built"
+)
+
+
+def table_guide(guide: tuple[GuideEntry, ...] = GUIDE, rest: str = GUIDE_REST) -> str:
     lines = ["Tables, one row per:"]
-    lines += [f"- {e.table}: {e.row} ({', '.join(e.columns)})" for e in GUIDE]
-    lines.append(f"- {GUIDE_REST}")
+    lines += [f"- {e.table}: {e.row} ({', '.join(e.columns)})" for e in guide]
+    lines.append(f"- {rest}")
     return "\n".join(lines)
 
 
 TABLE_GUIDE = table_guide()
+RAW_TABLE_GUIDE = table_guide(RAW_GUIDE, RAW_GUIDE_REST)
 ENGINE_DESCRIPTIONS = (
     f'Every table and column has a description: {QUERY_COMMAND} "SELECT table_name, column_name, '
     "data_type, comment FROM duckdb_columns() WHERE table_name = 'steps'\"."
@@ -298,26 +315,83 @@ QUESTIONS: tuple[Question, ...] = (
 )
 QUESTIONS_HEADER = "The questions that matter most, and where the record answers them:"
 
+# record-engine-raw (ADR-0027): questions 2 to 4 without the words only a derived view can answer
+# (the checks an attempt ran, the files the task names, the calls that changed files or hit an
+# error), each answered from the base tables. Questions 1 and 5 never read a view and are
+# record-engine's. A raw arm has no files answer.
+RAW_PATHS_PER_ATTEMPT = 10
+RAW_DIFFS_PER_ATTEMPT = 10
+RAW_QUESTIONS: tuple[Question, ...] = (
+    QUESTIONS[0],
+    Question(
+        "Everything each attempt did from its last change to a file on: what it relied on when "
+        "it stopped",
+        (
+            "SELECT t.attempt_idx, s.step_idx, s.tool, left(coalesce(s.command_shell, "
+            "s.args_json), 300) AS call, left(s.output, 800) AS output FROM steps s JOIN trials "
+            "t USING (trial_id) WHERE s.tool IS NOT NULL AND s.step_idx >= coalesce((SELECT "
+            "max(d.step_idx) FROM deltas d WHERE d.trial_id = s.trial_id), 0) ORDER BY "
+            "t.attempt_idx, s.step_idx",
+        ),
+        "",
+    ),
+    Question(
+        "What each attempt wrote into its files, version by version: each change as a diff that "
+        "holds the whole file, the changed lines marked",
+        # A limit per attempt in both: ordered by attempt alone, the row cap is spent on the
+        # first attempts of a long chain, mostly on build output (measured on the kept roots12
+        # and roots14 chain stores, 2026-12-10; ADR-0027).
+        (
+            "SELECT t.attempt_idx, d.path, count(*) AS versions, list(d.step_idx ORDER BY "
+            "d.step_idx) AS steps FROM deltas d JOIN trials t USING (trial_id) WHERE d.hunk IS "
+            "NOT NULL GROUP BY t.attempt_idx, d.path QUALIFY row_number() OVER (PARTITION BY "
+            f"t.attempt_idx ORDER BY min(d.step_idx)) <= {RAW_PATHS_PER_ATTEMPT} ORDER BY "
+            "t.attempt_idx, min(d.step_idx)",
+            "SELECT t.attempt_idx, d.step_idx, d.path, d.op, d.hunk FROM deltas d JOIN trials t "
+            "USING (trial_id) WHERE d.hunk IS NOT NULL QUALIFY row_number() OVER (PARTITION BY "
+            f"t.attempt_idx ORDER BY d.step_idx DESC, d.path) <= {RAW_DIFFS_PER_ATTEMPT} ORDER "
+            "BY t.attempt_idx, d.path, d.step_idx",
+        ),
+        "",
+    ),
+    Question(
+        "Every call each attempt made, in order",
+        (
+            "SELECT t.attempt_idx, s.step_idx, s.tool, left(coalesce(s.command_shell, "
+            "s.args_json), 300) AS call, s.is_error, left(s.output, 600) AS output FROM steps s "
+            "JOIN trials t USING (trial_id) WHERE s.tool IS NOT NULL ORDER BY t.attempt_idx, "
+            "s.step_idx",
+        ),
+        "",
+    ),
+    QUESTIONS[4],
+)
+
 
 def answer(arm: Exp2Arm, question: Question) -> str:
-    if arm == "record-engine":
+    if arm in ENGINE_ARMS:
         return "\n".join(f'   {QUERY_COMMAND} "{sql}"' for sql in question.queries)
     return f"   {question.files}"
 
 
 def questions(arm: Exp2Arm) -> str:
     """The five questions with the arm's answers."""
+    asked = RAW_QUESTIONS if arm == "record-engine-raw" else QUESTIONS
     items = [
-        f"{i}. {question.text}:\n{answer(arm, question)}" for i, question in enumerate(QUESTIONS, 1)
+        f"{i}. {question.text}:\n{answer(arm, question)}" for i, question in enumerate(asked, 1)
     ]
     return "\n".join([QUESTIONS_HEADER, "", *items])
 
 
 def record_text(arm: Exp2Arm) -> str:
-    """A record arm's text after the note: the same for both arms but for `ENGINE_ACCESS` or
-    `FILES_ACCESS`, the descriptions' pointer, and each question's answer."""
+    """A record arm's text after the note: the same for the arms but for `ENGINE_ACCESS` or
+    `FILES_ACCESS`, the descriptions' pointer, and each question's answer; and for
+    `record-engine-raw`, the guide and questions 2 to 4 of a store without the derived views."""
+    guide = TABLE_GUIDE
     if arm == "record-engine":
         access, descriptions = ENGINE_ACCESS, ENGINE_DESCRIPTIONS
+    elif arm == "record-engine-raw":
+        access, descriptions, guide = ENGINE_ACCESS, ENGINE_DESCRIPTIONS, RAW_TABLE_GUIDE
     elif arm == "record-files":
         access, descriptions = FILES_ACCESS, FILES_DESCRIPTIONS
     else:
@@ -327,7 +401,7 @@ def record_text(arm: Exp2Arm) -> str:
         access,
         RECORD_STEPS,
         CLAIMS,
-        f"{TABLE_GUIDE}\n{descriptions}",
+        f"{guide}\n{descriptions}",
         questions(arm),
     ]
     return "\n\n".join(parts)

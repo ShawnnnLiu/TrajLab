@@ -27,6 +27,9 @@ from typing import Any
 from trajlab.capture.corpus import ManifestError, repo_root, repo_state
 from trajlab.capture.repair_launcher import HOOKS
 from trajlab.contracts import (
+    ENGINE_ARMS,
+    NO_VIEWS_ARMS,
+    NO_VIEWS_DERIVED,
     SCHEMA_VERSION,
     ArmConfig,
     Exclusion,
@@ -146,8 +149,9 @@ def settings(
     agent = config["agents"][0]
     kwargs = {k: str(v) for k, v in (agent.get("kwargs") or {}).items() if k != "config"}
     root = repo_root(repo_dir or Path.cwd())
-    if "record-engine" in arms and query is None:
-        query = arm_config("record-engine")
+    engines = [arm for arm in arms if arm in ENGINE_ARMS]
+    if engines and query is None:
+        query = arm_config("record-engine" if "record-engine" in engines else engines[0])
     return Exp2Settings(
         run=run,
         kind=kind,  # type: ignore[arg-type]
@@ -164,12 +168,13 @@ def settings(
         schema_version=SCHEMA_VERSION,
         derived=derived_id(),
         derived_views=tuple(view.name for view in VIEWS),
+        arm_derived={arm: NO_VIEWS_DERIVED for arm in arms if arm in NO_VIEWS_ARMS},
         protocol_sha256=sha256(PROTOCOL_STEPS),
         schema_sha256=sha256(schema_text(corpus_store)),
         prefix_sha256=prefix_hashes(arms, budget),
         hooks_sha256=_file_sha256(root / HOOKS),
         stop_hook=None,
-        query=query if "record-engine" in arms else None,
+        query=query if engines else None,
         model=agent["model_name"],
         agent_kwargs=kwargs,
         agent_timeout_multiplier=config.get("agent_timeout_multiplier"),

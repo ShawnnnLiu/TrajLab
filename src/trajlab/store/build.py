@@ -39,6 +39,7 @@ from trajlab.atif.jobs import read_job_notices
 from trajlab.atif.load import load_trajectory, trajectory_path
 from trajlab.atif.postprocess import enriched_trajectory_path
 from trajlab.contracts import (
+    NO_VIEWS_DERIVED,
     PREINSTALL_RECORD_FILENAME,
     RESUME_RECORD_FILENAME,
     SCHEMA_VERSION,
@@ -113,14 +114,15 @@ def start_image(trial_dir: Path) -> str | None:
     return None
 
 
-def store_meta() -> StoreMeta:
-    """What this code builds stores under."""
+def store_meta(*, views: bool = True) -> StoreMeta:
+    """What this code builds stores under; with `views` false, a store without the derived views
+    (ADR-0027)."""
     return StoreMeta(
         schema_version=SCHEMA_VERSION,
         exclusions=EXCLUDED_PATTERNS,
         text_rule=TEXT_RULE,
         reconcile_method=RECONCILE_METHOD,
-        derived=derived_id(),
+        derived=derived_id() if views else NO_VIEWS_DERIVED,
     )
 
 
@@ -311,11 +313,13 @@ def build_trial(
     work_dir: Path,
     attempt_idx: int = 0,
     parent_trial_id: UUID | None = None,
+    views: bool = True,
 ) -> BuildResult:
     """Build one finished, postprocessed trial into the store at `store_dir`, creating it if
     needed. Blobs (later versions of rows without a hunk) go to the store's blobs dir;
     `work_dir` holds scratch files,
-    removed before returning. Skips a trial already in the store (`skipped_existing`).
+    removed before returning. Skips a trial already in the store (`skipped_existing`). With
+    `views` false the store is one without the derived views (ADR-0027); the rows are the same.
 
     Raises `BuildError` without `result.json` or the enriched trajectory, or with an enriched
     trajectory of another trajectory.json; `StepsError` if its records do not fit together;
@@ -347,7 +351,7 @@ def build_trial(
         result, steps.prompt, attempt_idx=attempt_idx, parent_trial_id=parent_trial_id
     )
 
-    create_store(store_dir, store_meta())
+    create_store(store_dir, store_meta(views=views))
     stored = _stored(store_dir, result.id)
     if stored is not None and (stored.chain.images_checked or images is None):
         logger.info("%s: trial %s is already in %s; skipped", trial_dir, result.id, store_dir)

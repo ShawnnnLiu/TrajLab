@@ -12,6 +12,8 @@ differ only in that note's evidence sentence and in what the agent can reach:
                    module runs for the attempt's duration
     state          nothing, but its container starts from the image holding the files of the
                    attempt before it (Exp 1's `state` repair job) instead of the task image
+    record-engine-raw  record-engine's query command, answered from a chain store built without
+                   the derived views (ADR-0027)
 """
 
 import logging
@@ -22,7 +24,14 @@ from typing import Any
 from harbor.models.job.config import JobConfig
 
 from trajlab.capture.repair_launcher import repair_job_config
-from trajlab.contracts import RECORD_ARMS, RECORD_MOUNT, ArmConfig, Exp2Arm
+from trajlab.contracts import (
+    ENGINE_ARMS,
+    NO_VIEWS_ARMS,
+    RECORD_ARMS,
+    RECORD_MOUNT,
+    ArmConfig,
+    Exp2Arm,
+)
 from trajlab.store.query import (
     DEFAULT_MEMORY_LIMIT,
     DEFAULT_ROW_CAP,
@@ -44,18 +53,35 @@ def arm_config(
     memory_limit: str = DEFAULT_MEMORY_LIMIT,
     threads: int = DEFAULT_THREADS,
 ) -> ArmConfig:
-    """The arm's settings; the query caps apply to record-engine only."""
-    engine = arm == "record-engine"
+    """The arm's settings; the query caps apply to the engine arms only."""
+    engine = arm in ENGINE_ARMS
     return ArmConfig(
         arm=arm,
         ingests=arm in RECORD_ARMS,
         mounts_bundle=arm == "record-files",
         serves_queries=engine,
         carries_state=arm == "state",
+        views=arm not in NO_VIEWS_ARMS,
         query_cap=cap if engine else None,
         query_timeout_s=timeout_s if engine else None,
         query_memory_limit=memory_limit if engine else None,
         query_threads=threads if engine else None,
+    )
+
+
+def engine_config(arm: Exp2Arm, query: ArmConfig | None) -> ArmConfig:
+    """An arm's settings in a run whose query settings are `query` (`Exp2Settings.query`): an
+    engine arm gets those caps, whichever engine arm they were written for."""
+    if query is None or arm not in ENGINE_ARMS:
+        return arm_config(arm)
+    if query.arm == arm:
+        return query
+    return arm_config(
+        arm,
+        cap=query.query_cap or DEFAULT_ROW_CAP,
+        timeout_s=query.query_timeout_s or DEFAULT_TIMEOUT_S,
+        memory_limit=query.query_memory_limit or DEFAULT_MEMORY_LIMIT,
+        threads=query.query_threads or DEFAULT_THREADS,
     )
 
 
@@ -109,7 +135,7 @@ def job_config(
 
 
 class QueryServer:
-    """`trajlab.store.serve.Server` for one record-engine attempt, in a thread of this process.
+    """`trajlab.store.serve.Server` for one engine arm's attempt, in a thread of this process.
 
     `trajlab run` refuses a job dir that exists, so the server cannot be started on it before
     Harbor makes it; the thread waits for the dir and serves from then on. Harbor makes the

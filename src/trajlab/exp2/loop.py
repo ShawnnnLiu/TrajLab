@@ -15,7 +15,7 @@ subprocess, so it gets the same pins, watcher check, and manifest as a corpus tr
 holds launches while the watcher or the write recorder is not running, while the disk is below
 `hold_below_gb`, while the tree has changes `trajlab run` would refuse, for `usage_backoff_s`
 after a usage limit, and for `start_backoff_s` after a launch Harbor never started (no job dir:
-the registry or Docker was unreachable, or `trajlab run` refused). A record-engine attempt has
+the registry or Docker was unreachable, or `trajlab run` refused). An engine arm's attempt has
 its query server for exactly the attempt's duration; the server is stopped before the attempt
 is ingested (ADR-0019 item 8).
 Ingests run in worker threads, so a slow `docker image save` delays only its own chain.
@@ -59,6 +59,7 @@ from trajlab.capture.repair_launcher import (
 from trajlab.checkpoint.watcher import watcher_running
 from trajlab.checkpoint.writes import recorder_running
 from trajlab.contracts import (
+    ENGINE_ARMS,
     QUERIES_DIRNAME,
     QUERY_LOG_FILENAME,
     QUERY_TOOL_RELPATH,
@@ -73,7 +74,13 @@ from trajlab.contracts import (
 from trajlab.exp2 import chain as chains
 from trajlab.exp2 import leaks, prompt
 from trajlab.exp2 import state as states
-from trajlab.exp2.arms import INPUTS_DIRNAME, QueryServer, arm_config, job_config, job_name
+from trajlab.exp2.arms import (
+    INPUTS_DIRNAME,
+    QueryServer,
+    engine_config,
+    job_config,
+    job_name,
+)
 from trajlab.exp2.prereg import instructions
 
 logger = logging.getLogger(__name__)
@@ -227,7 +234,7 @@ def attempt_result(
     if trial_dir is not None:
         message, first_at = _first_user_step(trial_dir)
         delivered = None if message is None else message == prompt_text
-        if launch.arm == "record-engine":
+        if launch.arm in ENGINE_ARMS:
             agent = trial_dir / "agent"
             log = agent / QUERY_LOG_FILENAME
             queries = len(log.read_text().splitlines()) if log.is_file() else 0
@@ -238,7 +245,7 @@ def attempt_result(
                 and (agent / QUERIES_DIRNAME).is_dir()
                 and (first_at is None or tool.stat().st_mtime <= first_at.timestamp())
             )
-    elif launch.arm == "record-engine":
+    elif launch.arm in ENGINE_ARMS:
         queries, ready = 0, False
     note = None
     if outcome == "lost" and not job_dir.is_dir():
@@ -342,16 +349,16 @@ class Exp2Runner:
     lock: threading.Lock = field(default_factory=threading.Lock, init=False)
 
     def __post_init__(self) -> None:
-        if "record-engine" in self.settings.arms and self.preregistration is None:
+        if ENGINE_ARMS.intersection(self.settings.arms) and self.preregistration is None:
             raise chains.ChainError(
-                "record-engine runs only under a committed preregistration (technical spec §5.3)"
+                "an engine arm runs only under a committed preregistration (technical spec §5.3)"
             )
         corpus_store = Path(self.settings.corpus_store)
         instruction = instructions(corpus_store, self.settings.sample)
         query = self.settings.query
         for root in self.settings.sample:
             for arm in self.settings.arms:
-                config = query if arm == "record-engine" and query is not None else arm_config(arm)
+                config = engine_config(arm, query)
                 self.chains.append(
                     Chain(
                         root=root,
@@ -388,7 +395,12 @@ class Exp2Runner:
         if not chain.arm.ingests:
             return (), None
         if state.attempt_idx == 1:
-            chains.seed_store(Path(self.settings.corpus_store), chain.store, chain.root.trial_id)
+            chains.seed_store(
+                Path(self.settings.corpus_store),
+                chain.store,
+                chain.root.trial_id,
+                views=chain.arm.views,
+            )
         held = chains.store_trials(chain.store)
         if len(held) != state.attempt_idx or held[0] != chain.root.trial_id:
             raise chains.ChainError(
@@ -641,6 +653,7 @@ class Exp2Runner:
             work_dir=self.work_dir,
             bundle_out=bundle,
             open_images=self.open_images,
+            views=chain.arm.views,
         )
         if result.ok and self.prune_ingested:
             result = result.model_copy(update={"images_pruned": chains.prune_ingested(trial_dir)})

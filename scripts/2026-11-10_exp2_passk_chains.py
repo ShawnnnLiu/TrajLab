@@ -45,6 +45,10 @@ Extended on 2026-12-03 for the `state` arm's chains (ADR-0026, `--arms state`; p
 retry's checkpoint images once no attempt starts from them; and `report` gives each state
 attempt's `start_image`.
 
+Extended on 2026-12-11 for the `record-engine-raw` arm (ADR-0027, `--arms record-engine-raw`):
+`report` gives its attempts the query counts it gives record-engine's (`queries`, `row_capped`,
+`attempt_filters`, `cut_reads`).
+
 A watcher must hold the jobs dir with the corpus's policy, since each failed record-engine
 attempt is ingested from its per-call checkpoints:
 
@@ -75,7 +79,13 @@ from typing import Any
 
 from trajlab.atif.load import load_trial_trajectory
 from trajlab.checkpoint.watcher import watcher_running
-from trajlab.contracts import QUERY_LOG_FILENAME, AttemptResult, Exp2Settings, QueryLogEntry
+from trajlab.contracts import (
+    ENGINE_ARMS,
+    QUERY_LOG_FILENAME,
+    AttemptResult,
+    Exp2Settings,
+    QueryLogEntry,
+)
 from trajlab.exp2 import chain as chains
 from trajlab.exp2.loop import Exp2Runner
 from trajlab.exp2.prereg import instructions, prompt_leaks
@@ -349,10 +359,10 @@ def attempt_row(attempt: AttemptResult, jobs_dir: Path) -> dict[str, Any]:
                 if QUERY_COMMAND in command and isinstance(shown, str) and CUT_MARK in shown[:400]:
                     cut += 1
         row["tool_calls"] = calls
-        if attempt.arm == "record-engine":
+        if attempt.arm in ENGINE_ARMS:
             row["cut_reads"] = cut
     log = trial / "agent" / QUERY_LOG_FILENAME
-    if attempt.arm == "record-engine" and log.is_file():
+    if attempt.arm in ENGINE_ARMS and log.is_file():
         queries = [
             QueryLogEntry.model_validate_json(line) for line in log.read_text().splitlines() if line
         ]

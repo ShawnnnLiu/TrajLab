@@ -18,6 +18,9 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 
 # Bump with an ADR whenever any table below or in trajlab.store.schema changes shape.
 SCHEMA_VERSION = 6
+# `StoreMeta.derived` of a store built without the derived views: the tables, their comments, and
+# `store_meta` only (ADR-0027, the chain stores of Exp 2's `record-engine-raw` arm).
+NO_VIEWS_DERIVED = "none"
 RECORD_DB_FILENAME = "record.duckdb"
 HELDOUT_DB_FILENAME = "heldout.duckdb"
 # Content-addressed later versions of changed rows without a hunk (a file's bytes, text or
@@ -316,7 +319,8 @@ class StoreMeta(_Row):
     reconcile_method: str = Field(min_length=1, description="How deltas were computed.")
     derived: str = Field(
         min_length=1,
-        description="The derived views' version and SQL hash (trajlab.store.derive.derived_id).",
+        description="The derived views' version and SQL hash (trajlab.store.derive.derived_id), "
+        "or NO_VIEWS_DERIVED for a store built without them (ADR-0027).",
     )
 
 

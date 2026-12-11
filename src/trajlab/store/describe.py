@@ -50,10 +50,12 @@ class DescribeError(ValueError):
     """The record has a relation or column this module has no description for."""
 
 
-def relations() -> list[str]:
-    """Every relation an agent can read, in the order the text lists them."""
+def relations(*, views: bool = True) -> list[str]:
+    """Every relation an agent can read, in the order the text lists them; with `views` false,
+    those of a store built without the derived views (ADR-0027)."""
     tables = [name for name in _TABLES if name != "store_meta"]
-    return [*tables, *(view.name for view in VIEWS), "store_meta"]
+    derived = [view.name for view in VIEWS] if views else []
+    return [*tables, *derived, "store_meta"]
 
 
 def _descriptions(name: str) -> tuple[str, dict[str, str]]:
@@ -71,15 +73,15 @@ def _sql_string(text: str) -> str:
     return "'" + text.replace("'", "''") + "'"
 
 
-def comment_statements() -> list[str]:
+def comment_statements(*, views: bool = True) -> list[str]:
     """`COMMENT ON` statements putting every description on the record's relations and their
     columns: what `describe` prints, readable in the store through `duckdb_tables()`,
-    `duckdb_views()`, and `duckdb_columns()`."""
-    views = {view.name for view in VIEWS}
+    `duckdb_views()`, and `duckdb_columns()`. With `views` false, the tables' only."""
+    view_names = {view.name for view in VIEWS}
     out: list[str] = []
-    for name in relations():
+    for name in relations(views=views):
         description, notes = _descriptions(name)
-        kind = "VIEW" if name in views else "TABLE"
+        kind = "VIEW" if name in view_names else "TABLE"
         out.append(f"COMMENT ON {kind} {name} IS {_sql_string(description)}")
         out.extend(
             f"COMMENT ON COLUMN {name}.{column} IS {_sql_string(note)}"
@@ -98,14 +100,16 @@ def columns(con: duckdb.DuckDBPyConnection, name: str) -> list[tuple[str, str]]:
 
 
 def describe(con: duckdb.DuckDBPyConnection) -> str:
-    """The schema text of the record open on `con`, as Markdown."""
+    """The schema text of the record open on `con`, as Markdown: of the tables alone for a
+    store built without the derived views (ADR-0027)."""
     found = {
         name
         for (name,) in con.execute(
             "SELECT table_name FROM information_schema.tables WHERE table_schema = 'main'"
         ).fetchall()
     }
-    expected = relations()
+    bare = relations(views=False)
+    expected = bare if found == set(bare) else relations()
     if found != set(expected):
         raise DescribeError(
             f"the record has relations {sorted(found)}; this text describes {sorted(expected)}"

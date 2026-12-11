@@ -158,7 +158,7 @@ def test_run_refuses_an_uncommitted_preregistration_for_record_engine(
         ["exp2", "run", str(path), "--jobs-dir", str(tmp_path / "jobs"), "--env-file", str(env)],
     )
     assert result.exit_code == 1
-    assert "is not committed at HEAD; record-engine does not start" in result.output
+    assert "is not committed at HEAD; an engine arm does not start" in result.output
     assert "no watcher holds" in result.output
     assert not (tmp_path / "jobs").exists()
 

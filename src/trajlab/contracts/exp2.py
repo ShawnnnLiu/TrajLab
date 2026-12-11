@@ -15,7 +15,7 @@ from uuid import UUID
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from trajlab.contracts.repair import FailureKind
-from trajlab.contracts.store import SHA256, QueryLogEntry
+from trajlab.contracts.store import NO_VIEWS_DERIVED, SHA256, QueryLogEntry
 
 ATTEMPTS_FILENAME = "attempts.jsonl"
 INGESTS_FILENAME = "ingests.jsonl"
@@ -28,11 +28,17 @@ RECORD_MOUNT = "/logs/agent/record"
 # record-files  the record of prior attempts as files, the bundle at RECORD_MOUNT
 # record-engine the same record through the query tool
 # state         no record: the attempt starts in the files the attempt before it left (ADR-0026)
-Exp2Arm = Literal["control", "record-files", "record-engine", "state"]
+# record-engine-raw  record-engine without the derived views: the base tables through the query
+#                    tool, and ready queries written against them (ADR-0027)
+Exp2Arm = Literal["control", "record-files", "record-engine", "state", "record-engine-raw"]
 # The preregistered design's arms (ADR-0016), and the default of `trajlab exp2 prereg`. `state`
 # is named when it is wanted: it needs the checkpoint images of each attempt's predecessor.
 EXP2_ARMS: tuple[Exp2Arm, ...] = ("control", "record-files", "record-engine")
-RECORD_ARMS: frozenset[Exp2Arm] = frozenset({"record-files", "record-engine"})
+RECORD_ARMS: frozenset[Exp2Arm] = frozenset({"record-files", "record-engine", "record-engine-raw"})
+# The record arms that reach the record through the query tool.
+ENGINE_ARMS: frozenset[Exp2Arm] = frozenset({"record-engine", "record-engine-raw"})
+# The engine arms whose chain stores are built without the derived views (ADR-0027).
+NO_VIEWS_ARMS: frozenset[Exp2Arm] = frozenset({"record-engine-raw"})
 # What `trajlab.capture.resume.RebuiltStateEnvironment` writes in a trial dir whose start image
 # it built from a store (ADR-0026).
 REBUILT_STATE_FILENAME = "trajlab-rebuilt-state.json"
@@ -72,6 +78,12 @@ class ArmConfig(_Model):
         "that attempt's final checkpoint image, and for attempt 1 the root failure's final "
         "state (ADR-0026). False starts every attempt from the task image.",
     )
+    views: bool = Field(
+        default=True,
+        description="The chain's store has the derived views (`trajlab.store.derive`). False "
+        "for `record-engine-raw`, whose store is the base tables alone (ADR-0027); it says "
+        "nothing for an arm without a store.",
+    )
     query_cap: int | None = Field(default=None, ge=1, description="Rows an answer holds at most.")
     query_timeout_s: float | None = Field(default=None, gt=0)
     query_memory_limit: str | None = None
@@ -83,8 +95,12 @@ class ArmConfig(_Model):
             raise ValueError(f"arm {self.arm}: only the record arms ingest")
         if self.mounts_bundle != (self.arm == "record-files"):
             raise ValueError(f"arm {self.arm}: only record-files mounts the bundle")
-        if self.serves_queries != (self.arm == "record-engine"):
-            raise ValueError(f"arm {self.arm}: only record-engine serves queries")
+        if self.serves_queries != (self.arm in ENGINE_ARMS):
+            raise ValueError(f"arm {self.arm}: only the engine arms serve queries")
+        if self.views == (self.arm in NO_VIEWS_ARMS):
+            raise ValueError(
+                f"arm {self.arm}: a store without views exactly for {sorted(NO_VIEWS_ARMS)}"
+            )
         if self.carries_state != (self.arm == "state"):
             raise ValueError(f"arm {self.arm}: only state carries the files forward")
         required = (self.query_cap, self.query_timeout_s, self.query_memory_limit)
@@ -138,16 +154,16 @@ class AttemptResult(_Model):
         "checkpoint of the attempt before it, or the root failure's rebuilt final state.",
     )
     queries: int | None = Field(
-        default=None, ge=0, description="record-engine: entries of the attempt's query log."
+        default=None, ge=0, description="An engine arm: entries of the attempt's query log."
     )
     query_tool_ready: bool | None = Field(
         default=None,
-        description="record-engine: bin/query was in the agent dir before the agent's first step.",
+        description="An engine arm: bin/query was in the agent dir before the agent's first step.",
     )
     preregistration: str | None = Field(
         default=None,
         description="The commit of the preregistration the attempt ran under: required for "
-        "record-engine, recorded for every arm when there is one.",
+        "the engine arms, recorded for every arm when there is one.",
     )
     started_at: AwareDatetime
     finished_at: AwareDatetime
@@ -176,12 +192,12 @@ class AttemptResult(_Model):
             )
         if (self.bundle is not None) != (self.arm == "record-files"):
             raise ValueError("bundle is set exactly for record-files")
-        if self.arm != "record-engine" and (
+        if self.arm not in ENGINE_ARMS and (
             self.queries is not None or self.query_tool_ready is not None
         ):
-            raise ValueError("queries are recorded for record-engine only")
-        if self.arm == "record-engine" and self.preregistration is None:
-            raise ValueError("a record-engine attempt runs under a committed preregistration")
+            raise ValueError("queries are recorded for the engine arms only")
+        if self.arm in ENGINE_ARMS and self.preregistration is None:
+            raise ValueError(f"a {self.arm} attempt runs under a committed preregistration")
         if self.finished_at < self.started_at:
             raise ValueError("finished_at is before started_at")
         return self
@@ -343,6 +359,12 @@ class Exp2Settings(_Model):
     schema_version: int
     derived: str = Field(min_length=1, description="The store's derived id (ADR-0018 item 4).")
     derived_views: tuple[str, ...]
+    arm_derived: dict[str, str] = Field(
+        default_factory=dict,
+        description="Arm to the derived id of its chain stores, for the arms whose stores "
+        "differ from `derived`: `record-engine-raw` to NO_VIEWS_DERIVED (ADR-0027). Empty in "
+        "settings written before it.",
+    )
     protocol_sha256: str = Field(pattern=SHA256, description="Of the four protocol steps.")
     schema_sha256: str | None = Field(
         default=None,
@@ -357,7 +379,10 @@ class Exp2Settings(_Model):
     )
     hooks_sha256: str = Field(pattern=SHA256, description="Of the Claude Code settings file.")
     stop_hook: str | None = Field(description="None: no stop hook (ADR-0022).")
-    query: ArmConfig | None = Field(description="record-engine's settings, caps included.")
+    query: ArmConfig | None = Field(
+        description="The query tool's settings, caps included: record-engine's when it runs, "
+        "else the first engine arm's; every engine arm of the run has these caps."
+    )
     model: str = Field(min_length=1)
     agent_kwargs: dict[str, str] = Field(description="Effort and Claude Code version, as run.")
     agent_timeout_multiplier: float | None = None
@@ -372,8 +397,11 @@ class Exp2Settings(_Model):
         expected = {f"{arm}/{k}" for arm in self.arms for k in range(1, self.budget + 1)}
         if set(self.prefix_sha256) != expected:
             raise ValueError("prefix_sha256 has one hash per arm and k from 1 to the budget")
-        if ("record-engine" in self.arms) != (self.query is not None):
-            raise ValueError("query settings exactly when record-engine runs")
+        if any(arm in ENGINE_ARMS for arm in self.arms) != (self.query is not None):
+            raise ValueError("query settings exactly when an engine arm runs")
+        expected_derived = {arm: NO_VIEWS_DERIVED for arm in self.arms if arm in NO_VIEWS_ARMS}
+        if self.arm_derived != expected_derived:
+            raise ValueError(f"arm_derived is {expected_derived} for arms {self.arms}")
         if len({root.trial_name for root in self.sample}) != len(self.sample):
             raise ValueError("a root failure is listed twice")
         return self
@@ -385,8 +413,10 @@ __all__ = [
     "Exp2Settings",
     "RootFailure",
     "COUNTED_OUTCOMES",
+    "ENGINE_ARMS",
     "EXP2_ARMS",
     "INGESTS_FILENAME",
+    "NO_VIEWS_ARMS",
     "REBUILT_STATE_FILENAME",
     "RECORD_ARMS",
     "RECORD_MOUNT",

@@ -69,6 +69,7 @@ from trajlab.checkpoint.writes import (
 )
 from trajlab.contracts import (
     CHECKS_FILENAME,
+    ENGINE_ARMS,
     EXP2_ARMS,
     FLAGS_FILENAME,
     PREINSTALL_RECORD_FILENAME,
@@ -1594,8 +1595,8 @@ def exp2_run(
         typer.echo(f"trajlab exp2 run: {error}", err=True)
         raise typer.Exit(code=1) from error
     commit = prereg_committed(prereg)
-    if commit is None and "record-engine" in found.arms:
-        problems.append(f"{prereg} is not committed at HEAD; record-engine does not start")
+    if commit is None and ENGINE_ARMS.intersection(found.arms):
+        problems.append(f"{prereg} is not committed at HEAD; an engine arm does not start")
     problem = trial_env_problem(env_file)
     if problem:
         problems.append(f"{problem}; attempts would not run as the corpus did")
