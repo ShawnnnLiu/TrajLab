@@ -49,6 +49,7 @@ from trajlab.store import schema
 from trajlab.store.build import build_trial, store_meta
 from trajlab.store.derive import VIEWS, derived_id
 from trajlab.store.describe import columns, describe, relations
+from trajlab.store.export import ExportError, export, verify
 from trajlab.store.query import run_query
 
 RAW = "record-engine-raw"
@@ -224,6 +225,17 @@ def test_an_ingest_that_expects_views_is_refused(corpus_store: Path, tmp_path: P
     assert chains.store_trials(store) == (TRIAL_ID,) and views_in(store) == set()
 
 
+def test_a_store_without_views_has_no_bundle(raw_chain: Path, tmp_path: Path) -> None:
+    out = tmp_path / "bundle"
+    with pytest.raises(ExportError, match="it has no bundle"):
+        export(raw_chain, out)
+    assert not out.exists() and not list(tmp_path.glob(".bundle.*"))
+    out.mkdir()
+    assert verify(raw_chain, out) == [
+        f"{raw_chain} was built without the derived views (ADR-0027); it has no bundle"
+    ]
+
+
 # -- the prompt -------------------------------------------------------------------------------
 
 
@@ -278,6 +290,10 @@ def test_the_file_questions_show_every_attempt(raw_chain: Path) -> None:
             "USING (trial_id) WHERE d.hunk IS NOT NULL GROUP BY 1 ORDER BY 1"
         ).fetchall()
     assert {row[0] for row in listed} == {row[0] for row in shown} == {0, 1}
+    # Paths first changed at one step tie; the path breaks the tie, so the list is one list.
+    assert "ORDER BY min(d.step_idx), d.path)" in files and files.endswith(
+        "min(d.step_idx), d.path"
+    )
     for attempt_idx, paths, changes in per_attempt:
         assert sum(row[0] == attempt_idx for row in listed) == min(paths, RAW_PATHS_PER_ATTEMPT)
         assert sum(row[0] == attempt_idx for row in shown) == min(changes, RAW_DIFFS_PER_ATTEMPT)

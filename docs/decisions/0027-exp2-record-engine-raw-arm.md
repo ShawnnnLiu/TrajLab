@@ -38,7 +38,7 @@ Adds a second legal value of `StoreMeta.derived` to ADR-0018 item 4.
 5. **The prompt is `record-engine`'s with three changes** (`trajlab.exp2.prompt`).
    - The table guide lists `trials`, `steps`, and `deltas` with record-engine's entries, and "writes, job_notices, store_meta" as the rest (`RAW_GUIDE`, `RAW_GUIDE_REST`).
    - Questions 2 to 4 lose the words only a view answers, and are answered from the base tables (`RAW_QUESTIONS`): "Everything each attempt did from its last change to a file on: what it relied on when it stopped"; "What each attempt wrote into its files, version by version: each change as a diff that holds the whole file, the changed lines marked"; "Every call each attempt made, in order".
-   - Their four queries are the note's, with three changes from the checks above: question 2 compares with `coalesce(max(step_idx), 0)`; question 3's file list keeps paths with a diff and the first `RAW_PATHS_PER_ATTEMPT` (10) of each attempt; question 3's diffs keep the last `RAW_DIFFS_PER_ATTEMPT` (10) of each attempt.
+   - Their four queries are the note's, with three changes from the checks above: question 2 compares with `coalesce(max(step_idx), 0)`; question 3's file list keeps paths with a diff and the first `RAW_PATHS_PER_ATTEMPT` (10) of each attempt, by first change and then by path; question 3's diffs keep the last `RAW_DIFFS_PER_ATTEMPT` (10) of each attempt.
    Everything else is `record-engine`'s byte for byte: the intro, the access paragraph, the steps, the claims, the pointer to the comments, and questions 1 and 5.
 6. **The query tool is the same.** One server per attempt on the chain's store, with the run's caps: `engine_config` gives every engine arm the caps of `Exp2Settings.query`.
    `Exp2Settings.query` is set exactly when an engine arm runs, and `Exp2Settings.arm_derived` maps each arm whose chain stores differ from `derived` to its id (`record-engine-raw` to `"none"`); it is empty in settings written before.
@@ -50,16 +50,23 @@ Adds a second legal value of `StoreMeta.derived` to ADR-0018 item 4.
   It leaves the hand-written questions and ready queries, which are as much a person's design as the views (the note's `record-engine-bare` would remove them), and base-table columns a person chose to compute: `steps.command_shell`, `steps.is_error`, and the `writes` table's `writer_step`.
 - **Open before the protocol is frozen.** The two per-attempt limits of item 5 and the `Stop` rows the base-table queries include (`is_tool_call` left them out) are this ADR's proposals, not the owner's; they are fixed with the prompts' hashes when the run is planned.
 - **New corpus ids.** A job name carries its arm, so every `record-engine-raw` attempt has an id no recorded attempt has; a run with it gets its own chains root and jobs directory.
-- **Not adapted.** `trajlab store export` lists the views and is not run on a store without them; `describe` gives such a store's tables alone.
+- **What the base tables cannot say.** Question 2's "last change to a file" is the attempt's last delta row of any kind: the tables do not mark cache paths, so a late cache write counts, where record-engine's `last_mutating_step` is a rule's answer.
+  No recorded trial has a delta keyed to its `Stop` row (0 of the 70 trials in the 26 corpus stores, read 2026-12-11).
+  `RECORD_STEPS` is record-engine's unchanged, so its step 2 still says "whatever checks the failed attempts ran (question 2)" while the arm's question 2 no longer names checks.
+- **The row cap.** Questions 2 and 4 are ordered by attempt with no limit per attempt, as record-engine's are, so on a long chain the cap is spent on the first attempts.
+  Question 3's two limits reach every attempt while 10 times the attempts is at most the cap: 20 attempts at the default 200.
+- **No bundle.** `export` refuses a store without views and `verify` reports it; `describe` gives such a store's tables alone.
+- **Not adapted.** The preregistration hashes the schema text of the corpus store, which has the views, so it does not fix the text a raw agent reads; its file does not show `arm_derived`.
+  The arm runs only through the dated chain script, which CLAUDE.md would have promoted to a `cli.py` command by now.
   `scripts/2026-11-28_exp2_paper_figures.py` has no line for the arm, and no run filter: it pools chains by arm and task, so a second set of `record-engine` chains beside the recorded ones needs one before it is drawn.
   `trajlab exp2 prereg` does not offer the arm.
 - **Not built here.** The note's failure summary (`failures.jsonl`), its per-task clean step (which must also remove each task's verifier image and untagged leftovers), and `record-engine-bare`.
 - **Pooling.** The four `trend` tasks' recorded control and record-engine chains ran under the wording before ADR-0025 (their `prompt_sha256` match `prompt.py` at `9931003`, not this code), so they do not pool with new chains.
-- Tests: `tests/test_exp2_raw_arm.py` (the arm's config and its refusals; an attempt's record; the settings' `arm_derived`; a store without views, its comments, and its schema text; no conversion either way, `replace_views` included; a raw chain seeded and ingested, and an ingest that expects views refused; the prompt's differences from record-engine's; the guide against the store's relations; every given query through `run_query`; the file questions reaching every attempt; question 2 on an attempt without a delta; a raw chain run to its budget beside record-engine in the loop).
+- Tests: `tests/test_exp2_raw_arm.py` (the arm's config and its refusals; an attempt's record; the settings' `arm_derived`; a store without views, its comments, and its schema text; no conversion either way, `replace_views` included; a raw chain seeded and ingested, and an ingest that expects views refused; no bundle from a store without views; the prompt's differences from record-engine's; the guide against the store's relations; every given query through `run_query`; the file questions reaching every attempt; question 2 on an attempt without a delta; a raw chain run to its budget beside record-engine in the loop).
 
 ## Validation (2026-12-11)
 
-- `uv run pytest -q`: 1459 passed, 2 skipped; `ruff format --check` and `ruff check` clean on `src`, `tests`, and the chain script.
+- `uv run pytest -q`: 1460 passed, 2 skipped; `ruff format --check` and `ruff check` clean on `src`, `tests`, and the chain script.
 - Unchanged arms: `sha256(prefix(arm, k))` for `control`, `state`, `record-engine`, and `record-files`, k = 1 to 20, and `derived_id()` (`3+c45ab40d3b46`) are equal before and after the change (80 hashes compared).
 - `scripts/2026-11-10_exp2_passk_chains.py check corpus/exp2/raw-smoke/plan.json`: 3 prompts, at most 6,900 bytes, no leak.
 - Smoke chain, run by hand from `~/trajlab` on 2026-12-11 12:04 to 12:12 EST, one root of session-window-debug (`session-window-debug__84Hnz27`, lane `roots7-sw`), the arm alone, budget 3, label "none: smoke of 2026-12-11, the record-engine-raw arm (ADR-0027)":
@@ -71,3 +78,4 @@ Adds a second legal value of `StoreMeta.derived` to ADR-0018 item 4.
     No attempt ran the queries of questions 2 to 4 as given, so those ran only in the tests.
   - 3.8, 1.7, and 1.7 minutes (the first includes the derived image's build) and $0.64 in the trials' reported cost.
   - It shows the arm runs end to end; three attempts on one root say nothing about its repair rate.
+  - It ran before review added the path to the order of question 3's file list, so its three `prompt_sha256` are of that earlier text; nothing else in the prompt differs.

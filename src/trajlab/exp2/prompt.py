@@ -345,8 +345,8 @@ RAW_QUESTIONS: tuple[Question, ...] = (
             "SELECT t.attempt_idx, d.path, count(*) AS versions, list(d.step_idx ORDER BY "
             "d.step_idx) AS steps FROM deltas d JOIN trials t USING (trial_id) WHERE d.hunk IS "
             "NOT NULL GROUP BY t.attempt_idx, d.path QUALIFY row_number() OVER (PARTITION BY "
-            f"t.attempt_idx ORDER BY min(d.step_idx)) <= {RAW_PATHS_PER_ATTEMPT} ORDER BY "
-            "t.attempt_idx, min(d.step_idx)",
+            f"t.attempt_idx ORDER BY min(d.step_idx), d.path) <= {RAW_PATHS_PER_ATTEMPT} ORDER BY "
+            "t.attempt_idx, min(d.step_idx), d.path",
             "SELECT t.attempt_idx, d.step_idx, d.path, d.op, d.hunk FROM deltas d JOIN trials t "
             "USING (trial_id) WHERE d.hunk IS NOT NULL QUALIFY row_number() OVER (PARTITION BY "
             f"t.attempt_idx ORDER BY d.step_idx DESC, d.path) <= {RAW_DIFFS_PER_ATTEMPT} ORDER "

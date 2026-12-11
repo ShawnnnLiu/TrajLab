@@ -27,8 +27,9 @@ from uuid import UUID
 
 import duckdb
 
+from trajlab.contracts import NO_VIEWS_DERIVED
 from trajlab.store.describe import columns, describe, relations
-from trajlab.store.schema import connect, record_path
+from trajlab.store.schema import connect, read_meta, record_path
 
 README_FILENAME = "README.md"
 HUNKS_DIRNAME = "deltas"
@@ -81,7 +82,8 @@ def _hunks(con: duckdb.DuckDBPyConnection) -> list[tuple[UUID, int, str, str]]:
 def export(store_dir: Path, out_dir: Path) -> ExportResult:
     """Write the store's record to `out_dir`, which must not exist, and verify it.
 
-    Raises `ExportError` if `out_dir` exists, a delta path cannot be a file name (or two would
+    Raises `ExportError` if `out_dir` exists, the store was built without the derived views
+    (ADR-0027), a delta path cannot be a file name (or two would
     be the same file there), or the written bundle does not read back as the store;
     `StoreError` if the store cannot be opened.
     """
@@ -91,6 +93,8 @@ def export(store_dir: Path, out_dir: Path) -> ExportResult:
     tmp = Path(tempfile.mkdtemp(prefix=f".{out_dir.name}.", dir=out_dir.parent))
     try:
         with connect(record_path(store_dir), read_only=True) as con:
+            if problem := _without_views(con, store_dir):
+                raise ExportError(problem)
             (tmp / README_FILENAME).write_text(readme(con), encoding="utf-8")
             rows: dict[str, int] = {}
             for name in relations():
@@ -148,7 +152,17 @@ def verify(store_dir: Path, out_dir: Path) -> list[str]:
     if not out_dir.is_dir():
         return [f"{out_dir} is not a directory"]
     with connect(record_path(store_dir), read_only=True) as con:
+        if problem := _without_views(con, store_dir):
+            return [problem]
         return _verify(con, out_dir)
+
+
+def _without_views(con: duckdb.DuckDBPyConnection, store_dir: Path) -> str | None:
+    """Why a store built without the derived views (ADR-0027) has no bundle: the bundle is the
+    record with its views, and such a store is an engine arm's. None for any other store."""
+    if read_meta(con).derived != NO_VIEWS_DERIVED:
+        return None
+    return f"{store_dir} was built without the derived views (ADR-0027); it has no bundle"
 
 
 def _verify(con: duckdb.DuckDBPyConnection, out_dir: Path) -> list[str]:
