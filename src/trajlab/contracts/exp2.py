@@ -30,15 +30,24 @@ RECORD_MOUNT = "/logs/agent/record"
 # state         no record: the attempt starts in the files the attempt before it left (ADR-0026)
 # record-engine-raw  record-engine without the derived views: the base tables through the query
 #                    tool, and ready queries written against them (ADR-0027)
-Exp2Arm = Literal["control", "record-files", "record-engine", "state", "record-engine-raw"]
+# record-engine-bare the record-only arm: record-engine-raw without the questions and their
+#                    ready queries; the prompt says what the record is, how to query it, and
+#                    what its tables hold (ADR-0027, amendment of 2026-12-11)
+Exp2Arm = Literal[
+    "control", "record-files", "record-engine", "state", "record-engine-raw", "record-engine-bare"
+]
 # The preregistered design's arms (ADR-0016), and the default of `trajlab exp2 prereg`. `state`
 # is named when it is wanted: it needs the checkpoint images of each attempt's predecessor.
 EXP2_ARMS: tuple[Exp2Arm, ...] = ("control", "record-files", "record-engine")
-RECORD_ARMS: frozenset[Exp2Arm] = frozenset({"record-files", "record-engine", "record-engine-raw"})
+RECORD_ARMS: frozenset[Exp2Arm] = frozenset(
+    {"record-files", "record-engine", "record-engine-raw", "record-engine-bare"}
+)
 # The record arms that reach the record through the query tool.
-ENGINE_ARMS: frozenset[Exp2Arm] = frozenset({"record-engine", "record-engine-raw"})
+ENGINE_ARMS: frozenset[Exp2Arm] = frozenset(
+    {"record-engine", "record-engine-raw", "record-engine-bare"}
+)
 # The engine arms whose chain stores are built without the derived views (ADR-0027).
-NO_VIEWS_ARMS: frozenset[Exp2Arm] = frozenset({"record-engine-raw"})
+NO_VIEWS_ARMS: frozenset[Exp2Arm] = frozenset({"record-engine-raw", "record-engine-bare"})
 # What `trajlab.capture.resume.RebuiltStateEnvironment` writes in a trial dir whose start image
 # it built from a store (ADR-0026).
 REBUILT_STATE_FILENAME = "trajlab-rebuilt-state.json"
@@ -81,7 +90,7 @@ class ArmConfig(_Model):
     views: bool = Field(
         default=True,
         description="The chain's store has the derived views (`trajlab.store.derive`). False "
-        "for `record-engine-raw`, whose store is the base tables alone (ADR-0027); it says "
+        "for the arms of NO_VIEWS_ARMS, whose stores are the base tables alone (ADR-0027); it says "
         "nothing for an arm without a store.",
     )
     query_cap: int | None = Field(default=None, ge=1, description="Rows an answer holds at most.")
@@ -362,7 +371,7 @@ class Exp2Settings(_Model):
     arm_derived: dict[str, str] = Field(
         default_factory=dict,
         description="Arm to the derived id of its chain stores, for the arms whose stores "
-        "differ from `derived`: `record-engine-raw` to NO_VIEWS_DERIVED (ADR-0027). Empty in "
+        "differ from `derived`: each arm of NO_VIEWS_ARMS to NO_VIEWS_DERIVED (ADR-0027). Empty in "
         "settings written before it.",
     )
     protocol_sha256: str = Field(pattern=SHA256, description="Of the four protocol steps.")

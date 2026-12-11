@@ -112,10 +112,11 @@ One trial is one task executed by one attempt.
   Not: "database" for the `record-files` export, which is files.
 - **record of prior attempts** - what a record arm gives the repair agent: the store's agent-visible tables (`trials`, `steps`, `deltas`, and `store_meta`) and derived views, through the query tool (`record-engine`) or as exported files (`record-files`).
   Always qualify it ("record of prior attempts", "record arm"); unqualified, "record" names a capture record (checkpoint record, call record, stop record, compaction record).
-  In `record-engine-raw` (ADR-0027) it is the tables without the derived views, through the query tool.
-- **engine arm** - a record arm whose agent reaches the record of prior attempts through the query tool: `record-engine` and `record-engine-raw` (`ENGINE_ARMS`).
+  In `record-engine-raw` and `record-engine-bare` (ADR-0027) it is the tables without the derived views, through the query tool.
+- **engine arm** - a record arm whose agent reaches the record of prior attempts through the query tool: `record-engine`, `record-engine-raw`, and `record-engine-bare` (`ENGINE_ARMS`).
+- **record-only arm** - the owner's name for `record-engine-bare` (ADR-0027, amendment of 2026-12-11): a store without views, and a prompt that says what the record is, how to query it, and what its tables hold, with no questions and no ready queries.
 - **store without views** - a store whose `store_meta.derived` is `none` (ADR-0027): the record tables, their comments, and `store_meta`, and none of the derived views.
-  The chain stores of `record-engine-raw` are built so; a store is never converted to or from one with the views.
+  The chain stores of `record-engine-raw` and `record-engine-bare` are built so; a store is never converted to or from one with the views.
 - **held-out tables** - `checks`, `faults`, `blame`, and `chains` in `heldout.duckdb`; never opened by an agent connection or exported to an agent.
 - **step row** - one row of `steps`: a tool call, an ATIF step without tool calls, a compaction step, or a stop record (ADR-0014, item 4).
   Not the same as an ATIF step: a step with k tool calls gives k step rows.

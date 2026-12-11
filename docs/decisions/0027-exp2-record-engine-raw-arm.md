@@ -79,3 +79,44 @@ Adds a second legal value of `StoreMeta.derived` to ADR-0018 item 4.
   - 3.8, 1.7, and 1.7 minutes (the first includes the derived image's build) and $0.64 in the trials' reported cost.
   - It shows the arm runs end to end; three attempts on one root say nothing about its repair rate.
   - It ran before review added the path to the order of question 3's file list, so its three `prompt_sha256` are of that earlier text; nothing else in the prompt differs.
+
+## Amendment (2026-12-11): `record-engine-bare`, the record-only arm
+
+### Context
+
+- The owner said on 2026-12-11, after the smoke chain above, that the next arm to run on all 23 tasks is "record only": the agent is told the structure and purpose of the DuckDB, with no ready-made views and no precomputed flags; and that `record-engine` is not run again beside it for now.
+- `record-engine-raw` does not fit that: its prompt still gives five questions, each with ready SQL.
+- The plan note of 2026-12-10 names the arm that does, `record-engine-bare`: "how to query, and the table descriptions".
+- `RECORD_STEPS` points to the questions in three places ("Answer questions 1 to 4 below", "(question 2)", "(question 3)"), so an arm without questions cannot use it as it is.
+
+### Decision
+
+8. **The arm.** `record-engine-bare` is an `Exp2Arm` in `RECORD_ARMS`, `ENGINE_ARMS`, and `NO_VIEWS_ARMS`: `record-engine-raw`'s store (no views), query tool, caps, ingest, and attempt record.
+   It differs from `record-engine-raw` in its prompt alone.
+9. **Its prompt** is, in order: the note; `RECORD_INTRO` (what the record holds and why it matters); `ENGINE_ACCESS` (how to query); `BARE_STEPS`; `CLAIMS`; and `RAW_TABLE_GUIDE` with `ENGINE_DESCRIPTIONS` (what each table's row is, its main columns, and the one query that reads every table's and column's description).
+   It has no questions and no ready query but that one.
+10. **`BARE_STEPS` is `RECORD_STEPS` with its three pointers to the questions taken out** (`BARE_STEP_EDITS`), and nothing else changed: step 1 reads "Read from the record what each attempt did, how it ended, and what it wrote into its files, and work out ..."; step 2 "Whatever checks the failed attempts ran, they ..."; step 4 "... the failed attempts' versions: a result ...".
+    `bare_steps` raises if `RECORD_STEPS` no longer holds one of the three phrases, or still names a question after them.
+
+### Consequences
+
+- Item 5's per-attempt limits and the `Stop` rows are questions about `record-engine-raw`'s ready queries; this arm has none, so neither needs deciding for it.
+- **What the arm still gives.** The protocol steps, which tell the agent to diagnose from the record first and what to write down; the guide's choice of columns to name; and the base-table columns of "What the arm removes and what it leaves" above.
+  An agent that reads no description still has the three tables' names and main columns in its prompt.
+- **Compared with what.** With `record-engine` not run again, the arm is compared with the recorded chains: `control`, `record-engine`, and `state` on 19 tasks, and on the four `trend` tasks with chains that ran under the earlier wording.
+- **Disk.** One engine arm's chain stores took 33 GB on the 23 tasks, 25 GB of it on music-harmony and gsea-proteomics, so one arm fits the run Mac (120 GB free on 2026-12-11) without moving results off it between tasks.
+- Tests: `tests/test_exp2_raw_arm.py` (the arm's config against the raw arm's; the prompt's parts, no question, no view, no ready query; `BARE_STEPS` restored to `RECORD_STEPS` by undoing the three edits, and the two refusals; the descriptions query and the catalog on a store without views; a bare chain run to its budget in the loop).
+
+### Validation (2026-12-11)
+
+- `uv run pytest -q`: 1465 passed, 2 skipped; `ruff format --check` and `ruff check` clean.
+- The four earlier arms' 80 prefix hashes are unchanged, as above.
+- `scripts/2026-11-10_exp2_passk_chains.py check corpus/exp2/bare-smoke/plan.json`: 3 prompts, at most 4,611 bytes, no leak.
+- Smoke chain, 2026-12-11 12:50 to 12:56 EST, the same root (`session-window-debug__84Hnz27`, lane `roots7-sw`), the arm alone, budget 3, with the commands of the smoke above on `corpus/exp2/bare-smoke` and `corpus/exp2/bare-smoke-jobs`; report in `corpus/exp2/bare-smoke/report.json`.
+  - The chain finished at its budget: three counted attempts, all failed with 6 of 7 checks passed.
+  - Every prompt was delivered as rendered, `query_tool_ready` was true three times, `api_key_sources` is `["none"]`, no attempt was not counted, and both ingests finished (5.9 s each) into a store with `derived` `"none"` and no view.
+  - The attempts ran 6, 5, and 5 queries, all their own; none was cut at the row cap or by the shell's output cap.
+    Four of the 16 failed, each with DuckDB's binder error: every attempt once selected `attempt_idx` from `steps`, which has none (it is on `trials`), and one compared the UUID `trial_id` with `LIKE`.
+    Each attempt went on to read the steps, the hunks, and the final messages by other queries.
+  - 1.5, 1.7, and 1.5 minutes and $0.62 in the trials' reported cost.
+  - As above, it shows the arm runs end to end and says nothing about its repair rate.

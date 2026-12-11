@@ -1,0 +1,20 @@
+{
+  "budget": 3,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: smoke of 2026-12-11, the record-engine-bare arm (ADR-0027, amendment of 2026-12-11)",
+  "lanes": [
+    {
+      "run": "roots7-sw",
+      "store": "corpus/stores/session-window-debug-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v6",
+      "budget": 3,
+      "task": "session-window-debug",
+      "config": "configs/harbor/tb40-passk-fresh-v6.json",
+      "trials": [
+        "session-window-debug__84Hnz27"
+      ]
+    }
+  ]
+}

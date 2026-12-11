@@ -14,6 +14,8 @@ differ only in that note's evidence sentence and in what the agent can reach:
                    attempt before it (Exp 1's `state` repair job) instead of the task image
     record-engine-raw  record-engine's query command, answered from a chain store built without
                    the derived views (ADR-0027)
+    record-engine-bare the same store and command as record-engine-raw; its prompt gives no
+                   questions and no ready queries
 """
 
 import logging

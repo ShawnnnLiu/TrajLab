@@ -33,15 +33,25 @@ from trajlab.contracts import (
 from trajlab.exp2 import chain as chains
 from trajlab.exp2.arms import arm_config, engine_config
 from trajlab.exp2.prompt import (
+    BARE_STEP_EDITS,
+    BARE_STEPS,
+    CLAIMS,
     ENGINE_ACCESS,
     ENGINE_DESCRIPTIONS,
+    QUERY_COMMAND,
     QUESTIONS,
+    QUESTIONS_HEADER,
     RAW_DIFFS_PER_ATTEMPT,
     RAW_GUIDE,
     RAW_GUIDE_REST,
     RAW_PATHS_PER_ATTEMPT,
     RAW_QUESTIONS,
+    RAW_TABLE_GUIDE,
+    RECORD_INTRO,
     RECORD_STEPS,
+    PromptError,
+    bare_steps,
+    note,
     prefix,
     record_text,
 )
@@ -53,6 +63,7 @@ from trajlab.store.export import ExportError, export, verify
 from trajlab.store.query import run_query
 
 RAW = "record-engine-raw"
+BARE = "record-engine-bare"
 VIEW_NAMES = {view.name for view in VIEWS}
 FAST: dict[str, Any] = {"timeout_s": 30.0}
 
@@ -99,7 +110,7 @@ def raw_chain(corpus_store: Path, tmp_path: Path) -> Path:
 
 def test_the_arm_is_record_engine_without_the_views() -> None:
     raw, engine = arm_config(RAW), arm_config("record-engine")  # type: ignore[arg-type]
-    assert RAW in RECORD_ARMS and RAW in ENGINE_ARMS and {RAW} == NO_VIEWS_ARMS
+    assert RAW in RECORD_ARMS and RAW in ENGINE_ARMS and {RAW, BARE} == NO_VIEWS_ARMS
     assert (raw.views, engine.views) == (False, True)
     assert raw.model_dump(exclude={"arm", "views"}) == engine.model_dump(exclude={"arm", "views"})
     assert ArmConfig.model_validate_json(raw.model_dump_json()) == raw
@@ -350,3 +361,84 @@ def test_raw_alone_needs_the_label_an_engine_arm_runs_under(tmp_path: Path) -> N
     assert alone.query is not None and alone.query.arm == RAW
     with pytest.raises(chains.ChainError, match="committed preregistration"):
         make_runner(corpus, tmp_path, FakeHarbor(), preregistration=None, settings=alone)
+
+
+# -- record-engine-bare, the record-only arm --------------------------------------------------
+
+
+def test_the_bare_arm_is_the_raw_arm_but_for_its_prompt() -> None:
+    bare, raw = arm_config(BARE), arm_config(RAW)  # type: ignore[arg-type]
+    assert BARE in RECORD_ARMS and BARE in ENGINE_ARMS and BARE in NO_VIEWS_ARMS
+    assert bare.model_dump(exclude={"arm"}) == raw.model_dump(exclude={"arm"})
+    assert prefix(BARE, 2) != prefix(RAW, 2)  # type: ignore[arg-type]
+
+
+def test_the_bare_prompt_says_what_the_record_is_and_gives_no_ready_query() -> None:
+    text = record_text(BARE)  # type: ignore[arg-type]
+    assert text == "\n\n".join(
+        [
+            RECORD_INTRO,
+            ENGINE_ACCESS,
+            BARE_STEPS,
+            CLAIMS,
+            f"{RAW_TABLE_GUIDE}\n{ENGINE_DESCRIPTIONS}",
+        ]
+    )
+    assert prefix(BARE, 3) == "\n\n".join([note(3), text])  # type: ignore[arg-type]
+    assert "question" not in text.lower() and QUESTIONS_HEADER not in text
+    assert not any(name in text for name in VIEW_NAMES)
+    # The query command appears twice: how to call it, and how to read the descriptions.
+    assert text.count(QUERY_COMMAND) == 2
+    for question in (*QUESTIONS, *RAW_QUESTIONS):
+        assert not any(sql in text for sql in question.queries)
+
+
+def test_the_bare_steps_are_the_record_steps_without_their_pointers_to_questions() -> None:
+    restored = BARE_STEPS
+    for old, new in BARE_STEP_EDITS:
+        assert RECORD_STEPS.count(old) == 1 and BARE_STEPS.count(new) == 1
+        restored = restored.replace(new, old)
+    assert restored == RECORD_STEPS
+    assert BARE_STEPS.splitlines()[0] == "Work in this order:"
+    assert [line[:2] for line in BARE_STEPS.splitlines()[1:]] == ["1.", "2.", "3.", "4."]
+    with pytest.raises(PromptError, match="no longer holds"):
+        bare_steps(RECORD_STEPS.replace("(question 2)", "(question two)"))
+    with pytest.raises(PromptError, match="points to a question"):
+        bare_steps(RECORD_STEPS + " See question 5.")
+
+
+def test_what_the_bare_prompt_names_is_in_a_store_without_views(raw_chain: Path) -> None:
+    described = ENGINE_DESCRIPTIONS.split('"')[1]
+    outcome = run_query(raw_chain, described, **FAST)
+    assert outcome.error is None and outcome.rows
+    tables = run_query(
+        raw_chain, "SELECT table_name, comment FROM duckdb_tables() WHERE NOT internal", **FAST
+    )
+    assert tables.error is None and len(tables.rows) == len(relations(views=False))
+    assert run_query(
+        raw_chain, "SELECT count(*) AS n FROM duckdb_views() WHERE NOT internal", **FAST
+    ).rows == ['{"n":0}']
+
+
+def test_a_bare_chain_runs_to_its_budget(tmp_path: Path) -> None:
+    corpus = make_corpus(tmp_path)
+    found = make_settings(corpus, (BARE,))
+    assert found.arm_derived == {BARE: NO_VIEWS_DERIVED}
+    assert found.query is not None and found.query.arm == BARE
+    harbor = FakeHarbor()
+    runner = make_runner(corpus, tmp_path, harbor, settings=found)
+    run_until_done(runner)
+    attempts = chains.read_attempts(chain_of(runner, BARE))
+    assert [(a.attempt_idx, a.outcome) for a in attempts] == [(1, "failed"), (2, "failed")]
+    assert [(a.queries, a.query_tool_ready, a.prompt_delivered) for a in attempts] == [
+        (0, True, True),
+        (0, True, True),
+    ]
+    assert [(i.attempt_idx, i.ok) for i in chains.read_ingests(chain_of(runner, BARE))] == [
+        (1, True)
+    ]
+    store = chains.store_dir(chain_of(runner, BARE))
+    assert chains.store_trials(store) == (TRIAL_ID, attempts[0].trial_id)
+    assert views_in(store) == set()
+    note_of = {name: c["agents"][0]["kwargs"]["repair_note"] for name, c in harbor.launched}
+    assert note_of[f"t-exp2-hello-world__K3GBok3-{BARE}-a2"] == prefix(BARE, 2)  # type: ignore[arg-type]

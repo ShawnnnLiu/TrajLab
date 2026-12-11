@@ -31,6 +31,11 @@ run.
   answered from them (`RAW_QUESTIONS`). Everything else, questions 1 and 5 included, is
   record-engine's, byte for byte.
 
+- `record-engine-bare`, the record-only arm (ADR-0027, amendment of 2026-12-11), gets
+  record-engine-raw's text without the questions and their ready queries: what the record holds,
+  how to query it, the steps with their pointers to the questions taken out (`BARE_STEPS`), the
+  claims, and the guide to the base tables with the pointer to their descriptions.
+
 The prefix depends only on the arm and the number of prior attempts, so the preregistration fixes
 every prefix's hash; the instruction is the root failure's own (`trials.prompt` of attempt 0).
 """
@@ -148,6 +153,36 @@ for it that no attempt has tried, and move to another cause only when there is n
 attempts' versions (question 3): a result that matches a failed one fails again, so if yours \
 matches one in the part your diagnosis blames, change that part first. If you would have to \
 say a requirement is untested, test it instead."""
+# record-engine-bare (ADR-0027, amendment of 2026-12-11): the steps of an arm that is given no
+# questions. Each pair is a phrase of `RECORD_STEPS` that points to one and what replaces it;
+# the rest of the steps is `RECORD_STEPS`, byte for byte.
+BARE_STEP_EDITS: tuple[tuple[str, str], ...] = (
+    (
+        "Answer questions 1 to 4 below from the record, read the calls and files they point to, "
+        "and work out",
+        "Read from the record what each attempt did, how it ended, and what it wrote into its "
+        "files, and work out",
+    ),
+    (
+        "Whatever checks the failed attempts ran (question 2), they",
+        "Whatever checks the failed attempts ran, they",
+    ),
+    ("attempts' versions (question 3): a result", "attempts' versions: a result"),
+)
+
+
+def bare_steps(steps: str = RECORD_STEPS) -> str:
+    """`RECORD_STEPS` without its three pointers to the questions."""
+    for old, new in BARE_STEP_EDITS:
+        if steps.count(old) != 1:
+            raise PromptError(f"RECORD_STEPS no longer holds {old!r}")
+        steps = steps.replace(old, new)
+    if "question" in steps:
+        raise PromptError("RECORD_STEPS points to a question BARE_STEP_EDITS does not take out")
+    return steps
+
+
+BARE_STEPS = bare_steps()
 CLAIMS = (
     "Every attempt in the record FAILED, so treat what it concluded as a claim to check, not as "
     "a fact: a requirement it called impossible, a reading of the task it settled on, a check it "
@@ -386,12 +421,24 @@ def questions(arm: Exp2Arm) -> str:
 def record_text(arm: Exp2Arm) -> str:
     """A record arm's text after the note: the same for the arms but for `ENGINE_ACCESS` or
     `FILES_ACCESS`, the descriptions' pointer, and each question's answer; and for
-    `record-engine-raw`, the guide and questions 2 to 4 of a store without the derived views."""
+    `record-engine-raw`, the guide and questions 2 to 4 of a store without the derived views.
+    `record-engine-bare` gets that guide and no questions."""
     guide = TABLE_GUIDE
     if arm == "record-engine":
         access, descriptions = ENGINE_ACCESS, ENGINE_DESCRIPTIONS
     elif arm == "record-engine-raw":
         access, descriptions, guide = ENGINE_ACCESS, ENGINE_DESCRIPTIONS, RAW_TABLE_GUIDE
+    elif arm == "record-engine-bare":
+        # The record-only arm: no questions and no ready queries after the guide.
+        return "\n\n".join(
+            [
+                RECORD_INTRO,
+                ENGINE_ACCESS,
+                BARE_STEPS,
+                CLAIMS,
+                f"{RAW_TABLE_GUIDE}\n{ENGINE_DESCRIPTIONS}",
+            ]
+        )
     elif arm == "record-files":
         access, descriptions = FILES_ACCESS, FILES_DESCRIPTIONS
     else:
