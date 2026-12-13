@@ -1,0 +1,53 @@
+{
+  "run": "bare-driver-smoke",
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: smoke of 2026-12-12, the per-task driver on record-engine-bare (ADR-0027)",
+  "comparison": "each new arm against the recorded control, state, and record-engine chains of the same lanes and roots: solved-by-k and attempts to a first pass, censored at the lane's budget",
+  "smoke": true,
+  "max_running": 2,
+  "hold_below_gb": 20.0,
+  "agent": "claude-code 2.1.278",
+  "derived": {
+    "record-engine-bare": "none"
+  },
+  "prompt_prefix_sha256": {
+    "record-engine-bare": {
+      "1": "609d3d73b6475efba3beea9f949a29e86dc5697620d91afdd48cf3d01f78fe2c",
+      "2": "61b388a4065c65c2b5a413d61a305b7365c83c7da1d544a2fc635a5a526b1f10"
+    }
+  },
+  "tasks": [
+    {
+      "task": "session-window-debug",
+      "images": {
+        "environment": "harborframework/terminal-bench:session-window-debug-environment-a05048a37a8c0198@sha256:b5fb99c6a88ba1274fea1abeb3209f23869e5d8a483d50f8f3d925bdbdbe5f8f",
+        "verifier": "harborframework/terminal-bench:session-window-debug-verifier-5f15b536bd15c598@sha256:8ee1a52619501d6b7e40dfc56f0307d6f476afce4b6d45fd980c5dd6f5a7c592"
+      },
+      "root_content_key": "sha256:0ddec906b49e83414f3c0e5319f1ef55da6756e1c0ee20355af34fe5c41a0dba",
+      "chains": [
+        {
+          "lane": "roots7-sw",
+          "root": "session-window-debug__j4cBxiA",
+          "budget": 2
+        },
+        {
+          "lane": "roots7-sw",
+          "root": "session-window-debug__84Hnz27",
+          "budget": 2
+        },
+        {
+          "lane": "roots7-sw",
+          "root": "session-window-debug__WK4kBtU",
+          "budget": 2
+        }
+      ]
+    }
+  ],
+  "frozen_at": "2026-12-12T23:41:30+00:00",
+  "commit": {
+    "sha": "01783281bacaabcbcc63ec89181e00bb75f58497",
+    "tracked_changes": 2
+  }
+}

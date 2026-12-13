@@ -19,6 +19,10 @@ are created with the tables and versioned apart from them (`StoreMeta.derived`):
 swaps a store's views for this code's without touching a row (ADR-0018). Every relation and column
 of `record.duckdb` carries its description as a DuckDB comment (ADR-0024), put there when the file
 is created and again whenever its views are replaced.
+
+A store whose `StoreMeta.derived` is `NO_VIEWS_DERIVED` is created without the views (ADR-0027):
+the tables, their comments, and `store_meta`. It opens like any other, and no view is ever added
+to it.
 """
 
 import json
@@ -34,6 +38,7 @@ from pydantic import BaseModel, ValidationError
 from trajlab.contracts import (
     BLOBS_DIRNAME,
     HELDOUT_DB_FILENAME,
+    NO_VIEWS_DERIVED,
     RECORD_DB_FILENAME,
     SCHEMA_VERSION,
     StoreMeta,
@@ -254,17 +259,20 @@ def create_store(store_dir: Path, meta: StoreMeta) -> None:
 
     Raises `StoreError` if an existing store was built under a different schema version,
     exclusion list, text rule, or reconcile method: rows from both would not be comparable. One
-    whose derived views differ is refused too, with the command that replaces them.
+    whose derived views differ is refused too, with the command that replaces them; one built
+    without the views when `meta` has them, or with them when `meta` has none
+    (`NO_VIEWS_DERIVED`, ADR-0027), is refused and not converted.
     """
     if meta.schema_version != SCHEMA_VERSION:
         raise StoreError(f"this code writes schema {SCHEMA_VERSION}, not {meta.schema_version}")
     store_dir.mkdir(parents=True, exist_ok=True)
     blobs_dir(store_dir).mkdir(exist_ok=True)
+    views = meta.derived != NO_VIEWS_DERIVED
     for path, ddls, comments in (
         (
             record_path(store_dir),
-            [*RECORD_TABLES.values(), *(view.ddl() for view in VIEWS)],
-            comment_statements(),
+            [*RECORD_TABLES.values(), *(view.ddl() for view in VIEWS if views)],
+            comment_statements(views=views),
         ),
         (heldout_path(store_dir), list(HELDOUT_TABLES.values()), []),
     ):
@@ -279,11 +287,21 @@ def create_store(store_dir: Path, meta: StoreMeta) -> None:
             found = _existing_meta(con, path)
         if found != meta:
             if found.model_copy(update={"derived": meta.derived}) == meta:
+                if NO_VIEWS_DERIVED in (found.derived, meta.derived):
+                    raise StoreError(_views_mismatch(path, found.derived))
                 raise StoreError(
                     f"{path} has derived views {found.derived}, not {meta.derived}; "
                     f"run `trajlab store derive {store_dir}` to replace them"
                 )
             raise StoreError(f"{path} was built under {found}, not {meta}")
+
+
+def _views_mismatch(path: Path, found: str) -> str:
+    """Why a store built without the derived views is not used as one with them, or the
+    reverse: the views are part of what an agent of the store's arm is given (ADR-0027)."""
+    if found == NO_VIEWS_DERIVED:
+        return f"{path} was built without the derived views (ADR-0027); they are not added to it"
+    return f"{path} has derived views {found}; a store without them is built so, not converted"
 
 
 def _existing_meta(con: duckdb.DuckDBPyConnection, path: Path) -> StoreMeta:
@@ -304,7 +322,8 @@ def replace_views(store_dir: Path, meta: StoreMeta) -> str:
     touched, since every view is a function of them.
 
     Raises `StoreError` if a file is missing or was built under settings other than `meta`'s
-    (apart from the views): only those can be brought up to date. A store of another schema
+    (apart from the views): only those can be brought up to date. A store built without the
+    views (`NO_VIEWS_DERIVED`, ADR-0027) is refused: it is not given them. A store of another schema
     version is refused with `SchemaVersionError`: since version 3 the rows themselves carry
     values an older store lacks (ADR-0020), so it is built again, not upgraded. A store left
     between the two files' updates (record done, heldout not) is finished, and the heldout
@@ -342,6 +361,8 @@ def _replaceable(path: Path, meta: StoreMeta) -> str:
         found = _existing_meta(con, path)
     if found.model_copy(update={"derived": meta.derived}) != meta:
         raise StoreError(f"{path} was built under {found}, not {meta}")
+    if NO_VIEWS_DERIVED in (found.derived, meta.derived):
+        raise StoreError(_views_mismatch(path, found.derived))
     return found.derived
 
 
@@ -357,8 +378,8 @@ def _write_versions(con: duckdb.DuckDBPyConnection, meta: StoreMeta) -> None:
 
 def connect(path: Path, *, read_only: bool) -> duckdb.DuckDBPyConnection:
     """Open one of a store's database files; it must exist and carry this SCHEMA_VERSION and
-    this code's derived views, so no reader sees rows computed by other rules than the ones it
-    describes.
+    this code's derived views, or none at all (`NO_VIEWS_DERIVED`, ADR-0027), so no reader sees
+    rows computed by other rules than the ones it describes.
 
     The session's time zone is UTC, so TIMESTAMPTZ values read back (and print) in UTC whatever
     the host's zone is. DuckDB needs `pytz` to return them to Python.
@@ -427,7 +448,7 @@ def _read_checked(con: duckdb.DuckDBPyConnection, path: Path) -> StoreMeta:
         meta = read_meta(con)
     except SchemaVersionError as error:
         raise SchemaVersionError(error.version, path) from None
-    if meta.derived != derived_id():
+    if meta.derived not in (derived_id(), NO_VIEWS_DERIVED):
         raise StoreError(
             f"{path} has derived views {meta.derived}, not {derived_id()}; "
             f"run `trajlab store derive {path.parent}` to replace them"

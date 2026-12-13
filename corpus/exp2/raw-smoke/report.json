@@ -1,0 +1,111 @@
+{
+ "budget": 3,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "session-window-debug",
+   "arm": "record-engine-raw",
+   "chains": 1,
+   "first_pass": [],
+   "censored_at": [
+    3
+   ],
+   "attempts_run": 3,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 1
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 1
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 1
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__84Hnz27",
+   "arm": "record-engine-raw",
+   "counted": 3,
+   "first_pass": null,
+   "budget": 3,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__84Hnz27-record-engine-raw-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.8,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2215,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-sw-session-window-debug__84Hnz27-record-engine-raw-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2055,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-sw-session-window-debug__84Hnz27-record-engine-raw-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.217,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 1
+    }
+   ]
+  }
+ ]
+}

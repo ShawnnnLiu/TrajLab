@@ -1,0 +1,22 @@
+{
+  "budget": 2,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: smoke of 2026-12-12, the per-task driver on record-engine-bare (ADR-0027)",
+  "lanes": [
+    {
+      "run": "roots7-sw",
+      "store": "corpus/stores/session-window-debug-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v6",
+      "budget": 2,
+      "task": "session-window-debug",
+      "config": "configs/harbor/tb40-passk-fresh-v6.json",
+      "trials": [
+        "session-window-debug__j4cBxiA",
+        "session-window-debug__84Hnz27",
+        "session-window-debug__WK4kBtU"
+      ]
+    }
+  ]
+}

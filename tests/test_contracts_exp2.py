@@ -119,7 +119,7 @@ def test_attempt_result_refusals() -> None:
         attempt(1, outcome="failed", failure_kind=None)
     with pytest.raises(ValidationError, match="bundle"):
         attempt(1, arm="control", bundle="/srv/b")
-    with pytest.raises(ValidationError, match="record-engine only"):
+    with pytest.raises(ValidationError, match="engine arms only"):
         attempt(1, arm="control", queries=3)
 
 

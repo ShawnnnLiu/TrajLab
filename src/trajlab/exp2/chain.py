@@ -12,7 +12,8 @@ failure. Attempt 0's rows are copied from the corpus store (`seed_store`), not r
 the rows the corpus store's build made, and copying needs no images. Each failed retry is then
 built in (`ingest`: postprocess, reconcile, derive, and for record-files a fresh export,
 verified), with `attempt_idx` and `parent_trial_id` set. The derived views cover every row at
-once (ADR-0018 item 1), so ingest appends rows and nothing is recomputed.
+once (ADR-0018 item 1), so ingest appends rows and nothing is recomputed. The store of a
+`record-engine-raw` chain is created without the views and never given them (ADR-0027).
 """
 
 import json
@@ -160,9 +161,13 @@ def _link_or_copy(source: Path, target: Path) -> None:
     os.replace(tmp, target)
 
 
-def seed_store(corpus_store: Path, chain_store: Path, root_trial_id: UUID) -> None:
+def seed_store(
+    corpus_store: Path, chain_store: Path, root_trial_id: UUID, *, views: bool = True
+) -> None:
     """Create the chain's store holding its root failure's rows, copied from the corpus store:
     the trial's rows of every record table, its `chains` row, and the blobs its deltas name.
+    With `views` false the chain's store is created without the derived views (ADR-0027): the
+    corpus store still has this code's, and the two differ in nothing else.
 
     Safe to run again: a store that already holds the trial is left as it is. The record
     transaction is the commit point, as in `trajlab.store.build`, so a seed stopped midway is
@@ -188,7 +193,7 @@ def seed_store(corpus_store: Path, chain_store: Path, root_trial_id: UUID) -> No
         raise ChainError(f"{corpus_store} has no trial {root_trial_id}")
     if found != (0,):
         raise ChainError(f"trial {root_trial_id} is attempt {found[0]} in {corpus_store}, not 0")
-    create_store(chain_store, meta)
+    create_store(chain_store, store_meta(views=views))
     if _has_trial(chain_store, root_trial_id):
         return
     blobs_dir(chain_store).mkdir(parents=True, exist_ok=True)
@@ -271,6 +276,7 @@ def ingest(
     work_dir: Path,
     bundle_out: Path | None,
     open_images: OpenImages = docker_images,
+    views: bool = True,
 ) -> IngestResult:
     """Build one failed attempt into its chain's store and, for record-files, export the bundle
     the next attempt sees (technical spec §5.2). Never raises for the attempt's own problems:
@@ -280,7 +286,8 @@ def ingest(
     The store must hold exactly attempts 0 to `attempt_idx` - 1, the last `parent_trial_id`
     (or, after an ingest stopped once its build was done, this attempt too, which the build
     then skips). A bundle left by an earlier, stopped ingest is replaced, since it was never
-    verified against the rows now there.
+    verified against the rows now there. `views` is the chain store's: false for a store built
+    without the derived views (ADR-0027), which the build then leaves without them.
     """
     started_at = datetime.now(UTC)
     clock = time.monotonic()
@@ -311,6 +318,7 @@ def ingest(
                     work_dir=scratch,
                     attempt_idx=attempt_idx,
                     parent_trial_id=parent_trial_id,
+                    views=views,
                 )
         finally:
             shutil.rmtree(scratch, ignore_errors=True)
