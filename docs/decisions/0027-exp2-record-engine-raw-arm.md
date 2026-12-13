@@ -167,5 +167,6 @@ Adds a second legal value of `StoreMeta.derived` to ADR-0018 item 4.
   - The task was accepted: no failed ingest, every prompt delivered, the query tool ready six times, `api_key_sources` `["none"]`, nothing not counted.
   - `failures.jsonl` has eight lines: three roots and five failed attempts.
   - 27 queries, 4 of them failed; $1.11 in the trials' reported cost and 9.0 attempt-minutes.
-- **Not run: the clean step.** `clean --dry-run` on the smoke names eleven images, the eight checkpoint images of this run's attempts, the pre-installed image, the environment image, and the verifier image, and none of the images of the earlier smokes or of other tasks.
-  Removing them was not done in this session, so `docker rmi` by these names and the `fstrim` after it are first exercised by the run's first task.
+- **The clean step.** `clean --dry-run` on the smoke names eleven images, the eight checkpoint images of this run's attempts, the pre-installed image, the environment image, and the verifier image, and none of the images of the earlier smokes or of other tasks.
+  `clean --out corpus/exp2/bare-driver-smoke --tasks session-window-debug`, run later on 2026-12-12, removed all eleven (`not_removed` empty, no dangling image left) and ran the `fstrim`; the five checkpoint images of the earlier smokes and the layout-config-recreation images were still there afterwards.
+  It was run by hand after the smoke, not by `run`, which was started with `--no-clean`: the run's first task is the first time `run` calls it.
