@@ -120,3 +120,52 @@ Adds a second legal value of `StoreMeta.derived` to ADR-0018 item 4.
     Each attempt went on to read the steps, the hunks, and the final messages by other queries.
   - 1.5, 1.7, and 1.5 minutes and $0.62 in the trials' reported cost.
   - As above, it shows the arm runs end to end and says nothing about its repair rate.
+
+## Amendment (2026-12-12): the run, one task at a time
+
+### Context
+
+- The plan note of 2026-12-10 asks that a new arm's chains run task by task: one task's images, its chains, its report, a summary of where each attempt failed, then its images removed.
+- The `state` arm's run (`scripts/2026-12-03_exp2_state_run.sh`) did this in batches, and its clean step left each task's verifier image and untagged checkpoint images behind: 90 GB after 23 tasks, removed by hand on 2026-12-10.
+- The owner decided on 2026-12-11: `record-engine-bare` on all 23 tasks, `record-engine` not run again beside it, and no copy of each task's results off the machine.
+
+### Decision
+
+11. **One script runs the arm, a task at a time**: `scripts/2026-12-12_exp2_task_run.py` (`plan`, `run`, `failures`, `clean`).
+    The chains are still `scripts/2026-11-10_exp2_passk_chains.py`'s: the new script writes its plans and calls its `check`, `run`, and `report` on one task's plan.
+    Every lane keeps its source run's name, store, job, config, and budget, and the jobs dir is `<run dir>-jobs`.
+12. **The protocol is frozen in `<run dir>/protocol.json`** before the first task: the arms, the sha256 of every prompt prefix (arm, k), every chain and its budget, the task order, each task's environment and verifier image and the content key its roots recorded, the comparison, attempts at a time, the disk hold, and the commit.
+    `plan` refuses to write a protocol that differs from the file on disk, and `run` refuses to start when the code no longer renders the frozen prefixes.
+    The order is the plan note's: the 17 tasks `record-engine` passed at least once, cheapest first, then the 6 it never passed.
+13. **A task is accepted** when every chain has passed or used its budget, no ingest failed, every prompt was delivered, the query tool was ready for every counted attempt, `api_key_sources` is `["none"]`, and every attempt's task image has the content key of its roots'.
+    Before its first attempt the task's environment image is pulled and its content key compared with the roots'; a task whose image differs, or whose `check` reports a leak, is skipped.
+    A task that is not accepted keeps its images, and the run goes on to the next task, unless the reason is one every task would share (a prompt not delivered, the query tool not ready, an API key in use): then it stops.
+14. **`failures.jsonl`**, one line per failed attempt and each chain's root: its identity; `failure_kind`; `score`, `outcome`, and `repeat` by the rules of `scripts/2026-11-28_exp2_paper_data.py`; `checks_failed`; and `first_error_step`, `last_mutating_step`, and `unverified_completion` from `trial_summary`.
+    A chain store without views is not given them and not copied: it is attached read-only to an in-memory database, and the six views are made there as temporary ones.
+    The plan note asks for a scratch copy; this reaches the same rows without writing 13 GB for music-harmony's store.
+    Those three fields are null for an attempt that is not in its chain's store: the last attempt of a chain that never passed.
+15. **Clean removes images only, each by name**: the checkpoint images of the task's attempts, the pre-installed and task images its attempts record, and the task's verifier image; then `fstrim` hands the space back to the host.
+    Trial dirs, chain stores, and root stores stay on the run Mac, and nothing is copied off it (the plan note's step 7 is not done).
+
+### Consequences
+
+- `failures.jsonl` holds verifier results, so it stays out of every store, mount, and prompt; it is committed with the run's plans and reports.
+- The chain stores stay on one disk with no second copy, and once a task's checkpoint images are removed they cannot be rebuilt.
+  Losing them would lose what each agent could query, not the results: `report` and the paper data script read the trial dirs and `attempts.jsonl`.
+- A task that is not accepted holds its images until someone reads it, so several such tasks in a row can fill the disk; the chain script's hold (20 GB) then pauses launches rather than failing them.
+- The script is a dated one, and so is the chain script it drives: promoting both to `trajlab exp2` commands is owed if the arm after this one runs the same way.
+
+### Validation (2026-12-12)
+
+- `uv run pytest -q`: 1465 passed, 2 skipped; `ruff format --check` and `ruff check` clean.
+- `plan` on the twelve source plans (to a scratch dir): 23 tasks, 31 lanes, 69 chains; every task's roots name one task version with an environment and a verifier image, and one recorded content key.
+  A second `plan` with `--max-running 3` on the same dir was refused as differing from the frozen protocol.
+- `failure_rows` on the two smoke chains of 2026-12-11 (`corpus/exp2/raw-smoke`, `corpus/exp2/bare-smoke`): four lines each, the root and three failed attempts; the three `trial_summary` fields are set for the root and attempts 1 and 2 and null for attempt 3, which is in no store; both stores still have no view.
+- Smoke run of the script, 18:41 to 18:46 EST: `plan --out corpus/exp2/bare-driver-smoke --tasks session-window-debug --budget 2`, a watcher on `corpus/exp2/bare-driver-smoke-jobs`, then `run --no-clean` with `ANTHROPIC_API_KEY` unset.
+  - Both images were pulled (present already) and the environment image's content key equalled the roots'; `check` found no leak.
+  - Three chains (the task's three roots), six counted attempts, two at a time: two chains used their budget of 2, and the chain of root `session-window-debug__WK4kBtU` passed at retry 2.
+  - The task was accepted: no failed ingest, every prompt delivered, the query tool ready six times, `api_key_sources` `["none"]`, nothing not counted.
+  - `failures.jsonl` has eight lines: three roots and five failed attempts.
+  - 27 queries, 4 of them failed; $1.11 in the trials' reported cost and 9.0 attempt-minutes.
+- **Not run: the clean step.** `clean --dry-run` on the smoke names eleven images, the eight checkpoint images of this run's attempts, the pre-installed image, the environment image, and the verifier image, and none of the images of the earlier smokes or of other tasks.
+  Removing them was not done in this session, so `docker rmi` by these names and the `fstrim` after it are first exercised by the run's first task.

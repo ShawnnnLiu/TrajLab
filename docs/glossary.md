@@ -117,6 +117,9 @@ One trial is one task executed by one attempt.
 - **record-only arm** - the owner's name for `record-engine-bare` (ADR-0027, amendment of 2026-12-11): a store without views, and a prompt that says what the record is, how to query it, and what its tables hold, with no questions and no ready queries.
 - **store without views** - a store whose `store_meta.derived` is `none` (ADR-0027): the record tables, their comments, and `store_meta`, and none of the derived views.
   The chain stores of `record-engine-raw` and `record-engine-bare` are built so; a store is never converted to or from one with the views.
+- **frozen protocol** - `protocol.json` of an Exp 2 run made one task at a time (ADR-0027, amendment of 2026-12-12): the arms, every prompt prefix's sha256, the chains and budgets, the task order, each task's images, and the comparison, written before the first task and not changed after it.
+- **failure summary** - `failures.jsonl` of such a run: one line per failed attempt and each chain's root, with how it ended (failure kind, score, the checks that failed, whether the outcome repeats an earlier one) and where (`first_error_step`, `last_mutating_step`, `unverified_completion`).
+  It holds verifier results and never enters a store, a mount, or a prompt.
 - **held-out tables** - `checks`, `faults`, `blame`, and `chains` in `heldout.duckdb`; never opened by an agent connection or exported to an agent.
 - **step row** - one row of `steps`: a tool call, an ATIF step without tool calls, a compaction step, or a stop record (ADR-0014, item 4).
   Not the same as an ATIF step: a step with k tool calls gives k step rows.
