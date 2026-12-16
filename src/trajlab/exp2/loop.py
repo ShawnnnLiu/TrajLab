@@ -460,7 +460,7 @@ class Exp2Runner:
         for attempt in counted:
             assert attempt.trial_name is not None
             dirs.append(self.jobs_dir / attempt.job_name / attempt.trial_name)
-        return notes.listed([notes.closing_message(trial_dir) for trial_dir in dirs])
+        return notes.listed([notes.attempt_message(trial_dir) for trial_dir in dirs])
 
     def _prompt(self, chain: Chain, k: int) -> tuple[str, str, notes.Notes | None]:
         """The agent's note (everything before the task instruction), the whole rendered

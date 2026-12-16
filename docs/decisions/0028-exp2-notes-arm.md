@@ -14,7 +14,7 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
   - the protocol steps are the record-only arm's (`BARE_STEPS`), edited where they name the record;
   - the list is cumulative (attempts 0 to k-1), and the arm's id is `notes`.
 - The owner also decided that day that step 4 keeps its comparison, reworded to point at the closing messages, in place of `control`'s step 4, which has none.
-- Measured on the recorded runs with `scripts/2026-12-15_exp2_closing_messages.py`, reading only (run from `~/trajlab` on 2026-12-15):
+- Measured on the recorded runs with `scripts/2026-12-15_exp2_closing_messages.py`, reading only (run from `~/trajlab` on 2026-12-15; one measurement, over three runs that were finished before it):
 
   | Run | Chains | Roots | Counted attempts | End with a closing message | Message chars: median, p90, max | List chars for a chain's last attempt: median, p90, max |
   |---|---|---|---|---|---|---|
@@ -42,7 +42,7 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
 2. **A closing message** is the last step of a trial's `agent/trajectory.json` when that step's source is the agent, its message is text that is not empty once stripped, and it has no tool calls.
    The message is taken as the trajectory holds it, with leading and trailing whitespace removed and nothing else changed.
    It is read from the trial dir through `trajlab.atif.load`: the root failure's from the corpus job, each retry's from the run's jobs dir.
-   No store is read, so the arm needs no checkpoint of any attempt.
+   The list reads no store, so it needs no checkpoint of any attempt; the task instruction is still the root's `trials.prompt` from the corpus store, as for every arm.
 3. **The list** given to attempt k holds one entry for each of attempts 0 to k-1, in order, apart by blank lines:
 
    ```
@@ -52,6 +52,8 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
    ```
 
    An attempt without a closing message (item 2) gets the entry's two tags around one fixed sentence: `(This attempt stopped without a closing message.)`.
+   So does an attempt whose agent was cut off by its timeout (`failure_kind` `timeout`), whatever its last step is: a text step it was cut off after is what it was saying, not what it said last.
+   An attempt whose trajectory cannot be read (missing, or not valid ATIF) is not one without a closing message: what it said last is not known, and the chain stops until the trajectory is there.
    A closing message that holds `<attempt_` or `</attempt_` stops the chain, as a prompt that leaks does.
 4. **The prompt** is, in order and apart by blank lines: the note (`NOTE`, as every arm), `NOTES_INTRO`, `NOTES_STEPS`, `NOTES_CLAIMS`, the list, and the task instruction.
    `prompt.prefix("notes", k)` is the first four, which depend on k alone; it is what `Exp2Settings.prefix_sha256` and `protocol.json` hash and what the loop checks against them.
@@ -84,7 +86,7 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
 
 7. **The whole prompt is checked at launch, as every arm's is**: its size against `MAX_PROMPT_BYTES` and its text against the root's needles (`leaks.leaks`), the list included.
    A prompt that is too long or leaks stops the chain; the list is never cut and an entry is never dropped or replaced to make it pass.
-   `trajlab exp2 chains check` and `prereg.prompt_leaks`, which run before a task, check the arm's prefixes and each root's own closing message, which is all of attempt 1's prompt; the later lists exist only once their attempts have run.
+   `trajlab exp2 chains check` and `prereg.prompt_leaks`, which run before a task, check the arm's prefixes and each root's own closing message, which is all of attempt 1's prompt, so the check's `max_prompt_bytes` is attempt 1's size for this arm and not the chain's largest; the later lists exist only once their attempts have run.
 8. **What an attempt records.** `AttemptLaunch` and `AttemptResult` get `notes_sha256` (of the list as given) and `notes_missing` (the attempts whose entry is the fixed sentence), both set exactly for this arm and absent from rows written before.
    The whole prompt is kept as it is for every arm (`_exp2-inputs/<job>/prompt.txt`, `prompt_sha256`, `prompt_delivered`).
    The report gives each attempt of the arm its `notes_missing`.
@@ -98,9 +100,12 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
 - **What the list is.** It is each attempt's own account, written before it knew it had failed: it can claim a check passed that did not, and it does not hold approaches the attempt tried and abandoned unless the message names them.
   That is the arm's point, and the paper must describe the list as the agents' closing messages, not as a list of what the attempts did.
 - **Later entries are written by agents that read earlier ones.** A retry's closing message is written under this arm's prompt, so the list of a long chain is not what the same attempts would have written under another arm; the measurements above are of messages written under other arms' prompts.
-- **It needs none of the capture.** The list is read from Harbor's own trajectory, so the arm is also the baseline of a retry harness with no checkpoints and no store.
+- **The list needs none of the capture.** It is read from Harbor's own trajectory, so the arm is also the baseline of a retry harness with no checkpoints.
+  The loop as built still takes each chain's task instruction and its roots from the corpus store, so a root needs its store to start a chain.
   Attempts are still captured as every trial is (watcher, write recorder, manifest), so a store can be built from them afterwards.
 - **Stopped chains.** A leak, a delimiter in a message, or a prompt over the limit stops a chain on text an earlier failed attempt wrote.
+  A trajectory that cannot be read stops it too: Harbor wrote none for 2 of the 748 counted attempts of `corpus/exp2/bare` (ADR-0027, amendment of 2026-12-14), each of which had said something last.
+  Such an attempt already keeps its task from being accepted (`prompt_delivered` is null); once its trajectory is written, the chain goes on with the message it holds, where a chain that had gone on with the fixed sentence could not be put right.
   None was seen in 2,188 recorded messages, and the longest recorded list is 35% of the limit.
   If one occurs, the chain stays stopped, the task is not accepted, and the owner decides; whatever is done is listed in the run's `repairs.json`.
 - **Preregistration.** The prefix hash fixes the instructions and not the list; the list of every attempt is fixed after the fact by `notes_sha256` and the kept prompt.
@@ -115,7 +120,7 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
   This arm does not ingest, so the race should not stop a chain, but two first attempts of a task still run on two builds of one recipe; this is an expectation, not something run.
 - **The run.** The owner decided on 2026-12-15 that the two run scripts are promoted first: the arm runs with `trajlab exp2 tasks plan | run | clean` (ADR-0027, amendment of 2026-12-15), and its `failures.jsonl` is written by the dated script's `failures` command afterwards.
 - **`failures.jsonl`.** The three `trial_summary` fields are null for every attempt of this arm, which has no chain store.
-- Tests: `tests/test_exp2_notes_arm.py` (the arm's config against control's, and its refusals; an attempt's record and rows written before the fields; the closing-message rule on the fixture and on trajectories that end on a tool call, on a user step, on an empty message, or cannot be read; the list's text, the fixed sentence, and the delimiter refusal; the prefix's parts; `NOTES_STEPS` restored to `BARE_STEPS` by undoing the three edits, and the refusals when the steps change; a `notes` chain run to its budget beside control in the loop, each attempt's list holding exactly the attempts before it; the list read from each attempt's own trajectory, with an attempt that left none; a leak and a delimiter in a closing message each stopping their chain alone; what the checks before a run read).
+- Tests: `tests/test_exp2_notes_arm.py` (the arm's config against control's, and its refusals; an attempt's record and rows written before the fields; the closing-message rule on the fixture and on trajectories that end on a tool call, on a user step, on an empty message, or cannot be read; an unreadable trajectory refused, and a timed-out attempt's last text not taken; the list's text, the fixed sentence, and the delimiter refusal; the prefix's parts; `NOTES_STEPS` restored to `BARE_STEPS` by undoing the three edits, and the refusals when the steps change; a `notes` chain run to its budget beside control in the loop, each attempt's list holding exactly the attempts before it; the list read from each attempt's own trajectory, with an attempt that left none; a leak and a delimiter in a closing message each stopping their chain alone; a missing trajectory stopping its chain until it is written; what the checks before a run read).
 
 ## Open before the protocol is frozen
 
@@ -139,6 +144,7 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
     No chain stopped, as expected of an arm that ingests nothing, and the clean step removed the untagged build by id.
   - The clean step, called by `tasks run` for the first time, removed 31 images: the 27 checkpoint images of the six trials, the pre-installed image, the environment and verifier images, and the untagged build; `not_removed` is empty, and the five checkpoint images of earlier smokes are still there.
   - It shows the arm runs end to end through the promoted commands; six attempts on one task say nothing about its repair rate.
+  - It ran before review added the two rules of item 3 for a timed-out attempt and an unreadable trajectory; none of its six attempts or three roots is either.
 
 ## Amendment (2026-12-15): `NOTES_INTRO` no longer says that no record is kept
 

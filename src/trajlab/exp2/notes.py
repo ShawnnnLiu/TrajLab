@@ -3,9 +3,11 @@ word, which the retry prompt holds after the arm's text and before the task.
 
 A closing message is the last step of a trial's `agent/trajectory.json` when that step is the
 agent's, its message is text that is not empty once stripped, and it has no tool calls: the last
-thing the attempt told the user. It is read from Harbor's own trajectory, so the arm needs no
-store and no checkpoint of any attempt. An attempt without one (it stopped on a tool call, or
-left no trajectory) gets a fixed sentence in its place.
+thing the attempt told the user. It is read from Harbor's own trajectory, so the list needs no
+store and no checkpoint of any attempt. An attempt without one gets a fixed sentence in its
+place: it stopped on a tool call, or its agent was cut off by the timeout, whose last text is
+whatever it was saying then. An attempt whose trajectory cannot be read is neither: what it said
+last is not known, and the list is refused until the trajectory is there.
 
 The list has one entry per attempt, 0 to k-1, in order and apart by blank lines:
 
@@ -24,6 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from trajlab.atif.load import TrajectoryLoadError, load_trial_trajectory
+from trajlab.capture.repair_launcher import classify_failure, load_result
 
 NO_CLOSING_MESSAGE = "(This attempt stopped without a closing message.)"
 TAG = "attempt_{}_closing_message"
@@ -44,17 +47,30 @@ class Notes:
 
 
 def closing_message(trial_dir: Path) -> str | None:
-    """The trial's closing message, stripped; None when its trajectory does not end with one."""
+    """The trial's closing message, stripped; None when its trajectory does not end with one.
+    Raises `NotesError` when the trajectory cannot be read."""
     try:
         trajectory = load_trial_trajectory(trial_dir)
-    except (TrajectoryLoadError, OSError):
-        return None
+    except (TrajectoryLoadError, OSError) as error:
+        raise NotesError(
+            f"{trial_dir.name}: its trajectory cannot be read ({type(error).__name__}), so what "
+            "it said last is not known"
+        ) from error
     if not trajectory.steps:
         return None
     last = trajectory.steps[-1]
     if last.source != "agent" or last.tool_calls or not isinstance(last.message, str):
         return None
     return last.message.strip() or None
+
+
+def attempt_message(trial_dir: Path) -> str | None:
+    """What the list holds for a trial: its closing message, or None for the fixed sentence.
+    A trial whose agent was cut off by its timeout has none, whatever its last step is."""
+    result = load_result(trial_dir)
+    if result is not None and classify_failure(result) == "timeout":
+        return None
+    return closing_message(trial_dir)
 
 
 def listed(messages: Sequence[str | None]) -> Notes:

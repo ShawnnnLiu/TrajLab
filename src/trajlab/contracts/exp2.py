@@ -230,6 +230,10 @@ class AttemptResult(_Model):
             raise ValueError("notes_sha256 is set exactly for notes")
         if self.notes_missing and self.arm != "notes":
             raise ValueError("notes_missing is recorded for notes only")
+        if list(self.notes_missing) != sorted(set(self.notes_missing)) or any(
+            i < 0 or i >= self.attempt_idx for i in self.notes_missing
+        ):
+            raise ValueError("notes_missing names attempts before this one, each once, in order")
         if self.arm not in ENGINE_ARMS and (
             self.queries is not None or self.query_tool_ready is not None
         ):

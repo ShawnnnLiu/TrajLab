@@ -189,7 +189,7 @@ def known_prompt(arm: Exp2Arm, k: int, instruction: str, root_dir: Path) -> str:
     when it launches the attempt."""
     before = prefix(arm, k)
     if arm == "notes" and k == 1:
-        before = notes.with_notes(before, notes.listed([notes.closing_message(root_dir)]))
+        before = notes.with_notes(before, notes.listed([notes.attempt_message(root_dir)]))
     return render(before, instruction)
 
 

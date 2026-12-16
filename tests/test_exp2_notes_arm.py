@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from tests.conftest import edit_trajectory
 from tests.test_contracts_exp2 import SHA, attempt
-from tests.test_exp2_chain import copy_trial
+from tests.test_exp2_chain import as_attempt, copy_trial
 from tests.test_exp2_lanes import ROOT_TRIAL, make_plan
 from tests.test_exp2_loop import (  # noqa: F401
     FakeHarbor,
@@ -94,6 +94,9 @@ def test_an_attempt_records_its_list_exactly_for_notes() -> None:
         attempt(1, arm="control", notes_sha256=SHA)
     with pytest.raises(ValidationError, match="notes_missing is recorded for notes only"):
         attempt(1, arm="control", notes_missing=(0,))
+    for wrong in ((2,), (1, 0), (0, 0), (-1,)):
+        with pytest.raises(ValidationError, match="notes_missing names attempts before this"):
+            attempt(2, arm="notes", notes_sha256=SHA, notes_missing=wrong, **plain)
     with pytest.raises(ValidationError, match="notes has no store"):
         attempt(1, arm="notes", notes_sha256=SHA, bundle=None, queries=None)
     # A row written before the fields is still a control attempt.
@@ -118,23 +121,55 @@ def test_a_closing_message_is_the_trajectorys_last_step_when_the_agent_speaks(
     assert notes.closing_message(trial) == "## Done\n\nTwo files changed."
     last(message="   \n")
     assert notes.closing_message(trial) is None
-    last(message=CLOSING, source="user")
+    last(message=CLOSING)
+    # A user step after it: the agent did not have the last word.
+    edit_trajectory(
+        trial,
+        lambda data: data["steps"].append(
+            {"step_id": len(data["steps"]) + 1, "source": "user", "message": "Go on."}
+        ),
+    )
     assert notes.closing_message(trial) is None
-    last(source="agent")
+    edit_trajectory(trial, lambda data: data["steps"].pop())
     assert notes.closing_message(trial) == CLOSING
     # It stopped on a tool call: an earlier message is not what it said last.
     edit_trajectory(trial, lambda data: data["steps"].pop())
     assert notes.closing_message(trial) is None
 
 
-def test_no_readable_trajectory_is_no_closing_message(tmp_path: Path) -> None:
+def test_a_trajectory_that_cannot_be_read_is_refused_not_taken_for_silence(
+    tmp_path: Path,
+) -> None:
     trial = copy_trial(tmp_path)
     path = trial / "agent" / "trajectory.json"
     path.write_text("{")
-    assert notes.closing_message(trial) is None
+    with pytest.raises(notes.NotesError, match="its trajectory cannot be read .TrajectoryLoad"):
+        notes.closing_message(trial)
     path.unlink()
-    assert notes.closing_message(trial) is None
-    assert notes.closing_message(tmp_path / "no-such-trial") is None
+    with pytest.raises(notes.NotesError, match="hello-world__K3GBok3: its trajectory cannot be"):
+        notes.attempt_message(trial)
+
+
+def timed_out(trial: Path) -> None:
+    """Make the trial one whose agent Harbor cut off at its timeout."""
+    path = trial / "result.json"
+    result = json.loads(path.read_text())
+    result["exception_info"] = {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "",
+        "exception_traceback": "",
+        "occurred_at": "2026-12-15T00:00:00Z",
+    }
+    path.write_text(json.dumps(result))
+
+
+def test_an_agent_cut_off_by_its_timeout_has_no_closing_message(tmp_path: Path) -> None:
+    trial = as_attempt(copy_trial(tmp_path))
+    assert notes.attempt_message(trial) == CLOSING
+    timed_out(trial)
+    # Its last step is still text, but it is what the agent was saying, not what it said last.
+    assert notes.closing_message(trial) == CLOSING
+    assert notes.attempt_message(trial) is None
 
 
 # -- the list ----------------------------------------------------------------------------------
@@ -334,6 +369,47 @@ def test_a_closing_message_holding_the_delimiter_stops_its_chain(
     reason = runner.status()["chains"][f"{ROOT_TRIAL}/notes"]["reason"]
     assert reason.startswith("attempt 1's closing message holds the list's delimiter")
     assert len(chains.read_attempts(chain_of(runner, "control"))) == 3
+
+
+def test_an_attempt_without_a_readable_trajectory_stops_its_chain_until_it_has_one(
+    corpus: dict[str, Path],  # noqa: F811
+    tmp_path: Path,
+) -> None:
+    harbor = FakeHarbor()
+    runner = notes_runner(corpus, tmp_path, harbor)
+    chain = chain_of(runner, "notes")
+    first = step_until_counted(runner, chain, 1)
+    path = first / "agent" / "trajectory.json"
+    kept = path.read_text()
+    path.unlink()  # as when Harbor finds two session directories and writes none
+    run_until_done(runner)
+    assert len(chains.read_attempts(chain)) == 1
+    reason = runner.status()["chains"][f"{ROOT_TRIAL}/notes"]["reason"]
+    assert reason.startswith(f"{ROOT_TRIAL}: its trajectory cannot be read (FileNotFoundError)")
+    assert len(chains.read_attempts(chain_of(runner, "control"))) == 3
+    # The trajectory written after the trial, a new loop takes the chain up with what it said.
+    path.write_text(kept)
+    again = notes_runner(corpus, tmp_path, harbor)
+    run_until_done(again)
+    rows = chains.read_attempts(chain)
+    assert [row.attempt_idx for row in rows] == [1, 2, 3]
+    assert [row.notes_missing for row in rows] == [(), (), ()]
+
+
+def test_a_timed_out_attempt_is_listed_as_one_without_a_closing_message(
+    corpus: dict[str, Path],  # noqa: F811
+    tmp_path: Path,
+) -> None:
+    harbor = FakeHarbor()
+    runner = notes_runner(corpus, tmp_path, harbor)
+    chain = chain_of(runner, "notes")
+    timed_out(step_until_counted(runner, chain, 1))
+    run_until_done(runner)
+    given = dict(harbor.launched)[f"t-exp2-{ROOT_TRIAL}-notes-a2"]
+    assert given["agents"][0]["kwargs"]["repair_note"].endswith(
+        f"{entry(0)}\n\n{entry(1, notes.NO_CLOSING_MESSAGE)}"
+    )
+    assert [row.notes_missing for row in chains.read_attempts(chain)] == [(), (1,), (1,)]
 
 
 # -- before the run ----------------------------------------------------------------------------
