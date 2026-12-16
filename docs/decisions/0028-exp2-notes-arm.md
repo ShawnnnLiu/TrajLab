@@ -166,10 +166,21 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
 
 - Every `notes` prefix hash changes, so the smoke's `protocol.json` (`corpus/exp2/notes-smoke`) is of the earlier text: `trajlab exp2 tasks` refuses that run dir with this code, and its six `prompt_sha256` are of prompts no later attempt gets.
   Nothing else in the prompt differs.
-- No attempt has run under this wording: the first is the next smoke or the run's first task.
+- The second smoke, below, is the first run under this wording.
 - The six other arms' prefix hashes are unchanged.
 
 ### Validation (2026-12-15)
 
-- `uv run pytest -q`: 1516 passed, 2 skipped; `ruff format --check` and `ruff check` clean.
+- `uv run pytest -q`: 1519 passed, 2 skipped, with the two rules review added to item 3; `ruff format --check` and `ruff check` clean.
 - The six other arms' 120 prefix hashes (k = 1 to 20) are equal before and after; the 20 of `notes` all differ from the smoke's.
+- Second smoke, by hand from `~/trajlab` at commit `629dfea`, 2026-12-15 23:43 to 23:51 EST, the same task, roots, budget, and commands as the first, on `corpus/exp2/notes-smoke2` with the label "none: second smoke of 2026-12-15, the notes arm under the amended intro (ADR-0028)":
+  - `trajlab exp2 chains check`: 6 prompts, at most 5,367 bytes, no leak; `trajlab exp2 tasks run`: exit 0.
+  - Three chains, six counted attempts, two at a time: every chain used its budget of 2 and none passed (5, 5, 6, 6, 6, and 6 of 7 checks passed).
+  - The task was accepted: every prompt delivered, `api_key_sources` `["none"]`, nothing not counted, the task image's content key the roots'.
+  - Each of the six prompts read back is the amended prefix, the list of attempts 0 to k-1 built again from the trajectories, and the task; `notes_sha256` and `prompt_sha256` match, and `notes_missing` is empty six times.
+    The prompts are 5,183 to 7,240 bytes; the nine closing messages are 1,605 to 2,156 characters.
+  - Five of the six attempts wrote `/logs/agent/diagnosis.md`, all three second attempts among them; the one that did not (a first attempt) said only that it had not, and no closing message names a missing record.
+    The first smoke had four of six, with the reason quoted above; six attempts each do not show that the wording made the difference.
+  - `trajlab validate` passes on the six trajectories; $1.05 in the trials' reported cost and 15.1 attempt-minutes.
+  - The build race happened again (two builds, `cache_hit` false twice) and stopped no chain; the clean step removed 29 images: the 25 checkpoint images of the six trials, the pre-installed image, the environment and verifier images, and the untagged build, with `not_removed` empty.
+  - It ran at `629dfea`, before review added the two rules of item 3; none of its six attempts or three roots is a timed-out one or one without a readable trajectory, and the prefix hashes at `d391b50` are the ones its protocol froze.
