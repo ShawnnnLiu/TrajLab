@@ -114,6 +114,10 @@ One trial is one task executed by one attempt.
   Always qualify it ("record of prior attempts", "record arm"); unqualified, "record" names a capture record (checkpoint record, call record, stop record, compaction record).
   In `record-engine-raw` and `record-engine-bare` (ADR-0027) it is the tables without the derived views, through the query tool.
 - **engine arm** - a record arm whose agent reaches the record of prior attempts through the query tool: `record-engine`, `record-engine-raw`, and `record-engine-bare` (`ENGINE_ARMS`).
+- **notes arm** - `notes` (ADR-0028): control's job with a prompt that holds the closing message of every earlier attempt of the chain, and no record, query tool, mount, or carried files.
+  It is neither a record arm nor an engine arm.
+- **closing message** - the last step of a trial's `agent/trajectory.json` when that step is the agent's, has text, and has no tool calls: the last thing the attempt told the user (ADR-0028).
+  The notes arm's list holds one per earlier attempt, word for word; it is the attempt's own account, not a record of what it did.
 - **record-only arm** - the owner's name for `record-engine-bare` (ADR-0027, amendment of 2026-12-11): a store without views, and a prompt that says what the record is, how to query it, and what its tables hold, with no questions and no ready queries.
 - **store without views** - a store whose `store_meta.derived` is `none` (ADR-0027): the record tables, their comments, and `store_meta`, and none of the derived views.
   The chain stores of `record-engine-raw` and `record-engine-bare` are built so; a store is never converted to or from one with the views.

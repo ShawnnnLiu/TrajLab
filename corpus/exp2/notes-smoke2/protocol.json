@@ -1,0 +1,51 @@
+{
+  "run": "notes-smoke2",
+  "arms": [
+    "notes"
+  ],
+  "label": "none: second smoke of 2026-12-15, the notes arm under the amended intro (ADR-0028)",
+  "comparison": "each new arm against the recorded control, state, and record-engine chains of the same lanes and roots: solved-by-k and attempts to a first pass, censored at the lane's budget",
+  "smoke": true,
+  "max_running": 2,
+  "hold_below_gb": 20.0,
+  "agent": "claude-code 2.1.278",
+  "derived": {},
+  "prompt_prefix_sha256": {
+    "notes": {
+      "1": "1899bf49e8eef0b87208c75eaf1635105f9f50cfd60968dcbef02a6912775922",
+      "2": "ca4167a15c1ece5164fda0de7bed04173df4e56bc67e7c88231a0074ea819000"
+    }
+  },
+  "tasks": [
+    {
+      "task": "session-window-debug",
+      "images": {
+        "environment": "harborframework/terminal-bench:session-window-debug-environment-a05048a37a8c0198@sha256:b5fb99c6a88ba1274fea1abeb3209f23869e5d8a483d50f8f3d925bdbdbe5f8f",
+        "verifier": "harborframework/terminal-bench:session-window-debug-verifier-5f15b536bd15c598@sha256:8ee1a52619501d6b7e40dfc56f0307d6f476afce4b6d45fd980c5dd6f5a7c592"
+      },
+      "root_content_key": "sha256:0ddec906b49e83414f3c0e5319f1ef55da6756e1c0ee20355af34fe5c41a0dba",
+      "chains": [
+        {
+          "lane": "roots7-sw",
+          "root": "session-window-debug__j4cBxiA",
+          "budget": 2
+        },
+        {
+          "lane": "roots7-sw",
+          "root": "session-window-debug__84Hnz27",
+          "budget": 2
+        },
+        {
+          "lane": "roots7-sw",
+          "root": "session-window-debug__WK4kBtU",
+          "budget": 2
+        }
+      ]
+    }
+  ],
+  "frozen_at": "2026-12-16T04:43:34+00:00",
+  "commit": {
+    "sha": "629dfea3fbd470450054568898bfadbb9c0aeccf",
+    "tracked_changes": 2
+  }
+}

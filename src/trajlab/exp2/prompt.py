@@ -36,6 +36,11 @@ run.
   how to query it, the steps with their pointers to the questions taken out (`BARE_STEPS`), the
   claims, and the guide to the base tables with the pointer to their descriptions.
 
+- `notes` (ADR-0028) gets no record: what is kept is each earlier attempt's closing message
+  (`NOTES_INTRO`), the record-only arm's steps with the record taken out of them
+  (`NOTES_STEPS`), and the claims (`NOTES_CLAIMS`). The closing messages themselves follow
+  the prefix (`trajlab.exp2.notes`): they depend on the chain, so they are no part of it.
+
 The prefix depends only on the arm and the number of prior attempts, so the preregistration fixes
 every prefix's hash; the instruction is the root failure's own (`trials.prompt` of attempt 0).
 """
@@ -188,6 +193,56 @@ CLAIMS = (
     "a fact: a requirement it called impossible, a reading of the task it settled on, a check it "
     "said passed."
 )
+
+# -- notes (ADR-0028) ----------------------------------------------------------------------------
+
+# What stands where the record arms have `RECORD_INTRO`, the access paragraph, and the guide.
+NOTES_INTRO = (
+    "You are in a fresh environment: none of the earlier work is in it. All that is kept of the "
+    "earlier attempts is each one's closing message: the last thing it told the user when it "
+    "stopped, word for word. The closing messages are below, after these instructions and before "
+    "the task, in order, and they are your best evidence of why the attempts failed."
+)
+# Each pair is a phrase of `BARE_STEPS` that names the record or what only a record holds, and
+# what replaces it; the rest of the steps is `BARE_STEPS`, byte for byte.
+NOTES_STEP_EDITS: tuple[tuple[str, str], ...] = (
+    (
+        "Diagnose from the record, before anything else. Read from the record what each attempt "
+        "did, how it ended, and what it wrote into its files, and work out",
+        "Diagnose from the closing messages, before anything else. Read in them what each "
+        "attempt says it did, how it ended, and what it says it did not do or did not check, "
+        "and work out",
+    ),
+    ("the evidence for it (the attempt and step_idx)", "the evidence for it (the attempt)"),
+    (
+        "compare your deliverables with the failed attempts' versions: a result",
+        "compare what you did with what the failed attempts say they did: a result",
+    ),
+)
+NOTES_CLAIMS_EDIT = ("Every attempt in the record FAILED", "Every attempt below FAILED")
+
+
+def notes_steps(steps: str = BARE_STEPS) -> str:
+    """`BARE_STEPS` without the record: its three phrases that need one, replaced."""
+    for old, new in NOTES_STEP_EDITS:
+        if steps.count(old) != 1:
+            raise PromptError(f"BARE_STEPS no longer holds {old!r}")
+        steps = steps.replace(old, new)
+    for word in ("record", "step_idx"):
+        if word in steps:
+            raise PromptError(f"BARE_STEPS names {word!r} where NOTES_STEP_EDITS does not reach")
+    return steps
+
+
+def notes_claims(claims: str = CLAIMS) -> str:
+    old, new = NOTES_CLAIMS_EDIT
+    if claims.count(old) != 1:
+        raise PromptError(f"CLAIMS no longer holds {old!r}")
+    return claims.replace(old, new)
+
+
+NOTES_STEPS = notes_steps()
+NOTES_CLAIMS = notes_claims()
 
 
 @dataclass(frozen=True)
@@ -466,6 +521,9 @@ def prefix(arm: Exp2Arm, k: int) -> str:
         return "\n\n".join([note(k), PROTOCOL_STEPS])
     if arm == "state":
         return "\n\n".join([note(k), STATE_INTRO, PROTOCOL_STEPS])
+    if arm == "notes":
+        # Everything but the closing messages, which the loop puts after it.
+        return "\n\n".join([note(k), NOTES_INTRO, NOTES_STEPS, NOTES_CLAIMS])
     return "\n\n".join([note(k), record_text(arm)])
 
 

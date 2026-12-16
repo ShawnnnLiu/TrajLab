@@ -25,6 +25,11 @@ attempt 1 from the root failure's rebuilt final state, attempt t from the last c
 attempt t-1, or from that attempt's own start image if it changed nothing. A chain whose start
 image is not in Docker stops. Nothing is ingested; with `prune_ingested`, a counted attempt's
 checkpoint images are removed but the last, and that one once the attempt after it is counted.
+
+A `notes` attempt (ADR-0028) is control's, with a longer prompt: after the arm's prefix it holds
+the closing message of every attempt before it (`trajlab.exp2.notes`), read from the root
+failure's trajectory and from each counted retry's. Nothing is ingested. The whole prompt, list
+included, is checked for size and leaks like any other; a chain whose prompt fails stops.
 """
 
 import json
@@ -72,7 +77,7 @@ from trajlab.contracts import (
     RootFailure,
 )
 from trajlab.exp2 import chain as chains
-from trajlab.exp2 import leaks, prompt
+from trajlab.exp2 import leaks, notes, prompt
 from trajlab.exp2 import state as states
 from trajlab.exp2.arms import (
     INPUTS_DIRNAME,
@@ -275,6 +280,8 @@ def attempt_result(
         store_trials=launch.store_trials,
         bundle=launch.bundle,
         start_image=launch.start_image,
+        notes_sha256=launch.notes_sha256,
+        notes_missing=launch.notes_missing,
         queries=queries,
         query_tool_ready=ready,
         preregistration=launch.preregistration,
@@ -442,21 +449,39 @@ class Exp2Runner:
             )
         return image
 
-    def _prompt(self, chain: Chain, k: int) -> tuple[str, str]:
-        """The prompt's prefix (the agent's note) and the whole rendered prompt, refused unless
+    def _notes(self, chain: Chain, k: int) -> notes.Notes:
+        """notes: the closing messages of attempts 0 to k-1, each from its own trajectory."""
+        counted = [a for a in chains.read_attempts(chain.dir) if a.counted]
+        if len(counted) != k - 1:
+            raise chains.ChainError(
+                f"attempt {k} follows {len(counted)} counted attempts, not {k - 1}"
+            )
+        dirs = [chain.root_dir]
+        for attempt in counted:
+            assert attempt.trial_name is not None
+            dirs.append(self.jobs_dir / attempt.job_name / attempt.trial_name)
+        return notes.listed([notes.attempt_message(trial_dir) for trial_dir in dirs])
+
+    def _prompt(self, chain: Chain, k: int) -> tuple[str, str, notes.Notes | None]:
+        """The agent's note (everything before the task instruction), the whole rendered
+        prompt, and for `notes` the list of closing messages the note ends with. Refused unless
         the prefix is the preregistered one and the prompt names no check and quotes no
         verifier text."""
         before = prompt.prefix(chain.arm.arm, k)
         key = f"{chain.arm.arm}/{k}"
         if prompt.sha256(before) != self.settings.prefix_sha256.get(key):
             raise chains.ChainError(f"the prompt prefix {key} is not the preregistered one")
+        listed = None
+        if chain.arm.carries_notes:
+            listed = self._notes(chain, k)
+            before = notes.with_notes(before, listed)
         full = prompt.render(before, chain.instruction)
         if len(full.encode("utf-8")) > MAX_PROMPT_BYTES:
             raise chains.ChainError(f"the prompt is over {MAX_PROMPT_BYTES} bytes")
         found = leaks.leaks(full, chain.instruction, self.needles_of(chain.root_dir))
         if found:
             raise chains.ChainError(f"the prompt leaks {'; '.join(found)}")
-        return before, full
+        return before, full, listed
 
     def launch(self, chain: Chain, state: ChainState) -> None:
         assert state.parent_trial_id is not None
@@ -471,7 +496,7 @@ class Exp2Runner:
         try:
             held, bundle = self._store_for(chain, state)
             start_image = self._start_image(chain, state)
-            note, text = self._prompt(chain, state.attempt_idx)
+            note, text, listed = self._prompt(chain, state.attempt_idx)
             config = job_config(
                 json.loads(Path(self.settings.corpus_config).read_text()),
                 task=chain.root.task,
@@ -502,6 +527,8 @@ class Exp2Runner:
             store_trials=held,
             bundle=None if bundle is None else str(bundle),
             start_image=start_image,
+            notes_sha256=None if listed is None else listed.sha256,
+            notes_missing=() if listed is None else listed.missing,
             preregistration=self.preregistration,
             started_at=datetime.now(UTC),
         )

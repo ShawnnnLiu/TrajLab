@@ -278,5 +278,8 @@ The run `corpus/exp2/bare` (started 2026-12-12 23:01 EST) left seven chains of i
   - `trajlab exp2 tasks plan --out <scratch>/bare --arm record-engine-bare --label "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)"`, with the run's `protocol.json` copied into the scratch dir first, accepted the frozen protocol as unchanged and wrote `plan.json` and the 23 task plans equal to the run's (25 of 25 files identical); with `--max-running 3` it was refused as differing from the frozen protocol.
   - `trajlab exp2 tasks clean --dry-run` equals the script's `clean --dry-run` for each of the 23 tasks (Docker 29.5.2; the tasks' images are already removed, so each names the same recorded images and none is removed).
   - `tasks.acceptance` on each task's stored report gives the problems its stored `tasks/<task>.json` has: none, for all 23.
-- Not run: `trajlab exp2 chains run` and `trajlab exp2 tasks run` against Docker.
-  Their loop is exercised only in the tests, on the fake `trajlab run`; the first real run of either is a smoke task before the next arm's run.
+- Not run before the merge: `trajlab exp2 chains run` and `trajlab exp2 tasks run` against Docker.
+  Their loop was exercised only in the tests, on the fake `trajlab run`.
+- First real run, 2026-12-15 23:08 to 23:16 EST, after the merge: the smoke of the `notes` arm (ADR-0028, Validation), `trajlab exp2 tasks plan` and `trajlab exp2 tasks run` on session-window-debug with a budget of 2.
+  `tasks run` pulled the two images, compared the content key, checked the prompts, ran three chains to six counted attempts through `lanes.run` in its own process, wrote both reports, accepted the task, and cleaned 31 images, with exit 0.
+  A stop (a signal or `<out>/stop`) was not exercised in it, and `trajlab exp2 chains run` was not run as a command of its own.

@@ -33,8 +33,16 @@ RECORD_MOUNT = "/logs/agent/record"
 # record-engine-bare the record-only arm: record-engine-raw without the questions and their
 #                    ready queries; the prompt says what the record is, how to query it, and
 #                    what its tables hold (ADR-0027, amendment of 2026-12-11)
+# notes         no record: the closing message of every earlier attempt, word for word, in the
+#               prompt, and nothing else of them (ADR-0028)
 Exp2Arm = Literal[
-    "control", "record-files", "record-engine", "state", "record-engine-raw", "record-engine-bare"
+    "control",
+    "record-files",
+    "record-engine",
+    "state",
+    "record-engine-raw",
+    "record-engine-bare",
+    "notes",
 ]
 # The preregistered design's arms (ADR-0016), and the default of `trajlab exp2 prereg`. `state`
 # is named when it is wanted: it needs the checkpoint images of each attempt's predecessor.
@@ -93,6 +101,11 @@ class ArmConfig(_Model):
         "for the arms of NO_VIEWS_ARMS, whose stores are the base tables alone (ADR-0027); it says "
         "nothing for an arm without a store.",
     )
+    carries_notes: bool = Field(
+        default=False,
+        description="The prompt holds the closing message of every earlier attempt, after the "
+        "arm's text and before the task (ADR-0028). True for `notes` alone.",
+    )
     query_cap: int | None = Field(default=None, ge=1, description="Rows an answer holds at most.")
     query_timeout_s: float | None = Field(default=None, gt=0)
     query_memory_limit: str | None = None
@@ -112,6 +125,8 @@ class ArmConfig(_Model):
             )
         if self.carries_state != (self.arm == "state"):
             raise ValueError(f"arm {self.arm}: only state carries the files forward")
+        if self.carries_notes != (self.arm == "notes"):
+            raise ValueError(f"arm {self.arm}: only notes carries the closing messages forward")
         required = (self.query_cap, self.query_timeout_s, self.query_memory_limit)
         if self.serves_queries and any(value is None for value in required):
             raise ValueError(f"arm {self.arm}: query settings exactly when it serves queries")
@@ -162,6 +177,16 @@ class AttemptResult(_Model):
         description="state: the image the attempt's container started from, by tag: the final "
         "checkpoint of the attempt before it, or the root failure's rebuilt final state.",
     )
+    notes_sha256: str | None = Field(
+        default=None,
+        pattern=SHA256,
+        description="notes: of the list of closing messages the prompt held, UTF-8 (ADR-0028).",
+    )
+    notes_missing: tuple[int, ...] = Field(
+        default=(),
+        description="notes: the earlier attempts that left no closing message, whose entry is "
+        "the fixed sentence.",
+    )
     queries: int | None = Field(
         default=None, ge=0, description="An engine arm: entries of the attempt's query log."
     )
@@ -201,6 +226,14 @@ class AttemptResult(_Model):
             )
         if (self.bundle is not None) != (self.arm == "record-files"):
             raise ValueError("bundle is set exactly for record-files")
+        if (self.notes_sha256 is not None) != (self.arm == "notes"):
+            raise ValueError("notes_sha256 is set exactly for notes")
+        if self.notes_missing and self.arm != "notes":
+            raise ValueError("notes_missing is recorded for notes only")
+        if list(self.notes_missing) != sorted(set(self.notes_missing)) or any(
+            i < 0 or i >= self.attempt_idx for i in self.notes_missing
+        ):
+            raise ValueError("notes_missing names attempts before this one, each once, in order")
         if self.arm not in ENGINE_ARMS and (
             self.queries is not None or self.query_tool_ready is not None
         ):
@@ -234,6 +267,8 @@ class AttemptLaunch(_Model):
     store_trials: tuple[UUID, ...] = ()
     bundle: str | None = None
     start_image: str | None = None
+    notes_sha256: str | None = Field(default=None, pattern=SHA256)
+    notes_missing: tuple[int, ...] = ()
     preregistration: str | None = None
     started_at: AwareDatetime
     pid: int | None = Field(default=None, description="Of its `trajlab run` process.")

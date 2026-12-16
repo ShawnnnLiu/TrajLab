@@ -16,6 +16,8 @@ differ only in that note's evidence sentence and in what the agent can reach:
                    the derived views (ADR-0027)
     record-engine-bare the same store and command as record-engine-raw; its prompt gives no
                    questions and no ready queries
+    notes          nothing but its prompt, which holds the closing message of every earlier
+                   attempt (ADR-0028); its job config is control's
 """
 
 import logging
@@ -63,6 +65,7 @@ def arm_config(
         mounts_bundle=arm == "record-files",
         serves_queries=engine,
         carries_state=arm == "state",
+        carries_notes=arm == "notes",
         views=arm not in NO_VIEWS_ARMS,
         query_cap=cap if engine else None,
         query_timeout_s=timeout_s if engine else None,
