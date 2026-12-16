@@ -79,6 +79,7 @@ from types import ModuleType
 from typing import Any
 
 import duckdb
+from harbor.models.trajectories import Trajectory
 
 from trajlab.capture.pins import CLAUDE_CODE_VERSION
 from trajlab.capture.preinstall import Docker
@@ -142,6 +143,7 @@ PROTOCOL_FILENAME = "protocol.json"
 FAILURES_FILENAME = "failures.jsonl"
 STOP_FILENAME = "stop"
 CHECKPOINT_REPOSITORY = "trajlab-checkpoint"
+TRAJECTORY_REPAIR_FILENAME = "trajlab-trajectory-repair.json"  # the repair script's note
 TRIM = ("colima", "ssh", "--", "sudo", "fstrim", "-a")
 TRIM_EVERY_S = 1800
 # Reasons a task is not accepted that every later task would share: the run stops on them.
@@ -413,6 +415,23 @@ def run_chains(args: argparse.Namespace, plan_path: Path, log: Path, stop: threa
         logger.warning("the chain script exited %d; see %s", child.returncode, log)
 
 
+def delivered_by_repair(trial_dir: Path, attempt: AttemptResult) -> bool:
+    """Was the prompt delivered, for an attempt whose row could not say (Harbor wrote no
+    trajectory) and whose trajectory `scripts/2026-12-14_exp2_bare_repair.py` wrote since? True
+    only if the repair's note is there and the first user message of the trajectory is the
+    attempt's prompt."""
+    path = trial_dir / "agent" / "trajectory.json"
+    if attempt.prompt_delivered is not None or not path.is_file():
+        return False
+    if not (trial_dir / "agent" / TRAJECTORY_REPAIR_FILENAME).is_file():
+        return False
+    for step in Trajectory.model_validate_json(path.read_text(encoding="utf-8")).steps:
+        if step.source == "user":
+            message = step.message if isinstance(step.message, str) else ""
+            return hashlib.sha256(message.encode()).hexdigest() == attempt.prompt_sha256
+    return False
+
+
 def acceptance(
     out: Path, task: str, report: dict[str, Any], arms: list[str], image_key: str | None
 ) -> list[str]:
@@ -421,23 +440,28 @@ def acceptance(
         name = f"{chain['run']}/{chain['root']}/{chain['arm']}"
         if not chain["finished"]:
             problems.append(f"{name}: chain not finished ({chain['counted']} counted attempts)")
-        if chain["ingests_failed"]:
-            problems.append(f"{name}: {len(chain['ingests_failed'])} failed ingest(s)")
         for attempt in chain["attempts"]:
-            if attempt["prompt_delivered"] is not True:
-                problems.append(f"{name} a{attempt['attempt']}: prompt not delivered")
             if attempt.get("api_key_sources") != ["none"]:
                 found = attempt.get("api_key_sources")
                 problems.append(f"{name} a{attempt['attempt']}: api_key_sources {found}")
     for lane, trial, arm in task_chains(out, task, arms):
+        # A failed ingest that a later one of the same attempt made good is not a problem
+        # (`scripts/2026-12-14_exp2_bare_repair.py`, or the chain script's own second try).
+        ingests = chains.read_ingests(chains.chain_dir(out, lane["run"], trial, arm))
+        good = {i.attempt_idx for i in ingests if i.ok}
+        failed = [i for i in ingests if not i.ok and i.attempt_idx not in good]
+        if failed:
+            problems.append(f"{lane['run']}/{trial}/{arm}: {len(failed)} failed ingest(s)")
         for attempt in attempts_of(out, lane, trial, arm):
             if not attempt.counted:
                 continue
             name = f"{lane['run']}/{trial}/{arm} a{attempt.attempt_idx}"
+            trial_dir = jobs_dir(out) / attempt.job_name / (attempt.trial_name or "")
+            if attempt.prompt_delivered is not True and not delivered_by_repair(trial_dir, attempt):
+                problems.append(f"{name}: prompt not delivered")
             if arm in ENGINE_ARMS and attempt.query_tool_ready is not True:
                 problems.append(f"{name}: query tool not ready")
-            record = jobs_dir(out) / attempt.job_name / (attempt.trial_name or "")
-            record = record / PREINSTALL_RECORD_FILENAME
+            record = trial_dir / PREINSTALL_RECORD_FILENAME
             if image_key is not None and record.is_file():
                 key = PreinstallRecord.model_validate_json(record.read_text()).task_content_key
                 if key != image_key:
@@ -592,7 +616,7 @@ def clean_task(
 ) -> dict[str, Any]:
     task = entry["task"]
     budgets = {(c["lane"], c["root"]): c["budget"] for c in entry["chains"]}
-    still, trials, images = [], [], []
+    still, trials, images, builds = [], [], [], []
     for lane, trial, arm in task_chains(out, task, arms):
         counted = [a for a in attempts_of(out, lane, trial, arm) if a.counted]
         done = any(a.outcome == "passed" for a in counted)
@@ -607,6 +631,7 @@ def clean_task(
             if record.is_file():
                 found = PreinstallRecord.model_validate_json(record.read_text())
                 images += [found.image, found.task_image]
+                builds.append(found.image_id)
     if still:
         return {"task": task, "removed": [], "open_chains": still}
     tags = docker_lines("images", CHECKPOINT_REPOSITORY, "--format", "{{.Tag}}")
@@ -615,7 +640,9 @@ def clean_task(
         for tag in tags
         if any(tag.startswith(f"{trial}.") for trial in trials)
     ]
-    wanted = list(dict.fromkeys([*checkpoints, *images, *entry["images"].values()]))
+    # Last, by id, the pre-installed builds the attempts made: when a task's first attempts each
+    # built the image at the same moment, the tag kept one build and the other is left untagged.
+    wanted = list(dict.fromkeys([*checkpoints, *images, *entry["images"].values(), *builds]))
     if dry_run:
         return {"task": task, "would_remove": wanted, "open_chains": []}
     removed, kept = [], []

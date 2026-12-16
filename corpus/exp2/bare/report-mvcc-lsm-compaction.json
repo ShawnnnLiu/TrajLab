@@ -1,0 +1,306 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "mvcc-lsm-compaction",
+   "arm": "record-engine-bare",
+   "chains": 3,
+   "first_pass": [
+    2,
+    2,
+    3
+   ],
+   "censored_at": [],
+   "attempts_run": 7,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "trend-mv-a",
+   "task": "mvcc-lsm-compaction",
+   "root": "mvcc-lsm-compaction__tBuSNjq",
+   "arm": "record-engine-bare",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1794,
+     "tool_calls": 9,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-record-engine-bare-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2012,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "trend-mv-b",
+   "task": "mvcc-lsm-compaction",
+   "root": "mvcc-lsm-compaction__tBuSNjq",
+   "arm": "record-engine-bare",
+   "counted": 3,
+   "first_pass": 3,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.164,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 2,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1767,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-record-engine-bare-a3",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 4.6,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2018,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "trend-mv-c",
+   "task": "mvcc-lsm-compaction",
+   "root": "mvcc-lsm-compaction__tBuSNjq",
+   "arm": "record-engine-bare",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1594,
+     "tool_calls": 10,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 2,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-record-engine-bare-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1731,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 1
+    }
+   ]
+  }
+ ]
+}

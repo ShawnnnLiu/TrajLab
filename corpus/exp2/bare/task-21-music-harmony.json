@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)",
+  "lanes": [
+    {
+      "run": "roots8-mh",
+      "store": "corpus/stores/music-harmony-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v7",
+      "budget": 20,
+      "task": "music-harmony",
+      "config": "configs/harbor/tb40-passk-fresh-v7.json",
+      "trials": [
+        "music-harmony__SizoS6i",
+        "music-harmony__oJi53ze",
+        "music-harmony__5gSg2ge"
+      ]
+    }
+  ]
+}

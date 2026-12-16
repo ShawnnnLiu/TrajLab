@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)",
+  "lanes": [
+    {
+      "run": "roots9-ks",
+      "store": "corpus/stores/ks-solver-cpp-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v9",
+      "budget": 20,
+      "task": "ks-solver-cpp",
+      "config": "configs/harbor/tb40-passk-fresh-v9.json",
+      "trials": [
+        "ks-solver-cpp__CPHZMDf",
+        "ks-solver-cpp__oqGHJ9g",
+        "ks-solver-cpp__ypCKqEA"
+      ]
+    }
+  ]
+}

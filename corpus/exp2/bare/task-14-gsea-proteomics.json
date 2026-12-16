@@ -1,0 +1,42 @@
+{
+  "budget": 20,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)",
+  "lanes": [
+    {
+      "run": "trend-gs-a",
+      "store": "corpus/stores/gsea-proteomics-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "gsea-proteomics",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "gsea-proteomics__mwYeuLZ"
+      ]
+    },
+    {
+      "run": "trend-gs-b",
+      "store": "corpus/stores/gsea-proteomics-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "gsea-proteomics",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "gsea-proteomics__mwYeuLZ"
+      ]
+    },
+    {
+      "run": "trend-gs-c",
+      "store": "corpus/stores/gsea-proteomics-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "gsea-proteomics",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "gsea-proteomics__mwYeuLZ"
+      ]
+    }
+  ]
+}

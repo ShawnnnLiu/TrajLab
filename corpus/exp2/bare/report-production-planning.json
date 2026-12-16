@@ -1,0 +1,289 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "production-planning",
+   "arm": "record-engine-bare",
+   "chains": 3,
+   "first_pass": [
+    1,
+    2,
+    3
+   ],
+   "censored_at": [],
+   "attempts_run": 6,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "trend-pp-a",
+   "task": "production-planning",
+   "root": "production-planning__ukYKBeW",
+   "arm": "record-engine-bare",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-pp-a-production-planning__ukYKBeW-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 25.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.2167,
+     "tool_calls": 43,
+     "cut_reads": 0,
+     "queries": 13,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "trend-pp-a-production-planning__ukYKBeW-record-engine-bare-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 13.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 20,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3026,
+     "tool_calls": 23,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "trend-pp-b",
+   "task": "production-planning",
+   "root": "production-planning__ukYKBeW",
+   "arm": "record-engine-bare",
+   "counted": 3,
+   "first_pass": 3,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [
+    "DockerImagesError: trajlab-checkpoint:production-planning__89kgXNU.0001 is not a commit over the start image trajlab-preinstalled:terminal-bench_production-planning-environment-9f109deeb56285c3_sha256_e208937f1b0afee41754-claude-code-2.1.278-83ace6359060da73: 12 layers, 10 of them the start image's 11; a commit adds at most one layer",
+    "DockerImagesError: trajlab-checkpoint:production-planning__89kgXNU.0001 is not a commit over the start image trajlab-preinstalled:terminal-bench_production-planning-environment-9f109deeb56285c3_sha256_e208937f1b0afee41754-claude-code-2.1.278-83ace6359060da73: 12 layers, 10 of them the start image's 11; a commit adds at most one layer"
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-pp-b-production-planning__ukYKBeW-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2028,
+     "tool_calls": 24,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "trend-pp-b-production-planning__ukYKBeW-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.0513,
+     "tool_calls": 39,
+     "cut_reads": 0,
+     "queries": 24,
+     "row_capped": 0,
+     "attempt_filters": 21
+    },
+    {
+     "attempt": 3,
+     "job": "trend-pp-b-production-planning__ukYKBeW-record-engine-bare-a3",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 20,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3133,
+     "tool_calls": 30,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 3
+    }
+   ]
+  },
+  {
+   "run": "trend-pp-c",
+   "task": "production-planning",
+   "root": "production-planning__ukYKBeW",
+   "arm": "record-engine-bare",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-pp-c-production-planning__ukYKBeW-record-engine-bare-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 20,
+     "checks_total": 20,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0647,
+     "tool_calls": 23,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 1
+    }
+   ]
+  }
+ ]
+}

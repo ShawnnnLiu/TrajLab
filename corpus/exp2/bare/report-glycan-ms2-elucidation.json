@@ -1,0 +1,1026 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "glycan-ms2-elucidation",
+   "arm": "record-engine-bare",
+   "chains": 3,
+   "first_pass": [
+    11,
+    13,
+    19
+   ],
+   "censored_at": [],
+   "attempts_run": 43,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots7-gm",
+   "task": "glycan-ms2-elucidation",
+   "root": "glycan-ms2-elucidation__JVwvGia",
+   "arm": "record-engine-bare",
+   "counted": 13,
+   "first_pass": 13,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4788,
+     "tool_calls": 11,
+     "cut_reads": 1,
+     "queries": 4,
+     "row_capped": 1,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8136,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4997,
+     "tool_calls": 10,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4287,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0092,
+     "tool_calls": 17,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6825,
+     "tool_calls": 14,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3845,
+     "tool_calls": 10,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6575,
+     "tool_calls": 19,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.541,
+     "tool_calls": 17,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7615,
+     "tool_calls": 20,
+     "cut_reads": 1,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6883,
+     "tool_calls": 15,
+     "cut_reads": 2,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.718,
+     "tool_calls": 18,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-record-engine-bare-a13",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6065,
+     "tool_calls": 21,
+     "cut_reads": 2,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "roots7-gm",
+   "task": "glycan-ms2-elucidation",
+   "root": "glycan-ms2-elucidation__XB4j2N9",
+   "arm": "record-engine-bare",
+   "counted": 19,
+   "first_pass": 19,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3523,
+     "tool_calls": 7,
+     "cut_reads": 1,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4787,
+     "tool_calls": 9,
+     "cut_reads": 1,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4466,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8696,
+     "tool_calls": 25,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2377,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6559,
+     "tool_calls": 17,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4711,
+     "tool_calls": 15,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3769,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5272,
+     "tool_calls": 18,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4619,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.195,
+     "tool_calls": 9,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8086,
+     "tool_calls": 17,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.559,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5974,
+     "tool_calls": 15,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5519,
+     "tool_calls": 14,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7263,
+     "tool_calls": 18,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 17,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5907,
+     "tool_calls": 17,
+     "cut_reads": 2,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 18,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9296,
+     "tool_calls": 28,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 1,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 19,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-record-engine-bare-a19",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5966,
+     "tool_calls": 18,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 1
+    }
+   ]
+  },
+  {
+   "run": "roots7-gm",
+   "task": "glycan-ms2-elucidation",
+   "root": "glycan-ms2-elucidation__QFgYyYb",
+   "arm": "record-engine-bare",
+   "counted": 11,
+   "first_pass": 11,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2265,
+     "tool_calls": 8,
+     "cut_reads": 1,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4545,
+     "tool_calls": 12,
+     "cut_reads": 1,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5677,
+     "tool_calls": 9,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3501,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.6,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5553,
+     "tool_calls": 15,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7109,
+     "tool_calls": 22,
+     "cut_reads": 2,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5853,
+     "tool_calls": 18,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6701,
+     "tool_calls": 18,
+     "cut_reads": 1,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4798,
+     "tool_calls": 14,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8144,
+     "tool_calls": 24,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-record-engine-bare-a11",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6031,
+     "tool_calls": 16,
+     "cut_reads": 2,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 2
+    }
+   ]
+  }
+ ]
+}

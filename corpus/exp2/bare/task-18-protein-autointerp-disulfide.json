@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)",
+  "lanes": [
+    {
+      "run": "roots9-pa",
+      "store": "corpus/stores/protein-autointerp-disulfide-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v9",
+      "budget": 20,
+      "task": "protein-autointerp-disulfide",
+      "config": "configs/harbor/tb40-passk-fresh-v9.json",
+      "trials": [
+        "protein-autointerp-disulfide__r7QAAxh",
+        "protein-autointerp-disulfide__adqagCc",
+        "protein-autointerp-disulfide__DU6evhJ"
+      ]
+    }
+  ]
+}

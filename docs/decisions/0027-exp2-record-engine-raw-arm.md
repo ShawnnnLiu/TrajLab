@@ -167,5 +167,64 @@ Adds a second legal value of `StoreMeta.derived` to ADR-0018 item 4.
   - The task was accepted: no failed ingest, every prompt delivered, the query tool ready six times, `api_key_sources` `["none"]`, nothing not counted.
   - `failures.jsonl` has eight lines: three roots and five failed attempts.
   - 27 queries, 4 of them failed; $1.11 in the trials' reported cost and 9.0 attempt-minutes.
-- **Not run: the clean step.** `clean --dry-run` on the smoke names eleven images, the eight checkpoint images of this run's attempts, the pre-installed image, the environment image, and the verifier image, and none of the images of the earlier smokes or of other tasks.
-  Removing them was not done in this session, so `docker rmi` by these names and the `fstrim` after it are first exercised by the run's first task.
+- **The clean step.** `clean --dry-run` on the smoke names eleven images, the eight checkpoint images of this run's attempts, the pre-installed image, the environment image, and the verifier image, and none of the images of the earlier smokes or of other tasks.
+  `clean --out corpus/exp2/bare-driver-smoke --tasks session-window-debug`, run later on 2026-12-12, removed all eleven (`not_removed` empty, no dangling image left) and ran the `fstrim`; the five checkpoint images of the earlier smokes and the layout-config-recreation images were still there afterwards.
+  It was run by hand after the smoke, not by `run`, which was started with `--no-clean`: the run's first task is the first time `run` calls it.
+
+## Amendment (2026-12-14): chains stopped by the harness, repaired
+
+### Context
+
+The run `corpus/exp2/bare` (started 2026-12-12 23:01 EST) left seven chains of its 69 stopped on an ingest that the attempt did not cause: six by the evening of 2026-12-14, when this amendment was written, and a seventh that night.
+
+- **Five stopped at one counted attempt** (production-planning `ukYKBeW` in lane `trend-pp-b`, roy-polymorph-cn `zzzengg`, html-js-filter `RVs9i5d`, gsea-proteomics `mwYeuLZ` in lane `trend-gs-b`, biped-contact-dynamics `6DEuKzM`): "not a commit over the start image".
+  The run script removes a task's pre-installed image when the task is accepted (item 15), so the next task's first two attempts each build it, at the same moment and each in its own `harbor run`: `PreinstalledDockerEnvironment` serializes builds with an `asyncio.Lock`, which holds within one process only.
+  The tag ends on one build, and the other attempt's container may already run on the other.
+  The ingest reads the tag (`PreinstallRecord.image`), finds the other build, and refuses the attempt's checkpoints (ADR-0014, item 5).
+  Read on production-planning: its two first attempts record `cache_hit` false and two `image_id`s for one `image`, and the stopped attempt's first checkpoint has its own `image_id` as parent.
+  Earlier runs kept the pre-installed image between attempts, so they never built it twice.
+- **One stopped at fifteen** (ks-solver-cpp `ypCKqEA`): attempt 15 has no `agent/trajectory.json`.
+  The agent built a test program in `/tmp/m`, Claude Code wrote a second session directory (`sessions/projects/-tmp-m`, 18 lines beside the 112 of `-app`), and Harbor writes no trajectory when it finds two (`ClaudeCode._get_session_dir`; `docs/upstream-notes.md`, 2026-12-14).
+  The attempt's row has `prompt_delivered` null, which the run script read as "prompt not delivered", one of the three problems that stop the run (item 13): the run stopped at 17:16 EST on 2026-12-14 with ontology-kg-querying not started.
+- **One more stopped at thirteen the same way** (ontology-kg-querying `CPLteYG`, 2026-12-14 22:55 EST): the agent worked in `/app/2024-q2`, and Claude Code wrote `sessions/projects/-app-2024-q2` beside `-app`.
+  Two attempts of the run's 748 counted ones have no trajectory from Harbor.
+- The same race left one untagged pre-installed build behind for every task, which `clean` did not remove because it removes by name: fourteen of them, 40 GiB, by the time the disk guard held launches (18 GiB free on 2026-12-14 at 11:10 EST).
+
+### Decision
+
+16. **A stopped attempt is repaired, not drawn again.**
+    Only failed attempts are ingested, so an attempt lost to an ingest is always a failed one: running it again would replace failures only and raise the arm's rate.
+    The counted attempt stays counted, its rows go into the chain's store, and the chain goes on from its next attempt.
+17. **The start image of an attempt whose tag moved is the build it recorded**: `scripts/2026-12-14_exp2_bare_repair.py start-image` ingests the attempt with `PreinstallRecord.image_id` as the start image, through `chain.ingest`'s `open_images`.
+    The check of ADR-0014 item 5 is unchanged: a checkpoint that is not a commit over that build is still refused.
+    Nothing in `src/` changes, and an attempt whose tag still names its build is not touched.
+18. **A trajectory Harbor did not write is written by Harbor's converter**: `trajectory` calls `ClaudeCode._convert_events_to_trajectory` on the session directory that holds the session of the stream's `init` event and writes the result as `populate_context_post_run` does.
+    It writes only a file that is not there, only when the first user message is the attempt's prompt (`prompt_sha256`), and leaves `agent/trajlab-trajectory-repair.json` beside it.
+    `result.json` is not touched, so the attempt's cost and token counts stay null there.
+    This is the one case where trajlab writes a file of Harbor's: it replaces nothing, and the note names it.
+19. **Acceptance counts what is still wrong**: a failed ingest that a later ingest of the same attempt made good is not a problem, and an attempt with `prompt_delivered` null is delivered when the repair's note is there and the trajectory's first user message is its prompt.
+    A trajectory that is missing no longer stops the run for every task once repaired; before the repair it still does.
+20. **`clean` also removes, by id, every pre-installed build the task's attempts recorded** (`PreinstallRecord.image_id`), after the named images.
+21. **Every repair is listed in `<run dir>/repairs.json`** with its chain, attempt, and what was read.
+
+### Consequences
+
+- The race is not fixed: a later run by the run script meets it at every task's start until builds are serialized across processes (a file lock in `capture/preinstall.py`, with its own ADR) or the run script builds the image once before the first attempts.
+  Until then `start-image` is the repair.
+- The paper must say that seven chains of this arm were resumed after a repair, which attempts those were, and that attempt 15 of the ks-solver-cpp chain and attempt 13 of the ontology-kg-querying chain have a trajectory written after the trial.
+- The five race attempts ran on a build of the same recipe as the tagged one (same task image, agent version, and recipe version in both records); the retries after them run on the tagged build.
+- The fourteen untagged builds of accepted tasks were removed by id by hand on 2026-12-14 (11:40 EST), each with no checkpoint over it and no container on it; host free space went from 18 to 58 GiB.
+- The run script's stop rule (item 13) stopped the run for one attempt's missing trajectory; ontology-kg-querying was started by hand (`run --tasks ontology-kg-querying`, 19:21 EST) two hours after.
+
+### Validation (2026-12-14)
+
+- `scripts/2026-12-14_exp2_bare_repair.py check` on four trials that have Harbor's own trajectory (two of ks-solver-cpp, one of production-planning, one of freecad-platform-drawing): the conversion made by the script equals Harbor's file byte for byte in all four.
+- `trajectory --out corpus/exp2/bare`: one chain, attempt 15 of `roots9-ks/ks-solver-cpp__ypCKqEA`, session directory `-app` of `-app` and `-tmp-m`, 22 steps, the first user message the attempt's prompt.
+- `start-image --out corpus/exp2/bare`: five chains, five ingests that worked, each attempt's checkpoint chain complete (steps and deltas: 81 and 195, 5 and 3, 9 and 140, 16 and 18,877, 26 and 41), 81 checkpoint images pruned after.
+- The run script's `acceptance` on the stored reports after the repairs: the five tasks report only their open chain, ks-solver-cpp its open chain and the two failed ingests that the chain script tries once more when run again, and an accepted task (freecad-platform-drawing) still reports nothing.
+- `trajectory --out corpus/exp2/bare` again on 2026-12-14 at 23:06 EST, for the seventh chain: attempt 13 of `roots7-ok/ontology-kg-querying__CPLteYG`, session directory `-app` of `-app` and `-app-2024-q2`, 60 steps, the first user message the attempt's prompt.
+- The seven tasks were run again by the run script (`run --tasks production-planning roy-polymorph-cn html-js-filter gsea-proteomics biped-contact-dynamics ks-solver-cpp ontology-kg-querying`, 2026-12-15 01:13 to 05:54 EST, one attempt at a time, exit 0), and every chain went on from its next attempt.
+  - The five chains of the start-image repair passed: production-planning at retry 3, roy-polymorph-cn at 5, html-js-filter at 11, gsea-proteomics at 2, biped-contact-dynamics at 2.
+  - The two chains of the trajectory repair used their budget of 20 without a pass; the chain script's second try ingested attempt 15 of the ks-solver-cpp chain (7.5 s) and attempt 13 of the ontology-kg-querying chain, each with the written trajectory.
+  - All seven tasks were accepted with no problem listed, and `clean` ran for each with the added ids.
+- The run after it: 23 of 23 tasks accepted, 69 chains finished, 748 counted attempts, `failures.jsonl` 771 lines; Docker holds one untagged image and the images of the earlier smokes.
