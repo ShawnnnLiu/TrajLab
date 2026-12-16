@@ -30,6 +30,10 @@ A `notes` attempt (ADR-0028) is control's, with a longer prompt: after the arm's
 the closing message of every attempt before it (`trajlab.exp2.notes`), read from the root
 failure's trajectory and from each counted retry's. Nothing is ingested. The whole prompt, list
 included, is checked for size and leaks like any other; a chain whose prompt fails stops.
+
+With `prune_ingested`, an attempt of an arm that builds no store and carries no files (`control`,
+`notes`) has its checkpoint images removed once it is recorded: nothing reads them, and a task's
+60 attempts would otherwise keep them all until the task's clean step.
 """
 
 import json
@@ -623,6 +627,15 @@ class Exp2Runner:
                     self._prune_state(entry.chain, result)
                 elif result.trial_name is not None:  # run again: nothing starts from it
                     self.prune_carried(self.jobs_dir / name / result.trial_name, keep_final=False)
+            elif self.prune_ingested and not entry.chain.arm.ingests:
+                # control and notes: no store is built from the attempt and nothing starts
+                # from it, so nothing reads its checkpoint images (ADR-0028).
+                if result.trial_name is not None:
+                    self.prune_carried(
+                        self.jobs_dir / name / result.trial_name,
+                        keep_final=False,
+                        reason=chains.UNUSED_REASON,
+                    )
             if result.exception_type == USAGE_LIMIT_EXCEPTION:
                 self._pause(self.usage_backoff_s, "usage-limit pause")
                 logger.warning("usage limit: launches paused for %.0f s", self.usage_backoff_s)

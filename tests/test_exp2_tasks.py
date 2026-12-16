@@ -103,6 +103,7 @@ def fake_chains(harbor: FakeHarbor, key_source: str = "none") -> tasks.RunChains
             capture_problem=lambda _: None,
             disk_free_gb=lambda _: 1000.0,
             alive=lambda pid, name: False,
+            prune_carried=lambda trial_dir, **kw: 0,  # control's images: Docker, not here
         )
         lanes.run_chains(
             runners,

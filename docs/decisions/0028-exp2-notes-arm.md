@@ -114,8 +114,8 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
   The four `trend` tasks' recorded `control` and `record-engine` chains ran under the wording before ADR-0025 (ADR-0027, "Pooling").
 - **What 69 chains can show.** Taking chains as independent, Fisher's exact test separates the arm from `record-engine-bare`'s 46 of 69 at 33 or fewer passes (p = 0.039) and from `control`'s 28 at 41 or more (p = 0.041).
   A result from 34 to 40 separates from neither, and is not evidence that the arm sits between them.
-- **Disk.** No ingest means no pruning after ingest: an attempt's checkpoint images stay until the task's clean step, as `control`'s do.
-  The peak for one task under the per-task driver has not been measured for an arm that does not ingest.
+- **Disk.** No ingest means no pruning after ingest: as first built, an attempt's checkpoint images stayed until the task's clean step, as `control`'s did.
+  The amendment of 2026-12-16 measures what that would hold and removes them sooner.
 - **The build race** of ADR-0027's amendment of 2026-12-14 stopped chains through the ingest's start-image check.
   This arm does not ingest, so the race should not stop a chain, but two first attempts of a task still run on two builds of one recipe; this is an expectation, not something run.
 - **The run.** The owner decided on 2026-12-15 that the two run scripts are promoted first: the arm runs with `trajlab exp2 tasks plan | run | clean` (ADR-0027, amendment of 2026-12-15), and its `failures.jsonl` is written by the dated script's `failures` command afterwards.
@@ -184,3 +184,36 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
   - `trajlab validate` passes on the six trajectories; $1.05 in the trials' reported cost and 15.1 attempt-minutes.
   - The build race happened again (two builds, `cache_hit` false twice) and stopped no chain; the clean step removed 29 images: the 25 checkpoint images of the six trials, the pre-installed image, the environment and verifier images, and the untagged build, with `not_removed` empty.
   - It ran at `629dfea`, before review added the two rules of item 3; none of its six attempts or three roots is a timed-out one or one without a readable trajectory, and the prefix hashes at `d391b50` are the ones its protocol froze.
+
+## Amendment (2026-12-16): the checkpoint images of an arm that reads none are removed as its attempts are recorded
+
+### Context
+
+- Before the arm's run on the 23 tasks, the checkpoint layers of the record-only run's attempts were summed (`scripts/2026-12-16_exp2_checkpoint_bytes.py corpus/exp2/bare-jobs`, reading only): 315.5 GB over 749 trial dirs.
+  music-harmony's 60 attempts wrote 260.5 GB (4.34 GB an attempt); gsea-proteomics wrote 2.25 GB an attempt and layout-config-recreation2 1.33 GB, which is 134.9 GB and 79.7 GB at 60 attempts.
+  The run Mac had 88 GB free.
+- The record arms never held that much: an ingested attempt's images are pruned (`--prune-ingested`), and a `state` retry's once nothing starts from them.
+  `notes` and `control` build no store and start from the task image, so the loop removed nothing of theirs; the first removal was the task's clean step, after all its chains.
+- On such a task the loop would hold launches at the disk limit with the task unfinished, and a task that is not finished is not cleaned: the run would not go on by itself.
+- The owner said on 2026-12-16 that the fixes the run needs are made without asking first.
+
+### Decision
+
+11. **With `prune_ingested`, an attempt of an arm that neither ingests nor carries its files forward has every checkpoint image removed when it is recorded**, counted or not, passed or failed (`Exp2Runner.reap`, `chains.prune_carried` with `UNUSED_REASON`).
+    That is `control` and `notes`.
+    The attempt's checkpoint records, its trajectory, and its verifier output stay; `agent/checkpoints/pruned.json` lists the images removed and gives the reason.
+    A root failure's images are never touched, and without `prune_ingested` nothing is removed, as before.
+12. **Nothing an attempt is given changes**: no prompt, prefix hash, job config, or start image differs.
+
+### Consequences
+
+- A store can no longer be built from a `notes` or `control` attempt after it is recorded in a run that prunes; under the per-task run it could be built only until the task's clean step.
+  The three `trial_summary` fields of `failures.jsonl` were null for these arms already.
+- `control` chains run again with `--prune-ingested` lose their images sooner than the recorded ones did; the recorded chains are not affected.
+- The largest single attempt of the record-only run wrote 10.4 GB, and two run at a time, so the hold at 20 GB still has to cover two attempts under way.
+- Tests: `tests/test_exp2_notes_arm.py` (every attempt of `notes` and of `control` pruned once it is recorded, the passed one included, and none without the option; the reason written to `pruned.json` with the records kept).
+
+### Validation (2026-12-16)
+
+- `uv run pytest -q`: 1521 passed, 2 skipped; `ruff format --check` and `ruff check` clean.
+- The removal itself is `prune_carried`, which the `state` arm's run used on 984 attempts; its first use for this arm is the run's first task.
