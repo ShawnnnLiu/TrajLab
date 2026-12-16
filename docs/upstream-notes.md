@@ -70,3 +70,12 @@ Upstream option: a distinct exception for environment start.
 
 Cancelling a running regrade (SIGINT) left the process waiting and its verifier containers running; the exec'd test process does not stop with the client.
 Workaround: `trajlab gt replay` takes down in-flight compose projects itself after a grace period, and the admission ledger takes down projects of dead processes.
+
+## 2026-12-14: No trajectory when Claude Code writes a second session directory
+
+`ClaudeCode._get_session_dir` returns nothing when `agent/sessions/projects/` holds more than one directory with a session file, and `populate_context_post_run` then writes no `agent/trajectory.json` and leaves the agent's cost and token counts null in `result.json`.
+Seen twice in the 748 counted attempts of the Exp 2 run `corpus/exp2/bare`, both on 2026-12-14.
+On ks-solver-cpp the agent built a test program in `/tmp/m`, and Claude Code 2.1.278 wrote an 18-line `projects/-tmp-m/<other id>.jsonl` of queue events beside the session's own `projects/-app/<session id>.jsonl`.
+On ontology-kg-querying the second directory was `projects/-app-2024-q2`.
+Workaround: `scripts/2026-12-14_exp2_bare_repair.py trajectory` calls Harbor's own `_convert_events_to_trajectory` on the directory that holds the session named by the stream's `init` event (ADR-0027, amendment of 2026-12-14).
+Upstream option: pick the directory that holds the session id the stream started, or the one whose file has the `init` event's session id as its name.
