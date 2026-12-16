@@ -15,7 +15,9 @@ It reads each chain's logs and each counted attempt's trial dir, and returns:
 (`verifier/ctrf.json`, or the PASS/FAIL marks of a verifier that writes none). For an engine
 arm, `cut_reads` counts query calls whose output Claude Code cut to a preview, `row_capped` the
 queries cut at the row cap, and `attempt_filters` the queries that filter on `attempt_idx`. A
-state attempt has its `start_image`. `api_key_sources` must be `["none"]`: the subscription.
+state attempt has its `start_image`, and a notes attempt `notes_missing`, the earlier attempts
+whose closing message it was not given because they left none. `api_key_sources` must be
+`["none"]`: the subscription.
 """
 
 import json
@@ -73,6 +75,8 @@ def attempt_row(attempt: AttemptResult, jobs_dir: Path) -> dict[str, Any]:
     }
     if attempt.start_image is not None:
         row["start_image"] = attempt.start_image
+    if attempt.arm == "notes":
+        row["notes_missing"] = list(attempt.notes_missing)
     if attempt.trial_name is None:
         return row
     trial = jobs_dir / attempt.job_name / attempt.trial_name

@@ -37,7 +37,7 @@ from trajlab.contracts import (
     Exp2Settings,
     RootFailure,
 )
-from trajlab.exp2 import leaks
+from trajlab.exp2 import leaks, notes
 from trajlab.exp2.arms import arm_config
 from trajlab.exp2.prompt import PROTOCOL_STEPS, prefix, render, sha256
 from trajlab.store.derive import VIEWS, derived_id
@@ -182,16 +182,29 @@ def settings(
     )
 
 
+def known_prompt(arm: Exp2Arm, k: int, instruction: str, root_dir: Path) -> str:
+    """Attempt k's prompt as far as it is known before the chain runs. It is the whole prompt
+    but for `notes` (ADR-0028): attempt 1's holds the root failure's closing message, which is
+    read here, and a later one's holds messages that are not written yet, which the loop checks
+    when it launches the attempt."""
+    before = prefix(arm, k)
+    if arm == "notes" and k == 1:
+        before = notes.with_notes(before, notes.listed([notes.closing_message(root_dir)]))
+    return render(before, instruction)
+
+
 def prompt_leaks(found: Exp2Settings, needles_of: Any = leaks.needles) -> dict[str, list[str]]:
-    """Every rendered prompt of the run checked against its task's tests: root failure to its
-    leaks, for those with any. `needles_of(trial_dir)` reads a root failure's needles."""
+    """Every prompt of the run, as far as it is known (`known_prompt`), checked against its
+    task's tests: root failure to its leaks, for those with any. `needles_of(trial_dir)` reads
+    a root failure's needles."""
     instruction = instructions(Path(found.corpus_store), found.sample)
     out: dict[str, list[str]] = {}
     for root in found.sample:
-        needles = needles_of(Path(found.corpus_job) / root.trial_name)
+        root_dir = Path(found.corpus_job) / root.trial_name
+        needles = needles_of(root_dir)
         prompts = [
             (
-                render(prefix(arm, k), instruction[root.trial_name]),
+                known_prompt(arm, k, instruction[root.trial_name], root_dir),
                 instruction[root.trial_name],
             )
             for arm in found.arms

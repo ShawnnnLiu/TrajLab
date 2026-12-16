@@ -38,9 +38,8 @@ from trajlab.checkpoint.watcher import watcher_running
 from trajlab.contracts import Exp2Settings
 from trajlab.exp2 import leaks
 from trajlab.exp2.loop import Exp2Runner
-from trajlab.exp2.prereg import instructions, prompt_leaks
+from trajlab.exp2.prereg import instructions, known_prompt, prompt_leaks
 from trajlab.exp2.prereg import settings as exp2_settings
-from trajlab.exp2.prompt import prefix, render
 
 logger = logging.getLogger(__name__)
 
@@ -130,12 +129,17 @@ def check(
     plan: dict[str, Any], needles_of: Callable[[Path], leaks.Needles] = leaks.needles
 ) -> list[dict[str, Any]]:
     """Without Docker: build each lane's settings and check every prompt of every k against the
-    task's tests (`trajlab.exp2.leaks`). One row per lane."""
+    task's tests (`trajlab.exp2.leaks`). One row per lane. A `notes` prompt past attempt 1 is
+    checked without its list, which does not exist yet (`trajlab.exp2.prereg.known_prompt`)."""
     rows = []
     for made in lane_settings(plan):
         instruction = instructions(Path(made.corpus_store), made.sample)
         sizes = [
-            len(render(prefix(arm, k), instruction[root.trial_name]).encode("utf-8"))
+            len(
+                known_prompt(
+                    arm, k, instruction[root.trial_name], Path(made.corpus_job) / root.trial_name
+                ).encode("utf-8")
+            )
             for root in made.sample
             for arm in made.arms
             for k in range(1, made.budget + 1)
