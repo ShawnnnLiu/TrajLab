@@ -228,3 +228,55 @@ The run `corpus/exp2/bare` (started 2026-12-12 23:01 EST) left seven chains of i
   - The two chains of the trajectory repair used their budget of 20 without a pass; the chain script's second try ingested attempt 15 of the ks-solver-cpp chain (7.5 s) and attempt 13 of the ontology-kg-querying chain, each with the written trajectory.
   - All seven tasks were accepted with no problem listed, and `clean` ran for each with the added ids.
 - The run after it: 23 of 23 tasks accepted, 69 chains finished, 748 counted attempts, `failures.jsonl` 771 lines; Docker holds one untagged image and the images of the earlier smokes.
+
+## Amendment (2026-12-15): the run scripts as `trajlab exp2` commands
+
+### Context
+
+- The amendment of 2026-12-12 said that the per-task run script and the chain script it drives are owed as `trajlab exp2` commands if the arm after `record-engine-bare` runs the same way.
+- The owner decided on 2026-12-15 that the next arm (`notes`, ADR-0028) runs the same way, and that both scripts are promoted before it.
+- `failures.jsonl` (item 14) takes each attempt's `score`, `outcome`, and `repeat` from `scripts/2026-11-28_exp2_paper_data.py`.
+  Those rules are analysis, which CLAUDE.md keeps out of `src/` but for `store/` and `groundtruth/`.
+
+### Decision
+
+22. **The chain script is `trajlab exp2 chains plan | check | run | report`** (`trajlab.exp2.lanes`, `trajlab.exp2.report`).
+    A plan file, a chain's logs, the status file, and the report are what `scripts/2026-11-10_exp2_passk_chains.py` wrote, key for key.
+    `plan` takes each lane as one `--lane RUN,STORE,JOB_DIR,TRIAL[,TRIAL...]` and the job config as `--config`; `run` and `report` take `--chains-root` and `--jobs-dir` with no default.
+23. **The per-task run script is `trajlab exp2 tasks plan | run | clean`** (`trajlab.exp2.tasks`).
+    `protocol.json`, the plans, `tasks/<task>.json`, `report-<task>.json`, `report.json`, and `logs/check-<task>.jsonl` are what `scripts/2026-12-12_exp2_task_run.py` wrote, with one field gone (item 25).
+    Items 11 to 13, 15, 19, and 20 are unchanged.
+24. **A task's chains run in the command's own process**, not in a child: `tasks run` calls the chains' check, run, and report directly.
+    A stop (a signal, or `<out>/stop`) reaches the chains as it is; no stop file is written beside the task's plan.
+    The chains' log lines of a task go to `logs/run-<task>.log` as before, and to the command's own log.
+    Each attempt's `trajlab run` starts in a session of its own, so a Ctrl-C in the terminal reaches the command, which stops launching, and not the attempts under way; the script got the same from starting the chain script in its own session.
+    Whatever a task's check, chains, or report raises is recorded as that task's problem in `tasks/<task>.json`, and the run goes on to the next task, as it did when each was a child process with an exit code.
+25. **`failures.jsonl` is not written by `tasks run`**: it stays `scripts/2026-12-12_exp2_task_run.py failures --out <run dir>`, run by hand on a finished run's dir, and `tasks/<task>.json` no longer has `failure_lines`.
+    Item 14's file is unchanged.
+26. **`tasks plan` has no default label**: `--label` is required, since the script's default named the run of 2026-12-12.
+    `tasks plan --task` with no task in the order is refused by name; the script raised on an empty list.
+    `tasks run --task` and `tasks clean --task` refuse a task the protocol does not have; the script did nothing for one and exited 0.
+    The clean step goes on when the host has no `colima` to trim; the script raised after the images were removed.
+27. **Both scripts stay in place**, each with a note at the top of its docstring that names its commands.
+
+### Consequences
+
+- The plan and protocol files are still plain JSON read as dicts, as in the scripts: no model in `contracts/` describes them, so a malformed plan fails where a key is read, not on load.
+- What Docker and the disk are asked for a task (pull, content key, checkpoint tags, remove, trim, free space) goes through one object, `tasks.Host`, which the tests replace.
+- `failures.jsonl` is one more dated-script run per arm, against the rule that a script run twice is promoted; moving its scoring rules into `src/` is the owner's decision and needs its own ADR.
+- A Ctrl-C still reaches a Docker command the command itself has in flight (an ingest's image save, a pull): that ingest fails and is tried once more, or the task is skipped for its image and taken up by the next `tasks run`.
+  `touch <out>/stop` stops without that.
+- The start-of-task build race of the amendment of 2026-12-14 is not fixed here.
+- Tests: `tests/test_exp2_lanes.py` (a plan and its refusals; a lane's own budget and config; check rows and a leak; the lanes sharing the places level by level; the cap; a stop before and during; a held lane; an attempt's own session and environment; the repo-root refusal; the report's counts, first passes, and solved-by-k; a chain under way; the graded number and the plain marks; the commands) and `tests/test_exp2_tasks.py` (the plans and the frozen protocol; a smoke run; tasks that cannot be placed; the roots' content key; the protocol refused when the prompts change; task images from Harbor's cache; a task run, accepted, and cleaned; `--no-clean`; an API key in use stopping the run; a task skipped for its image or a leak; the watcher, a stop, and a task the protocol does not have; an exception in a task's check, chains, or report; no VM to trim; acceptance's problems; a failed ingest made good; clean by tag and by recorded build, and an open chain left alone).
+
+### Validation (2026-12-15)
+
+- `uv run pytest -q`: 1500 passed, 2 skipped; `ruff format --check` and `ruff check` clean on `src`, `tests`, and `scripts`.
+- Against the finished run `corpus/exp2/bare` (23 tasks, 69 chains, 748 counted attempts), from `~/trajlab` with this branch's code, reading only:
+  - `trajlab exp2 chains report corpus/exp2/bare/plan.json --chains-root corpus/exp2/bare --jobs-dir corpus/exp2/bare-jobs` equals the stored `report.json` byte for byte (397,877 bytes), and the same command on each of the 23 task plans equals its stored `report-<task>.json`.
+  - `trajlab exp2 chains check` on each of the 23 task plans equals its stored `logs/check-<task>.jsonl`.
+  - `trajlab exp2 tasks plan --out <scratch>/bare --arm record-engine-bare --label "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)"`, with the run's `protocol.json` copied into the scratch dir first, accepted the frozen protocol as unchanged and wrote `plan.json` and the 23 task plans equal to the run's (25 of 25 files identical); with `--max-running 3` it was refused as differing from the frozen protocol.
+  - `trajlab exp2 tasks clean --dry-run` equals the script's `clean --dry-run` for each of the 23 tasks (Docker 29.5.2; the tasks' images are already removed, so each names the same recorded images and none is removed).
+  - `tasks.acceptance` on each task's stored report gives the problems its stored `tasks/<task>.json` has: none, for all 23.
+- Not run: `trajlab exp2 chains run` and `trajlab exp2 tasks run` against Docker.
+  Their loop is exercised only in the tests, on the fake `trajlab run`; the first real run of either is a smoke task before the next arm's run.

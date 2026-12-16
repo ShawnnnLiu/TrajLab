@@ -1,4 +1,7 @@
-"""Run Exp 2 retry chains to a first pass or N retries on the development Mac, and report
+"""Promoted on 2026-12-15 to `trajlab exp2 chains plan | check | run | report` (ADR-0027,
+amendment of 2026-12-15); kept here as it ran.
+
+Run Exp 2 retry chains to a first pass or N retries on the development Mac, and report
 solved-by-k per arm (the pass@k probe of 2026-11-10, run note
 `docs/experiments/exp2/2026-11-10_passk-probe.md`).
 
