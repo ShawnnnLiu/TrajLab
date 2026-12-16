@@ -74,6 +74,7 @@ from trajlab.contracts import (
     FLAGS_FILENAME,
     PREINSTALL_RECORD_FILENAME,
     CheckpointRecord,
+    Exp2Arm,
     PreinstallRecord,
     RepairArm,
 )
@@ -84,6 +85,9 @@ from trajlab.contracts.groundtruth import (
     RefutationRecord,
     TrialCauses,
 )
+from trajlab.exp2 import lanes as exp2_lanes
+from trajlab.exp2 import report as exp2_report
+from trajlab.exp2 import tasks as exp2_tasks
 from trajlab.exp2.loop import Exp2Runner, capture_problem
 from trajlab.exp2.prereg import PREREG_PATH, prompt_leaks
 from trajlab.exp2.prereg import committed as prereg_committed
@@ -1629,3 +1633,248 @@ def exp2_run(
         rerun_unclassified=rerun_unclassified,
     )
     runner.run(poll_s=poll, stop=stop)
+
+
+# -- exp2 chains and exp2 tasks: chains without a preregistration (ADR-0027) -------------------
+
+exp2_chains_app = typer.Typer(
+    help="Retry chains of several runs at once, without a preregistration (ADR-0027)."
+)
+exp2_app.add_typer(exp2_chains_app, name="chains")
+exp2_tasks_app = typer.Typer(
+    help="An arm's chains one task at a time: images, chains, report, acceptance, clean (ADR-0027)."
+)
+exp2_app.add_typer(exp2_tasks_app, name="tasks")
+
+ChainsPlanArgument = Annotated[
+    Path, typer.Argument(exists=True, dir_okay=False, help="A plan, from `exp2 chains plan`.")
+]
+ChainsRootOption = Annotated[
+    Path, typer.Option(help="Where chains keep their logs and stores: corpus/exp2/<run>.")
+]
+ChainsJobsOption = Annotated[Path, typer.Option(help="Where attempts' job dirs are written.")]
+TasksOutOption = Annotated[Path, typer.Option(help="The run's dir, corpus/exp2/<run>.")]
+TaskNamesOption = Annotated[list[str] | None, typer.Option("--task", help="A task; repeat.")]
+
+
+def _exp2_arms(arms: list[str]) -> list[str]:
+    unknown = [arm for arm in arms if arm not in get_args(Exp2Arm)]
+    if unknown:
+        raise typer.BadParameter(f"not an arm: {unknown}; the arms are {list(get_args(Exp2Arm))}")
+    return arms
+
+
+def _stop_on_signal() -> threading.Event:
+    stop = threading.Event()
+    for signum in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(signum, lambda *_: stop.set())
+    return stop
+
+
+def _timestamped_log() -> None:
+    """A long run's log lines carry their time, as the dated scripts' did."""
+    for handler in logging.getLogger().handlers:
+        handler.setFormatter(logging.Formatter(exp2_tasks.LOG_FORMAT))
+
+
+@exp2_chains_app.command("plan")
+def exp2_chains_plan(
+    out: Annotated[Path, typer.Option(help="The plan file written.")],
+    lane: Annotated[
+        list[str],
+        typer.Option(
+            help="RUN,STORE,JOB_DIR,TRIAL[,TRIAL...]: a run name, its corpus store, the job "
+            "dir of its root failures, and their trial dir names; repeat."
+        ),
+    ],
+    label: Annotated[
+        str, typer.Option(help="Recorded where a preregistered run records its commit.")
+    ] = exp2_lanes.NO_LABEL,
+    budget: Annotated[int, typer.Option(min=1, help="N: retries per chain at most.")] = 20,
+    arm: Annotated[
+        list[str] | None, typer.Option(help="An arm; repeat. Default: control and record-engine.")
+    ] = None,
+    config: Annotated[
+        Path | None,
+        typer.Option(
+            help="The job config every attempt copies. Default: "
+            f"{exp2_lanes.DEFAULT_CORPUS_CONFIG}."
+        ),
+    ] = None,
+) -> None:
+    """Write the lanes, the budget N, and the arms as one JSON file."""
+    lanes = []
+    for text in lane:
+        parts = [part.strip() for part in text.split(",")]
+        if len(parts) < 4 or not all(parts):
+            raise typer.BadParameter(
+                f"{text!r}: a lane is RUN,STORE,JOB_DIR,TRIAL[,TRIAL...], apart by commas"
+            )
+        run, store, job, *trials = parts
+        lanes.append((run, Path(store), Path(job), trials))
+    try:
+        exp2_lanes.write_plan(
+            out,
+            lanes,
+            budget=budget,
+            arms=_exp2_arms(arm or ["control", "record-engine"]),
+            label=label,
+            config=config,
+        )
+    except (ValueError, OSError) as error:
+        typer.echo(f"trajlab exp2 chains plan: {error}", err=True)
+        raise typer.Exit(code=1) from error
+
+
+@exp2_chains_app.command("check")
+def exp2_chains_check(plan: ChainsPlanArgument) -> None:
+    """Without Docker: check every lane's roots and every prompt of every k against the task's
+    tests. One JSON line per lane."""
+    try:
+        rows = exp2_lanes.check(exp2_lanes.read_plan(plan))
+    except (ValueError, OSError, duckdb.Error) as error:
+        typer.echo(f"trajlab exp2 chains check: {error}", err=True)
+        raise typer.Exit(code=1) from error
+    for row in rows:
+        typer.echo(json.dumps(row))
+
+
+@exp2_chains_app.command("run")
+def exp2_chains_run(
+    plan: ChainsPlanArgument,
+    chains_root: ChainsRootOption,
+    jobs_dir: ChainsJobsOption,
+    max_running: Annotated[int, typer.Option(min=1, help="Attempts at once.")] = 2,
+    hold_below_gb: Annotated[
+        float, typer.Option(help="Start nothing while the jobs dir's disk has less free.")
+    ] = 15.0,
+    poll: Annotated[float, typer.Option(help="Seconds between passes.")] = 20.0,
+    prune_ingested: Annotated[
+        bool,
+        typer.Option(
+            "--prune-ingested",
+            help="Remove a failed attempt's checkpoint images once it is in its chain's store "
+            "(ADR-0022's opt-in), and a state retry's once no attempt starts from them.",
+        ),
+    ] = False,
+) -> None:
+    """Run the plan's chains until each has passed or counted N attempts. Restartable. Once
+    `<plan>.stop` exists nothing new is launched; the attempts under way finish and are
+    ingested, then it exits."""
+    _timestamped_log()
+    try:
+        exp2_lanes.run(
+            plan,
+            chains_root=chains_root,
+            jobs_dir=jobs_dir,
+            max_running=max_running,
+            hold_below_gb=hold_below_gb,
+            poll_s=poll,
+            prune_ingested=prune_ingested,
+            stop=_stop_on_signal(),
+        )
+    except (ValueError, OSError, duckdb.Error) as error:
+        typer.echo(f"trajlab exp2 chains run: {error}", err=True)
+        raise typer.Exit(code=1) from error
+
+
+@exp2_chains_app.command("report")
+def exp2_chains_report(
+    plan: ChainsPlanArgument, chains_root: ChainsRootOption, jobs_dir: ChainsJobsOption
+) -> None:
+    """Print the chains so far as JSON: each chain's counted attempts and first pass, and
+    solved-by-k per task and arm."""
+    try:
+        found = exp2_report.report(
+            exp2_lanes.read_plan(plan), chains_root=chains_root, jobs_dir=jobs_dir
+        )
+    except (ValueError, OSError, duckdb.Error) as error:
+        typer.echo(f"trajlab exp2 chains report: {error}", err=True)
+        raise typer.Exit(code=1) from error
+    typer.echo(exp2_report.dumps(found), nl=False)
+
+
+@exp2_tasks_app.command("plan")
+def exp2_tasks_plan(
+    out: TasksOutOption,
+    arm: Annotated[list[str], typer.Option(help="An arm of the run; repeat.")],
+    label: Annotated[
+        str,
+        typer.Option(
+            help="Recorded where a preregistered run records its commit, e.g. "
+            '"none: run notes of 2026-12-16, notes (ADR-0028)".'
+        ),
+    ],
+    plans: Annotated[
+        list[Path] | None,
+        typer.Argument(help="Source plans; default the twelve runs of the 23 recorded tasks."),
+    ] = None,
+    order: Annotated[
+        list[str] | None, typer.Option(help="A task, in run order; repeat. Default: the 23.")
+    ] = None,
+    task: TaskNamesOption = None,
+    budget: Annotated[
+        int | None, typer.Option(min=1, help="Smoke only: cap every lane's budget.")
+    ] = None,
+    max_running: Annotated[int, typer.Option(min=1, help="Attempts at once.")] = 2,
+    hold_below_gb: Annotated[
+        float, typer.Option(help="Start nothing while the disk has less free.")
+    ] = 20.0,
+) -> None:
+    """Write the run's plans and freeze its protocol. `--budget` and `--task` make a smoke run,
+    never the run itself."""
+    try:
+        made = exp2_tasks.plan(
+            out,
+            source_plans=plans or exp2_tasks.default_source_plans(),
+            arms=_exp2_arms(arm),
+            label=label,
+            order=order,
+            tasks=task or (),
+            budget=budget,
+            max_running=max_running,
+            hold_below_gb=hold_below_gb,
+        )
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        typer.echo(f"trajlab exp2 tasks plan: {error}", err=True)
+        raise typer.Exit(code=1) from error
+    typer.echo(f"{out}: {made['tasks']} tasks, {made['lanes']} lanes, {made['chains']} chains")
+
+
+@exp2_tasks_app.command("run")
+def exp2_tasks_run(
+    out: TasksOutOption,
+    task: TaskNamesOption = None,
+    no_clean: Annotated[bool, typer.Option("--no-clean", help="Keep the tasks' images.")] = False,
+) -> None:
+    """Run the protocol's tasks one at a time, skipping the ones accepted. Needs Docker and a
+    watcher on `<out>-jobs`. `touch <out>/stop` stops after the attempts under way."""
+    _timestamped_log()
+    problem = exp2_lanes.repo_root_problem()
+    if problem is not None:
+        typer.echo(f"trajlab exp2 tasks run: {problem}", err=True)
+        raise typer.Exit(code=1)
+    try:
+        exp2_tasks.run(out, tasks=task or (), no_clean=no_clean, stop=_stop_on_signal())
+    except (ValueError, OSError, duckdb.Error) as error:
+        typer.echo(f"trajlab exp2 tasks run: {error}", err=True)
+        raise typer.Exit(code=1) from error
+
+
+@exp2_tasks_app.command("clean")
+def exp2_tasks_clean(
+    out: TasksOutOption,
+    task: Annotated[list[str], typer.Option(help="A finished task; repeat.")],
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Name the images; remove none.")
+    ] = False,
+) -> None:
+    """Remove finished tasks' images, each by name or id. One JSON line per task; `dangling`
+    counts the untagged images left."""
+    try:
+        rows = exp2_tasks.clean(out, task, dry_run=dry_run)
+    except (ValueError, OSError) as error:
+        typer.echo(f"trajlab exp2 tasks clean: {error}", err=True)
+        raise typer.Exit(code=1) from error
+    for row in rows:
+        typer.echo(json.dumps(row))

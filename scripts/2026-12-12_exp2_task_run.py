@@ -1,4 +1,7 @@
-"""Run a new Exp 2 arm's chains one task at a time on the run Mac: the task's images, its
+"""Promoted on 2026-12-15 to `trajlab exp2 tasks plan | run | clean` (ADR-0027, amendment of
+2026-12-15); kept here as it ran. `failures` was not promoted and is still run from here.
+
+Run a new Exp 2 arm's chains one task at a time on the run Mac: the task's images, its
 chains, its report, a summary of where each attempt failed, then its images removed (ADR-0027;
 the procedure of `docs/experiments/exp2/2026-12-10_new-arms-plan.md`).
 
