@@ -50,7 +50,9 @@ Rules:
   count, in legend order; `resolved_by_cost` numbers the retries of the first and last arm only.
 - Text is bold throughout, legend keys carry each arm's dash as well as its marker, and markers
   are scaled to one area (`MARKER_AREA`), for slides as well as print (2026-12-09).
-- `--tasks` keeps only the named tasks (a subset arm's comparison).
+- `--tasks` keeps only the named tasks (a subset arm's comparison), and `--arms` only the named
+  arms (2026-12-15: three of the four arms in one figure); the tests are then over the pairs of
+  the arms kept.
 
     uv run python scripts/2026-11-28_exp2_paper_data.py --exp2 corpus/exp2 \
         --out docs/experiments/exp2/figures/2026-11-28_paper
@@ -97,13 +99,20 @@ class Arm:
 # marker and line style repeat the arm, so no arm is told by colour alone. Aqua is the one
 # palette hue that clears the validator's all-pairs floors against both orange and blue (OKLab
 # distance x100: 27.6 and 24.0 unsimulated, 9.2 at worst under protan and deutan simulation), so
-# it goes to the third arm that has run. No palette hue passes as a fourth beside these three
-# (yellow against orange is 13.7, under the floor of 15): `answer-list`, which no run has yet,
-# cannot share a figure with `state` as coloured here.
+# it goes to the third arm that has run. No palette hue passes all-pairs as a fourth beside these
+# three. The fourth arm that has run, `record-engine-bare` (2026-12-15), takes magenta and the
+# last place: in this order the four pass the validator on neighbours in the order (the
+# pairlist it uses for lines; magenta against blue is 28.3 unsimulated and 13.3 at worst
+# simulated), which is the pair that matters, since the arm's curve runs beside `record-engine`'s.
+# Magenta against orange is 14.0, under the floor of 15, and against aqua 7.7 simulated, so
+# beside those two the arm is told by its marker and dash as much as by its colour. Yellow
+# against orange is 13.7: `answer-list`, which no run has yet, cannot share a figure with
+# `state` as coloured here.
 ARMS: dict[str, Arm] = {
     "control": Arm("Control", "#eb6834", "o", (4, 2)),
     "state": Arm("Kept files", "#1baf7a", "^", (5, 1.3, 1, 1.3)),
     "record-engine": Arm("Query", "#2a78d6", "D", "solid"),
+    "record-engine-bare": Arm("Record only", "#ee7fac", "X", (4, 1.2, 1, 1.2, 1, 1.2)),
     "answer-list": Arm("Answer list", "#eda100", "s", (1, 1.5)),
 }
 INK, INK_2, MUTED = "#0b0b0b", "#52514e", "#898781"
@@ -123,7 +132,7 @@ HALO = [withStroke(linewidth=2.4, foreground=SURFACE)]
 
 # Markers drawn at one `ms` differ in area (a triangle has half a diamond's): each arm's marker is
 # scaled to a circle's area, so no arm looks smaller than another.
-MARKER_AREA = {"o": 1.0, "D": 0.89, "^": 1.25, "s": 0.89}
+MARKER_AREA = {"o": 1.0, "D": 0.89, "^": 1.25, "s": 0.89, "X": 1.12}
 
 
 def style() -> None:
@@ -771,11 +780,13 @@ def main() -> None:
     )
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--tasks", nargs="*", help="Keep only these tasks.")
+    parser.add_argument("--arms", nargs="*", choices=sorted(ARMS), help="Keep only these arms.")
     parser.add_argument("--repeat-tasks", choices=("informative", "all"), default="informative")
     parser.add_argument("--sequence-tasks", nargs="*", default=[])
     args = parser.parse_args()
     source = json.loads(args.chains.read_text())
     chains = [c for c in source["chains"] if not args.tasks or c["task"] in args.tasks]
+    chains = [c for c in chains if not args.arms or c["arm"] in args.arms]
     style()
     args.out.mkdir(parents=True, exist_ok=True)
     data = Data(chains, with_unfinished=False)
