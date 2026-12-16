@@ -1,0 +1,42 @@
+{
+  "budget": 20,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)",
+  "lanes": [
+    {
+      "run": "trend-mv-a",
+      "store": "corpus/stores/mvcc-lsm-compaction-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "mvcc-lsm-compaction",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "mvcc-lsm-compaction__tBuSNjq"
+      ]
+    },
+    {
+      "run": "trend-mv-b",
+      "store": "corpus/stores/mvcc-lsm-compaction-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "mvcc-lsm-compaction",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "mvcc-lsm-compaction__tBuSNjq"
+      ]
+    },
+    {
+      "run": "trend-mv-c",
+      "store": "corpus/stores/mvcc-lsm-compaction-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v1",
+      "budget": 20,
+      "task": "mvcc-lsm-compaction",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "mvcc-lsm-compaction__tBuSNjq"
+      ]
+    }
+  ]
+}

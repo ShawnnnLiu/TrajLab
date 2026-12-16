@@ -1,0 +1,506 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "session-window-debug",
+   "arm": "record-engine-bare",
+   "chains": 3,
+   "first_pass": [
+    2,
+    7,
+    8
+   ],
+   "censored_at": [],
+   "attempts_run": 17,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__j4cBxiA",
+   "arm": "record-engine-bare",
+   "counted": 7,
+   "first_pass": 7,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1563,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1969,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.183,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1844,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2189,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3145,
+     "tool_calls": 9,
+     "cut_reads": 1,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-record-engine-bare-a7",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 7,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2551,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__84Hnz27",
+   "arm": "record-engine-bare",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__84Hnz27-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1641,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-sw-session-window-debug__84Hnz27-record-engine-bare-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 7,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1907,
+     "tool_calls": 8,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__WK4kBtU",
+   "arm": "record-engine-bare",
+   "counted": 8,
+   "first_pass": 8,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1059,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1918,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1727,
+     "tool_calls": 5,
+     "cut_reads": 1,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2517,
+     "tool_calls": 10,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2384,
+     "tool_calls": 8,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1943,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 5,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2402,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-record-engine-bare-a8",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 7,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2301,
+     "tool_calls": 8,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 2
+    }
+   ]
+  }
+ ]
+}

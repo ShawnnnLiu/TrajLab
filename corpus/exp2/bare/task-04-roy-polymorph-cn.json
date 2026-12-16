@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)",
+  "lanes": [
+    {
+      "run": "roots9-rp",
+      "store": "corpus/stores/roy-polymorph-cn-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v9",
+      "budget": 20,
+      "task": "roy-polymorph-cn",
+      "config": "configs/harbor/tb40-passk-fresh-v9.json",
+      "trials": [
+        "roy-polymorph-cn__zzzengg",
+        "roy-polymorph-cn__aFCWLMP",
+        "roy-polymorph-cn__xxZ4Ufq"
+      ]
+    }
+  ]
+}

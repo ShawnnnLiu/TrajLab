@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)",
+  "lanes": [
+    {
+      "run": "roots6-av",
+      "store": "corpus/stores/atrx-vep-crispr-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v5",
+      "budget": 20,
+      "task": "atrx-vep-crispr",
+      "config": "configs/harbor/tb40-passk-fresh-v5.json",
+      "trials": [
+        "atrx-vep-crispr__V525sES",
+        "atrx-vep-crispr__2rQmNqC",
+        "atrx-vep-crispr__6zUStrp"
+      ]
+    }
+  ]
+}

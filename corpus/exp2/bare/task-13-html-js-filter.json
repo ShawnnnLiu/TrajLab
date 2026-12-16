@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "record-engine-bare"
+  ],
+  "label": "none: run bare of 2026-12-12, record-engine-bare (ADR-0027)",
+  "lanes": [
+    {
+      "run": "roots11-hj",
+      "store": "corpus/stores/html-js-filter-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v10",
+      "budget": 20,
+      "task": "html-js-filter",
+      "config": "configs/harbor/tb40-passk-fresh-v10.json",
+      "trials": [
+        "html-js-filter__RVs9i5d",
+        "html-js-filter__Q4DcDre",
+        "html-js-filter__aDihr7N"
+      ]
+    }
+  ]
+}

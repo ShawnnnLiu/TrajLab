@@ -1,0 +1,833 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "freecad-spring-clip",
+   "arm": "record-engine-bare",
+   "chains": 3,
+   "first_pass": [
+    6,
+    11
+   ],
+   "censored_at": [
+    20
+   ],
+   "attempts_run": 37,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 2,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots2-fs",
+   "task": "freecad-spring-clip",
+   "root": "freecad-spring-clip__MowrVSh",
+   "arm": "record-engine-bare",
+   "counted": 11,
+   "first_pass": 11,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "graded": 0.04502240039624345,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4178,
+     "tool_calls": 11,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": 0.04502240039624345,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4051,
+     "tool_calls": 10,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "graded": 0.09327141418090455,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5094,
+     "tool_calls": 18,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "graded": 0.08739627526976798,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8966,
+     "tool_calls": 20,
+     "cut_reads": 1,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "graded": 0.08739627526976784,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6709,
+     "tool_calls": 23,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 5
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "graded": 0.08739625963324885,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8001,
+     "tool_calls": 22,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.7,
+     "prompt_delivered": true,
+     "graded": 0.17825752818307605,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0196,
+     "tool_calls": 24,
+     "cut_reads": 0,
+     "queries": 13,
+     "row_capped": 1,
+     "attempt_filters": 6
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": 0.17825752818307605,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3809,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 9,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 53.0,
+     "prompt_delivered": true,
+     "graded": 0.17825752818307605,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.5126,
+     "tool_calls": 56,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "graded": 0.17825752818307605,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5624,
+     "tool_calls": 14,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 5
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fs-freecad-spring-clip__MowrVSh-record-engine-bare-a11",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 37.7,
+     "prompt_delivered": true,
+     "graded": 1.0,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.7003,
+     "tool_calls": 46,
+     "cut_reads": 0,
+     "queries": 9,
+     "row_capped": 0,
+     "attempt_filters": 1
+    }
+   ]
+  },
+  {
+   "run": "roots2-fs",
+   "task": "freecad-spring-clip",
+   "root": "freecad-spring-clip__R8iqvAj",
+   "arm": "record-engine-bare",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 15.7,
+     "prompt_delivered": true,
+     "graded": 0.3722110944672216,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1974,
+     "tool_calls": 35,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747899,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4146,
+     "tool_calls": 10,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "graded": 0.15599367417479007,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6305,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 22.0,
+     "prompt_delivered": true,
+     "graded": 0.15599367417479007,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.7592,
+     "tool_calls": 48,
+     "cut_reads": 0,
+     "queries": 24,
+     "row_capped": 0,
+     "attempt_filters": 14
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "graded": 0.15599367417478904,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6473,
+     "tool_calls": 12,
+     "cut_reads": 1,
+     "queries": 12,
+     "row_capped": 1,
+     "attempt_filters": 6
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747885,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5247,
+     "tool_calls": 17,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747885,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5523,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747892,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4042,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.3,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747885,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1723,
+     "tool_calls": 28,
+     "cut_reads": 0,
+     "queries": 15,
+     "row_capped": 1,
+     "attempt_filters": 7
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747887,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3802,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 9,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "graded": 0.15599367417478904,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7489,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "graded": 0.15599367417478904,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6553,
+     "tool_calls": 19,
+     "cut_reads": 0,
+     "queries": 20,
+     "row_capped": 0,
+     "attempt_filters": 14
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747892,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0611,
+     "tool_calls": 31,
+     "cut_reads": 0,
+     "queries": 13,
+     "row_capped": 0,
+     "attempt_filters": 7
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.7,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747885,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0286,
+     "tool_calls": 20,
+     "cut_reads": 0,
+     "queries": 15,
+     "row_capped": 0,
+     "attempt_filters": 5
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "graded": 0.15599367417479007,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5966,
+     "tool_calls": 22,
+     "cut_reads": 0,
+     "queries": 13,
+     "row_capped": 0,
+     "attempt_filters": 9
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747894,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3113,
+     "tool_calls": 34,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 6
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.7,
+     "prompt_delivered": true,
+     "graded": 0.15599367417479007,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2368,
+     "tool_calls": 32,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.3,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747892,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2779,
+     "tool_calls": 29,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "graded": 0.15599367417479007,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7524,
+     "tool_calls": 17,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 5
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fs-freecad-spring-clip__R8iqvAj-record-engine-bare-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "graded": 0.15599367417479007,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6743,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 4
+    }
+   ]
+  },
+  {
+   "run": "roots2-fs",
+   "task": "freecad-spring-clip",
+   "root": "freecad-spring-clip__GuzeuQx",
+   "arm": "record-engine-bare",
+   "counted": 6,
+   "first_pass": 6,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747893,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6867,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.7,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747886,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0931,
+     "tool_calls": 36,
+     "cut_reads": 1,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747886,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7506,
+     "tool_calls": 16,
+     "cut_reads": 1,
+     "queries": 11,
+     "row_capped": 2,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "graded": 0.1559936741747886,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6246,
+     "tool_calls": 17,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "graded": 0.4363581165933593,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0443,
+     "tool_calls": 25,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 1,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fs-freecad-spring-clip__GuzeuQx-record-engine-bare-a6",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 9.7,
+     "prompt_delivered": true,
+     "graded": 1.0,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8979,
+     "tool_calls": 23,
+     "cut_reads": 0,
+     "queries": 9,
+     "row_capped": 0,
+     "attempt_filters": 3
+    }
+   ]
+  }
+ ]
+}

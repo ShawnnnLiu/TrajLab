@@ -1,0 +1,1371 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "ks-solver-cpp",
+   "arm": "record-engine-bare",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots9-ks",
+   "task": "ks-solver-cpp",
+   "root": "ks-solver-cpp__CPHZMDf",
+   "arm": "record-engine-bare",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [
+    "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a3: infra (VerifierTimeoutError)"
+   ],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5287,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5262,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a3-r1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5538,
+     "tool_calls": 19,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3542,
+     "tool_calls": 16,
+     "cut_reads": 1,
+     "queries": 9,
+     "row_capped": 0,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 19.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2261,
+     "tool_calls": 28,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7291,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 13,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9726,
+     "tool_calls": 21,
+     "cut_reads": 0,
+     "queries": 14,
+     "row_capped": 0,
+     "attempt_filters": 8
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9508,
+     "tool_calls": 27,
+     "cut_reads": 0,
+     "queries": 9,
+     "row_capped": 0,
+     "attempt_filters": 5
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6744,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 6
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4992,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5314,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 38.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.501,
+     "tool_calls": 45,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8078,
+     "tool_calls": 18,
+     "cut_reads": 0,
+     "queries": 16,
+     "row_capped": 0,
+     "attempt_filters": 8
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 21.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.4656,
+     "tool_calls": 40,
+     "cut_reads": 0,
+     "queries": 18,
+     "row_capped": 0,
+     "attempt_filters": 8
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5527,
+     "tool_calls": 19,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 7
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6537,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9578,
+     "tool_calls": 23,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 6
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 18.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.7216,
+     "tool_calls": 25,
+     "cut_reads": 0,
+     "queries": 14,
+     "row_capped": 0,
+     "attempt_filters": 5
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5673,
+     "tool_calls": 34,
+     "cut_reads": 0,
+     "queries": 13,
+     "row_capped": 0,
+     "attempt_filters": 6
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-record-engine-bare-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8848,
+     "tool_calls": 28,
+     "cut_reads": 0,
+     "queries": 13,
+     "row_capped": 0,
+     "attempt_filters": 9
+    }
+   ]
+  },
+  {
+   "run": "roots9-ks",
+   "task": "ks-solver-cpp",
+   "root": "ks-solver-cpp__oqGHJ9g",
+   "arm": "record-engine-bare",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3354,
+     "tool_calls": 10,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5014,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.415,
+     "tool_calls": 14,
+     "cut_reads": 1,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8583,
+     "tool_calls": 29,
+     "cut_reads": 1,
+     "queries": 13,
+     "row_capped": 0,
+     "attempt_filters": 6
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6799,
+     "tool_calls": 17,
+     "cut_reads": 1,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.465,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 5
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 20.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3053,
+     "tool_calls": 26,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 6
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 30.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.544,
+     "tool_calls": 29,
+     "cut_reads": 0,
+     "queries": 9,
+     "row_capped": 0,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6175,
+     "tool_calls": 14,
+     "cut_reads": 0,
+     "queries": 9,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5321,
+     "tool_calls": 15,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6929,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8622,
+     "tool_calls": 14,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 6
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3442,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6007,
+     "tool_calls": 14,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 43.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.4454,
+     "tool_calls": 40,
+     "cut_reads": 0,
+     "queries": 15,
+     "row_capped": 1,
+     "attempt_filters": 9
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5248,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0051,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0758,
+     "tool_calls": 23,
+     "cut_reads": 0,
+     "queries": 15,
+     "row_capped": 0,
+     "attempt_filters": 10
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9377,
+     "tool_calls": 21,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-record-engine-bare-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8114,
+     "tool_calls": 17,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 3
+    }
+   ]
+  },
+  {
+   "run": "roots9-ks",
+   "task": "ks-solver-cpp",
+   "root": "ks-solver-cpp__ypCKqEA",
+   "arm": "record-engine-bare",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [
+    "FileNotFoundError: [Errno 2] No such file or directory: 'corpus/exp2/bare-jobs/roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a15/ks-solver-cpp__XJDAPer/agent/trajectory.json'",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'corpus/exp2/bare-jobs/roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a15/ks-solver-cpp__XJDAPer/agent/trajectory.json'"
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3399,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6265,
+     "tool_calls": 22,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4245,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5394,
+     "tool_calls": 20,
+     "cut_reads": 1,
+     "queries": 14,
+     "row_capped": 0,
+     "attempt_filters": 7
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4761,
+     "tool_calls": 16,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4959,
+     "tool_calls": 18,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4515,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 7,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4111,
+     "tool_calls": 10,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7934,
+     "tool_calls": 20,
+     "cut_reads": 0,
+     "queries": 16,
+     "row_capped": 0,
+     "attempt_filters": 8
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3469,
+     "tool_calls": 15,
+     "cut_reads": 0,
+     "queries": 13,
+     "row_capped": 0,
+     "attempt_filters": 5
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2192,
+     "tool_calls": 30,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 7
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3834,
+     "tool_calls": 13,
+     "cut_reads": 0,
+     "queries": 10,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0443,
+     "tool_calls": 24,
+     "cut_reads": 0,
+     "queries": 12,
+     "row_capped": 0,
+     "attempt_filters": 5
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5332,
+     "tool_calls": 15,
+     "cut_reads": 0,
+     "queries": 9,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": null,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7585,
+     "tool_calls": 20,
+     "cut_reads": 1,
+     "queries": 13,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5175,
+     "tool_calls": 11,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 4
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6712,
+     "tool_calls": 22,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 3
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2625,
+     "tool_calls": 9,
+     "cut_reads": 0,
+     "queries": 8,
+     "row_capped": 0,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9328,
+     "tool_calls": 20,
+     "cut_reads": 0,
+     "queries": 18,
+     "row_capped": 0,
+     "attempt_filters": 8
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-record-engine-bare-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 19.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5213,
+     "tool_calls": 26,
+     "cut_reads": 0,
+     "queries": 11,
+     "row_capped": 0,
+     "attempt_filters": 4
+    }
+   ]
+  }
+ ]
+}

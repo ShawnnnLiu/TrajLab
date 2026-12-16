@@ -1,0 +1,328 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "freecad-platform-drawing",
+   "arm": "record-engine-bare",
+   "chains": 3,
+   "first_pass": [
+    2,
+    2,
+    5
+   ],
+   "censored_at": [],
+   "attempts_run": 9,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots7-fp",
+   "task": "freecad-platform-drawing",
+   "root": "freecad-platform-drawing__GNv7SLw",
+   "arm": "record-engine-bare",
+   "counted": 5,
+   "first_pass": 5,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": 0.6842,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1304,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": 0.8421,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1603,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "graded": 0.8947,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1547,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "graded": 0.8947,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.29,
+     "tool_calls": 14,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-record-engine-bare-a5",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "graded": 1.0,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2593,
+     "tool_calls": 12,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "roots7-fp",
+   "task": "freecad-platform-drawing",
+   "root": "freecad-platform-drawing__QchNvkk",
+   "arm": "record-engine-bare",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-fp-freecad-platform-drawing__QchNvkk-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": 0.7635857174066841,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1388,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-fp-freecad-platform-drawing__QchNvkk-record-engine-bare-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": 0.9474,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1785,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "roots7-fp",
+   "task": "freecad-platform-drawing",
+   "root": "freecad-platform-drawing__59ZCEyD",
+   "arm": "record-engine-bare",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-fp-freecad-platform-drawing__59ZCEyD-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": 0.8947,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1013,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-fp-freecad-platform-drawing__59ZCEyD-record-engine-bare-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": 1.0,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1568,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1106 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "wal-recovery-ordering",
+   "arm": "record-engine-bare",
+   "chains": 3,
+   "first_pass": [
+    12,
+    17,
+    18
+   ],
+   "censored_at": [],
+   "attempts_run": 47,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots4-wr",
+   "task": "wal-recovery-ordering",
+   "root": "wal-recovery-ordering__yTJbbKx",
+   "arm": "record-engine-bare",
+   "counted": 18,
+   "first_pass": 18,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1947,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 2,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2765,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1886,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2333,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 5,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 93,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1604,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 6,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1607,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 7,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2553,
+     "tool_calls": 8,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 1,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 8,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2251,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 9,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2191,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 1,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 10,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1891,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 11,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.214,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 12,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2436,
+     "tool_calls": 8,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 13,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3,
+     "tool_calls": 9,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 14,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2734,
+     "tool_calls": 8,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 15,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 96,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1796,
+     "tool_calls": 3,
+     "cut_reads": 0,
+     "queries": 1,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 16,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3139,
+     "tool_calls": 9,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 17,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1553,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 1,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 18,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-record-engine-bare-a18",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 97,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.232,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 1,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  },
+  {
+   "run": "roots4-wr",
+   "task": "wal-recovery-ordering",
+   "root": "wal-recovery-ordering__Us63h7N",
+   "arm": "record-engine-bare",
+   "counted": 17,
+   "first_pass": 17,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1828,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2403,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 3,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1838,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1812,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 5,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.159,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 5,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 6,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1713,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 7,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2412,
+     "tool_calls": 9,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 8,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1588,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 9,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2894,
+     "tool_calls": 13,
+     "cut_reads": 1,
+     "queries": 8,
+     "row_capped": 1,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 10,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1954,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 11,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1885,
+     "tool_calls": 8,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 12,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2105,
+     "tool_calls": 8,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 13,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1707,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 14,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.23,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 1,
+     "attempt_filters": 2
+    },
+    {
+     "attempt": 15,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1724,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 16,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1434,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 17,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-record-engine-bare-a17",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 97,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.239,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 1
+    }
+   ]
+  },
+  {
+   "run": "roots4-wr",
+   "task": "wal-recovery-ordering",
+   "root": "wal-recovery-ordering__jQ8pDsF",
+   "arm": "record-engine-bare",
+   "counted": 12,
+   "first_pass": 12,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1863,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 2,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1717,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 3,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1945,
+     "tool_calls": 8,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 4,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2077,
+     "tool_calls": 7,
+     "cut_reads": 0,
+     "queries": 6,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 5,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.14,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 6,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1899,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 4,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 7,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1406,
+     "tool_calls": 4,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 8,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1502,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 9,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1597,
+     "tool_calls": 5,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 10,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2212,
+     "tool_calls": 10,
+     "cut_reads": 1,
+     "queries": 7,
+     "row_capped": 1,
+     "attempt_filters": 1
+    },
+    {
+     "attempt": 11,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1922,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 3,
+     "row_capped": 0,
+     "attempt_filters": 0
+    },
+    {
+     "attempt": 12,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-record-engine-bare-a12",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "graded": null,
+     "checks_passed": 97,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1915,
+     "tool_calls": 6,
+     "cut_reads": 0,
+     "queries": 2,
+     "row_capped": 0,
+     "attempt_filters": 0
+    }
+   ]
+  }
+ ]
+}
