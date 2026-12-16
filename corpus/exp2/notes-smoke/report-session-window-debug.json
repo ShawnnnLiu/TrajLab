@@ -1,0 +1,178 @@
+{
+ "budget": 2,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "session-window-debug",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    2,
+    2,
+    2
+   ],
+   "attempts_run": 6,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__j4cBxiA",
+   "arm": "notes",
+   "counted": 2,
+   "first_pass": null,
+   "budget": 2,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 4,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1493,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-sw-session-window-debug__j4cBxiA-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 5,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1762,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__84Hnz27",
+   "arm": "notes",
+   "counted": 2,
+   "first_pass": null,
+   "budget": 2,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__84Hnz27-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1901,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-sw-session-window-debug__84Hnz27-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1824,
+     "tool_calls": 5
+    }
+   ]
+  },
+  {
+   "run": "roots7-sw",
+   "task": "session-window-debug",
+   "root": "session-window-debug__WK4kBtU",
+   "arm": "notes",
+   "counted": 2,
+   "first_pass": null,
+   "budget": 2,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.192,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-sw-session-window-debug__WK4kBtU-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 6,
+     "checks_total": 7,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1892,
+     "tool_calls": 10
+    }
+   ]
+  }
+ ]
+}
