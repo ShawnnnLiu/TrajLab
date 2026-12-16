@@ -118,3 +118,25 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
 ## Open before the protocol is frozen
 
 - **Step 3's "look up"** is kept as `BARE_STEPS` has it, with nothing to look up in but the list.
+- **The diagnosis file.** In the smoke below, two of the three second attempts wrote no `/logs/agent/diagnosis.md`, and one gave its reason: "because I had no record of the earlier attempts beyond their closing messages".
+  `NOTES_INTRO` says "No record of what the earlier attempts ran or wrote is kept", and step 1 asks for a diagnosis from the closing messages.
+  Six attempts do not show whether that sentence makes agents skip the diagnosis; the wording stays as the owner signed it off unless the owner changes it before the run.
+
+## Validation (2026-12-15)
+
+- `uv run pytest -q`: 1516 passed, 2 skipped; `ruff format --check` and `ruff check` clean on `src`, `tests`, and `scripts`.
+- Unchanged arms: `sha256(prefix(arm, k))` for the six existing arms, k = 1 to 20, is equal before and after the change (120 hashes compared).
+- Smoke run, by hand from `~/trajlab` on the development Mac (Colima, Docker 29.5.2) at commit `c43d158`, 2026-12-15 23:08 to 23:16 EST, with the commands of ADR-0027's amendment of 2026-12-15:
+  - `uv run trajlab exp2 tasks plan --out corpus/exp2/notes-smoke --arm notes --label "none: smoke of 2026-12-15, the notes arm (ADR-0028)" --task session-window-debug --budget 2`: one task, one lane (`roots7-sw`), three chains.
+  - `uv run trajlab exp2 chains check corpus/exp2/notes-smoke/task-01-session-window-debug.json`: 6 prompts, at most 5,404 bytes, no leak.
+  - `uv run trajlab watch corpus/exp2/notes-smoke-jobs --every 1 --gate change`, then `env -u ANTHROPIC_API_KEY caffeinate -dimsu uv run trajlab exp2 tasks run --out corpus/exp2/notes-smoke`: exit 0.
+  - Three chains (the task's three roots), six counted attempts, two at a time: every chain used its budget of 2 and none passed (4, 5, 6, 6, 6, and 6 of 7 checks passed).
+  - The task was accepted: every prompt delivered, `api_key_sources` `["none"]`, nothing not counted, and the task image's content key the roots'.
+  - Each of the six prompts, read back from `_exp2-inputs/<job>/prompt.txt`, is the arm's prefix, then the list of attempts 0 to k-1 built again from the root's and the retries' trajectories, then the task; `notes_sha256` and `prompt_sha256` match, and `notes_missing` is empty six times.
+    The prompts are 5,220 to 7,184 bytes; the nine closing messages are 1,585 to 2,105 characters.
+  - `trajlab validate` passes on the six trajectories.
+  - $1.08 in the trials' reported cost and 15.1 attempt-minutes.
+  - The build race happened: the task's first two attempts each built the pre-installed image (two image ids, `cache_hit` false twice).
+    No chain stopped, as expected of an arm that ingests nothing, and the clean step removed the untagged build by id.
+  - The clean step, called by `tasks run` for the first time, removed 31 images: the 27 checkpoint images of the six trials, the pre-installed image, the environment and verifier images, and the untagged build; `not_removed` is empty, and the five checkpoint images of earlier smokes are still there.
+  - It shows the arm runs end to end through the promoted commands; six attempts on one task say nothing about its repair rate.
