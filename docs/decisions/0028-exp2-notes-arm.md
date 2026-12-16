@@ -58,7 +58,9 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
    The agent's `repair_note` is that prefix, a blank line, and the list.
 5. **`NOTES_INTRO`** stands where the record arms have `RECORD_INTRO`, the access paragraph, and the table guide:
 
-   > You are in a fresh environment: none of the earlier work is in it. No record of what the earlier attempts ran or wrote is kept. What is kept is each attempt's closing message: the last thing it told the user when it stopped, word for word. The closing messages are below, after these instructions and before the task, in order, and they are your best evidence of why the attempts failed.
+   > You are in a fresh environment: none of the earlier work is in it. All that is kept of the earlier attempts is each one's closing message: the last thing it told the user when it stopped, word for word. The closing messages are below, after these instructions and before the task, in order, and they are your best evidence of why the attempts failed.
+
+   This is the wording of the amendment of 2026-12-15 below; the smoke of that day ran under the one before it.
 
 6. **`NOTES_STEPS` is `BARE_STEPS` with three phrases replaced** (`NOTES_STEP_EDITS`, made as `BARE_STEP_EDITS` is: each phrase must occur exactly once, or the module raises), and nothing else changed:
 
@@ -118,9 +120,6 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
 ## Open before the protocol is frozen
 
 - **Step 3's "look up"** is kept as `BARE_STEPS` has it, with nothing to look up in but the list.
-- **The diagnosis file.** In the smoke below, two of the three second attempts wrote no `/logs/agent/diagnosis.md`, and one gave its reason: "because I had no record of the earlier attempts beyond their closing messages".
-  `NOTES_INTRO` says "No record of what the earlier attempts ran or wrote is kept", and step 1 asks for a diagnosis from the closing messages.
-  Six attempts do not show whether that sentence makes agents skip the diagnosis; the wording stays as the owner signed it off unless the owner changes it before the run.
 
 ## Validation (2026-12-15)
 
@@ -140,3 +139,31 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
     No chain stopped, as expected of an arm that ingests nothing, and the clean step removed the untagged build by id.
   - The clean step, called by `tasks run` for the first time, removed 31 images: the 27 checkpoint images of the six trials, the pre-installed image, the environment and verifier images, and the untagged build; `not_removed` is empty, and the five checkpoint images of earlier smokes are still there.
   - It shows the arm runs end to end through the promoted commands; six attempts on one task say nothing about its repair rate.
+
+## Amendment (2026-12-15): `NOTES_INTRO` no longer says that no record is kept
+
+### Context
+
+- In the smoke above, two of the three second attempts wrote no `/logs/agent/diagnosis.md`, which step 1 asks for before any file is changed.
+  One gave its reason in its closing message: "I wrote no diagnosis to `/logs/agent/diagnosis.md`, because I had no record of the earlier attempts beyond their closing messages."
+  The other said only that it had not written it.
+- `NOTES_INTRO` then read: "No record of what the earlier attempts ran or wrote is kept. What is kept is each attempt's closing message: ...".
+- Six attempts do not show that the sentence makes agents skip the diagnosis; attempts of other arms skip the file too.
+  The owner decided on 2026-12-15, after the smoke, to soften it before the protocol is frozen.
+
+### Decision
+
+10. **`NOTES_INTRO` says what is kept and not what is missing**: the two sentences "No record of what the earlier attempts ran or wrote is kept. What is kept is each attempt's closing message: ..." are one, "All that is kept of the earlier attempts is each one's closing message: ...", and the rest is unchanged (item 5 gives the paragraph).
+    The arm's prefix no longer holds the word "record".
+
+### Consequences
+
+- Every `notes` prefix hash changes, so the smoke's `protocol.json` (`corpus/exp2/notes-smoke`) is of the earlier text: `trajlab exp2 tasks` refuses that run dir with this code, and its six `prompt_sha256` are of prompts no later attempt gets.
+  Nothing else in the prompt differs.
+- No attempt has run under this wording: the first is the next smoke or the run's first task.
+- The six other arms' prefix hashes are unchanged.
+
+### Validation (2026-12-15)
+
+- `uv run pytest -q`: 1516 passed, 2 skipped; `ruff format --check` and `ruff check` clean.
+- The six other arms' 120 prefix hashes (k = 1 to 20) are equal before and after; the 20 of `notes` all differ from the smoke's.

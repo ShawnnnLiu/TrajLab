@@ -198,11 +198,10 @@ CLAIMS = (
 
 # What stands where the record arms have `RECORD_INTRO`, the access paragraph, and the guide.
 NOTES_INTRO = (
-    "You are in a fresh environment: none of the earlier work is in it. No record of what the "
-    "earlier attempts ran or wrote is kept. What is kept is each attempt's closing message: the "
-    "last thing it told the user when it stopped, word for word. The closing messages are below, "
-    "after these instructions and before the task, in order, and they are your best evidence of "
-    "why the attempts failed."
+    "You are in a fresh environment: none of the earlier work is in it. All that is kept of the "
+    "earlier attempts is each one's closing message: the last thing it told the user when it "
+    "stopped, word for word. The closing messages are below, after these instructions and before "
+    "the task, in order, and they are your best evidence of why the attempts failed."
 )
 # Each pair is a phrase of `BARE_STEPS` that names the record or what only a record holds, and
 # what replaces it; the rest of the steps is `BARE_STEPS`, byte for byte.

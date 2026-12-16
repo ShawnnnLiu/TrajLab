@@ -170,8 +170,10 @@ def test_the_prefix_is_note_intro_steps_claims_and_names_no_record_to_read() -> 
     assert prefix("notes", 3) == "\n\n".join([note(3), NOTES_INTRO, NOTES_STEPS, NOTES_CLAIMS])
     for held in (QUERY_COMMAND, RECORD_MOUNT, "SELECT", "step_idx", "question", "Tables"):
         assert held not in prefix("notes", 3)
-    assert "No record of what the earlier attempts ran or wrote is kept." in NOTES_INTRO
-    assert "record" not in NOTES_STEPS and "record" not in NOTES_CLAIMS
+    # The arm's text never says "record": told that none is kept, an attempt of the smoke of
+    # 2026-12-15 wrote no diagnosis for want of one (ADR-0028, amendment of 2026-12-15).
+    assert "record" not in prefix("notes", 3)
+    assert "All that is kept of the earlier attempts is each one's closing message" in NOTES_INTRO
     assert sha256(prefix("notes", 2)) != sha256(prefix("notes", 3))
     for arm in ("control", "state", "record-engine", "record-engine-bare"):
         assert NOTES_INTRO not in prefix(arm, 2) and "closing message" not in prefix(arm, 2)
