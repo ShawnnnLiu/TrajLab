@@ -107,12 +107,19 @@ class Arm:
 # Magenta against orange is 14.0, under the floor of 15, and against aqua 7.7 simulated, so
 # beside those two the arm is told by its marker and dash as much as by its colour. Yellow
 # against orange is 13.7: `answer-list`, which no run has yet, cannot share a figure with
-# `state` as coloured here.
+# `state` as coloured here. The fifth arm that has run, `notes` (2026-12-19), takes violet and the
+# place after magenta: the five pass the validator on neighbours in this order, and in a figure
+# of control, `record-engine-bare`, and `notes` violet adds no pair under the floors. Violet
+# against blue is 11.7 unsimulated and 4.4 under deutan simulation, both under the floors, so
+# beside `record-engine` the arm is told by its marker and dotted line. Yellow would instead fall
+# under the floor against control's orange (13.7) in both figures, and green against aqua (13.5)
+# and, under protan simulation, against orange (2.1).
 ARMS: dict[str, Arm] = {
     "control": Arm("Control", "#eb6834", "o", (4, 2)),
     "state": Arm("Kept files", "#1baf7a", "^", (5, 1.3, 1, 1.3)),
     "record-engine": Arm("Query", "#2a78d6", "D", "solid"),
     "record-engine-bare": Arm("Record only", "#ee7fac", "X", (4, 1.2, 1, 1.2, 1, 1.2)),
+    "notes": Arm("Notes", "#6a4ce2", "P", (1.2, 1.2)),
     "answer-list": Arm("Answer list", "#eda100", "s", (1, 1.5)),
 }
 INK, INK_2, MUTED = "#0b0b0b", "#52514e", "#898781"

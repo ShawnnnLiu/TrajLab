@@ -1,0 +1,970 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "ks-solver-cpp",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    7
+   ],
+   "censored_at": [
+    20,
+    20
+   ],
+   "attempts_run": 47,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 1,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots9-ks",
+   "task": "ks-solver-cpp",
+   "root": "ks-solver-cpp__CPHZMDf",
+   "arm": "notes",
+   "counted": 7,
+   "first_pass": 7,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.423,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 23.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.314,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 38.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.144,
+     "tool_calls": 37
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3117,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 53.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.7376,
+     "tool_calls": 46
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 21.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.4278,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-ks-ks-solver-cpp__CPHZMDf-notes-a7",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 29.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.64,
+     "tool_calls": 24
+    }
+   ]
+  },
+  {
+   "run": "roots9-ks",
+   "task": "ks-solver-cpp",
+   "root": "ks-solver-cpp__oqGHJ9g",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [
+    "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a13: lost (no job dir: Harbor did not start, or `trajlab run` refused; see the run log)"
+   ],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4183,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 25.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3288,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 38.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.0403,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 40.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8804,
+     "tool_calls": 36
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2557,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 36.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.2477,
+     "tool_calls": 45
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 33.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.8312,
+     "tool_calls": 42
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4249,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.316,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2353,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3666,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 28.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6901,
+     "tool_calls": 36
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a13-r1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 25.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.3629,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 38.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.8867,
+     "tool_calls": 56
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 32.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.3229,
+     "tool_calls": 60
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 35.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.0202,
+     "tool_calls": 34
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 31.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.9423,
+     "tool_calls": 37
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 15.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.7389,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.1601,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 32.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.7143,
+     "tool_calls": 37
+    }
+   ]
+  },
+  {
+   "run": "roots9-ks",
+   "task": "ks-solver-cpp",
+   "root": "ks-solver-cpp__ypCKqEA",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [
+    "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a9: lost (no job dir: Harbor did not start, or `trajlab run` refused; see the run log)"
+   ],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4012,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 21.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9732,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8406,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7769,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1978,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 22.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.5162,
+     "tool_calls": 40
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6521,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9213,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a9-r1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8016,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 29.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.812,
+     "tool_calls": 36
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 41.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.66,
+     "tool_calls": 42
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 44.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.5835,
+     "tool_calls": 46
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 42.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.037,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 43.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.7535,
+     "tool_calls": 46
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 24.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.7895,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3783,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 35.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6398,
+     "tool_calls": 34
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 42.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6537,
+     "tool_calls": 43
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 18.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3444,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-ks-ks-solver-cpp__ypCKqEA-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 41.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.5054,
+     "tool_calls": 36
+    }
+   ]
+  }
+ ]
+}

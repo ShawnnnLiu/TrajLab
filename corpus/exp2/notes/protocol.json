@@ -1,0 +1,619 @@
+{
+  "run": "notes",
+  "arms": [
+    "notes"
+  ],
+  "label": "none: run notes of 2026-12-16, notes (ADR-0028)",
+  "comparison": "each new arm against the recorded control, state, and record-engine chains of the same lanes and roots: solved-by-k and attempts to a first pass, censored at the lane's budget",
+  "smoke": false,
+  "max_running": 2,
+  "hold_below_gb": 20.0,
+  "agent": "claude-code 2.1.278",
+  "derived": {},
+  "prompt_prefix_sha256": {
+    "notes": {
+      "1": "1899bf49e8eef0b87208c75eaf1635105f9f50cfd60968dcbef02a6912775922",
+      "2": "ca4167a15c1ece5164fda0de7bed04173df4e56bc67e7c88231a0074ea819000",
+      "3": "8e73c8f49e1a48a9fd64aedb7bb3050122188094dfe8e4873654b772963a36e5",
+      "4": "b4d23218e6c79727a7b79b33f3e657526c8ba9e98d744061ffbc4c64402ac6e9",
+      "5": "45ccdba987e05995ad7f1329bb9356f9bf1b1dd762f63d159ce9fa1cc3c9411d",
+      "6": "bc7ad0ffc58a46d5cdd8ac5d4d763977cc2a62873b97ff99a87fe32f3f353ae4",
+      "7": "d7a224255ba407cc5611c237703b1783c550b7b44086992dfc479e9ccfe1706d",
+      "8": "29b1dc58f056f096ab6f2f53b7065128455e6f2937cad3b4a123cb709ce7f850",
+      "9": "9b2bbf814948652586d3bed16725dc7b1dcd6b61c310d14bce5dad953f5ff544",
+      "10": "ce26c93de98b803b5d267d884fa867255ac4dc35a14438236e2846092031eedb",
+      "11": "d41641273c0ab22629a2f2462a23e0e68fa9e044d9755cca5c2e1fae6f63152d",
+      "12": "6e5aad5993e35249dce81736e68cf3e1e23f76183df04b7141feb5e2996b2a58",
+      "13": "8839ac8479db20d3f5d2b669fe2a18410cd5f21d997d5207477456119bd3bee1",
+      "14": "22706c1282d2c88c5c9f5d53ef6725d0f2b016f39d0f4d61787372d7f3974493",
+      "15": "298995370706268d02f6f5666c3fe6e46f209e9900b6c30e0c34364c5432b387",
+      "16": "7bc49f3e7d3077b9b4b416e2630993552ad7bd6adfa8e93ab097cbf7f0eb2393",
+      "17": "f308f4fd4569e897cce3e04c2e06fa4ac4f24a8201e4659a8d8876fade3dd372",
+      "18": "f45e334c96a9c32df50ec1780f23e10c109ebdb6a3d7c5c49cb01a6704423855",
+      "19": "be746426cc46823eceb6693d1c484924671fca28df4af918899c6c80d7f2272c",
+      "20": "76a8b886674d133030b4066cfd51a2154fe8fa5da5e3c8d2462697dd9104fc5c"
+    }
+  },
+  "tasks": [
+    {
+      "task": "freecad-platform-drawing",
+      "images": {
+        "environment": "harborframework/terminal-bench:freecad-platform-drawing-environment-3dafc5df7f3ec548@sha256:0af594347ef82260f0e34491a28aa47344b6cdc3d38397bea0cfc6528df00a64",
+        "verifier": "harborframework/terminal-bench:freecad-platform-drawing-verifier-f8d7515ad73628f5@sha256:68711d63427fb1755c2331481913b2dda688c32d9be905ac7cf29d8286be9bb0"
+      },
+      "root_content_key": "sha256:342b0c6f2c6d3e767d703dd859de47d32af135d47c1cb953c4bb8e13928ebf1d",
+      "chains": [
+        {
+          "lane": "roots7-fp",
+          "root": "freecad-platform-drawing__GNv7SLw",
+          "budget": 20
+        },
+        {
+          "lane": "roots7-fp",
+          "root": "freecad-platform-drawing__QchNvkk",
+          "budget": 20
+        },
+        {
+          "lane": "roots7-fp",
+          "root": "freecad-platform-drawing__59ZCEyD",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "production-planning",
+      "images": {
+        "environment": "harborframework/terminal-bench:production-planning-environment-9f109deeb56285c3@sha256:e208937f1b0afee417543774020e03ac578621cb62a5daa2a21da1e1cc585afe",
+        "verifier": "harborframework/terminal-bench:production-planning-verifier-5f92eb4288d90375@sha256:0d34f331489adb16b84f7855509cdca671efff715db263a6642d0377acb25d24"
+      },
+      "root_content_key": "sha256:0cc45c6577d2f53ac5d9d8e5c88a26669b86b728c3bd7ee94c80fdbb2cd52109",
+      "chains": [
+        {
+          "lane": "trend-pp-a",
+          "root": "production-planning__ukYKBeW",
+          "budget": 20
+        },
+        {
+          "lane": "trend-pp-b",
+          "root": "production-planning__ukYKBeW",
+          "budget": 20
+        },
+        {
+          "lane": "trend-pp-c",
+          "root": "production-planning__ukYKBeW",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "session-window-debug",
+      "images": {
+        "environment": "harborframework/terminal-bench:session-window-debug-environment-a05048a37a8c0198@sha256:b5fb99c6a88ba1274fea1abeb3209f23869e5d8a483d50f8f3d925bdbdbe5f8f",
+        "verifier": "harborframework/terminal-bench:session-window-debug-verifier-5f15b536bd15c598@sha256:8ee1a52619501d6b7e40dfc56f0307d6f476afce4b6d45fd980c5dd6f5a7c592"
+      },
+      "root_content_key": "sha256:0ddec906b49e83414f3c0e5319f1ef55da6756e1c0ee20355af34fe5c41a0dba",
+      "chains": [
+        {
+          "lane": "roots7-sw",
+          "root": "session-window-debug__j4cBxiA",
+          "budget": 20
+        },
+        {
+          "lane": "roots7-sw",
+          "root": "session-window-debug__84Hnz27",
+          "budget": 20
+        },
+        {
+          "lane": "roots7-sw",
+          "root": "session-window-debug__WK4kBtU",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "roy-polymorph-cn",
+      "images": {
+        "environment": "harborframework/terminal-bench:roy-polymorph-cn-environment-404d1936e5238380@sha256:d08338e632e4dcb41c7d5dfd107b8e0edc54af01bbae65f351c2cfbcb157ac14",
+        "verifier": "harborframework/terminal-bench:roy-polymorph-cn-verifier-db06703104efc4ed@sha256:4353fcbd45e2eb9f748475667d1de570824361bf37c241b3eae5318c09a13778"
+      },
+      "root_content_key": "sha256:0d08daf0d5f0796430fe9bf999befe9d1ffd7ea73ff532eff25406bc4d262887",
+      "chains": [
+        {
+          "lane": "roots9-rp",
+          "root": "roy-polymorph-cn__zzzengg",
+          "budget": 20
+        },
+        {
+          "lane": "roots9-rp",
+          "root": "roy-polymorph-cn__aFCWLMP",
+          "budget": 20
+        },
+        {
+          "lane": "roots9-rp",
+          "root": "roy-polymorph-cn__xxZ4Ufq",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "atrx-vep-crispr",
+      "images": {
+        "environment": "harborframework/terminal-bench:atrx-vep-crispr-environment-942b2c3a7def0a2e@sha256:2879e29fdb7a997c4dd32e12b026a9f95f17670e4b5619b52c62b3cdbb5a71de",
+        "verifier": "harborframework/terminal-bench:atrx-vep-crispr-verifier-4727aa67ef5af0f2@sha256:935ef7ba68b484c20b48857a4b086e10076897b003819c2c3356fae2f28a46f3"
+      },
+      "root_content_key": "sha256:8accfa39863d3a45df56c3af3307de3a0100b4a2a9292314d28b0bd1561b7ba2",
+      "chains": [
+        {
+          "lane": "roots6-av",
+          "root": "atrx-vep-crispr__V525sES",
+          "budget": 20
+        },
+        {
+          "lane": "roots6-av",
+          "root": "atrx-vep-crispr__2rQmNqC",
+          "budget": 20
+        },
+        {
+          "lane": "roots6-av",
+          "root": "atrx-vep-crispr__6zUStrp",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "wal-recovery-ordering",
+      "images": {
+        "environment": "harborframework/terminal-bench:wal-recovery-ordering-environment-4b8e041ddc112263@sha256:71d215eab08bf95f60d828a5328d7bc1424b4a048ebf6551027267a651396657",
+        "verifier": "harborframework/terminal-bench:wal-recovery-ordering-verifier-9652d9f57fa673d2@sha256:f053156f29885278a914665f9320541b78fbb971001d5bb5d5d3b72eccc45d11"
+      },
+      "root_content_key": "sha256:45d4d9d2833ea0cf49940644a20c636e43a65ebd08618c8c58692af45feffd3d",
+      "chains": [
+        {
+          "lane": "roots4-wr",
+          "root": "wal-recovery-ordering__yTJbbKx",
+          "budget": 20
+        },
+        {
+          "lane": "roots4-wr",
+          "root": "wal-recovery-ordering__Us63h7N",
+          "budget": 20
+        },
+        {
+          "lane": "roots4-wr",
+          "root": "wal-recovery-ordering__jQ8pDsF",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "mvcc-lsm-compaction",
+      "images": {
+        "environment": "harborframework/terminal-bench:mvcc-lsm-compaction-environment-3a74f5fdb94f7d43@sha256:4f86b06046a0d4def8b779cf0f3ed0ac61165e3cd8ef9ae82d89a8075888bd7f",
+        "verifier": "harborframework/terminal-bench:mvcc-lsm-compaction-verifier-1cb69b730abb8ada@sha256:d65f351fece158955ff26b320988f1349c54aaeae607e34064495fc4ab7fd1d9"
+      },
+      "root_content_key": "sha256:2a091801ff5d8bec1f5985c0de75a9b78de4501f11f61da69bb424064a543b86",
+      "chains": [
+        {
+          "lane": "trend-mv-a",
+          "root": "mvcc-lsm-compaction__tBuSNjq",
+          "budget": 20
+        },
+        {
+          "lane": "trend-mv-b",
+          "root": "mvcc-lsm-compaction__tBuSNjq",
+          "budget": 20
+        },
+        {
+          "lane": "trend-mv-c",
+          "root": "mvcc-lsm-compaction__tBuSNjq",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "layout-config-recreation2",
+      "images": {
+        "environment": "harborframework/terminal-bench:layout-config-recreation2-environment-9caa9d6614e4ae31@sha256:c08989cd9fc6858e7ec7488acf65b2840ece53581fb4327b3e667ff15da23724",
+        "verifier": "harborframework/terminal-bench:layout-config-recreation2-verifier-5f249ec0c47d9285@sha256:6f428236b1ffbef143a9f8c70d732155796c45b4ab4a7e80ab8dced97b4cfaaa"
+      },
+      "root_content_key": "sha256:1378ce21d39549ec9ecb879a6616873258425cb3e89894dd6804780eee36f0ec",
+      "chains": [
+        {
+          "lane": "roots5-lc",
+          "root": "layout-config-recreation2__mX4cMaF",
+          "budget": 10
+        },
+        {
+          "lane": "roots5-lc",
+          "root": "layout-config-recreation2__oSM85xp",
+          "budget": 10
+        },
+        {
+          "lane": "roots5-lc",
+          "root": "layout-config-recreation2__EGoEQ8h",
+          "budget": 10
+        }
+      ]
+    },
+    {
+      "task": "cargo-flight-dispatch",
+      "images": {
+        "environment": "harborframework/terminal-bench:cargo-flight-dispatch-environment-0e8f4594c29582c9@sha256:dc2ca2bbf8e3fb46d2eae0360eef9770c17000bba640bdaf9ed328261ebfcfbe",
+        "verifier": "harborframework/terminal-bench:cargo-flight-dispatch-verifier-e183ee232dcd5d6d@sha256:30fcb24407f742d82dedda1649ceae39b57e69901a9ef3be177fbfe517fdd10e"
+      },
+      "root_content_key": "sha256:f0f95d2581d916ce8bc4e22be217c0d90ac9fbf5ded391ed0e07752930ab938e",
+      "chains": [
+        {
+          "lane": "roots2-cf",
+          "root": "cargo-flight-dispatch__bSzbWSE",
+          "budget": 20
+        },
+        {
+          "lane": "roots2-cf",
+          "root": "cargo-flight-dispatch__bDs5eTh",
+          "budget": 20
+        },
+        {
+          "lane": "roots2-cf",
+          "root": "cargo-flight-dispatch__mgPKvT9",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "foodstuff-beta-activity",
+      "images": {
+        "environment": "harborframework/terminal-bench:foodstuff-beta-activity-environment-4e8c3175f7aa3144@sha256:5177fbfb37bf67fe1a0c85f71a895ea16f5906f60f86c27fcab44be607f3875b",
+        "verifier": "harborframework/terminal-bench:foodstuff-beta-activity-verifier-befed3de24c268d9@sha256:4e45b4f49b74e2b1ee094da0ab237c512ea167f5891a88521475f2d95012ad7d"
+      },
+      "root_content_key": "sha256:0d312a33a744fea91685d3595b1ac10ef5d9ffbac3fcf7cdcc9b444881a8fb38",
+      "chains": [
+        {
+          "lane": "roots3-fb",
+          "root": "foodstuff-beta-activity__s2hWQjo",
+          "budget": 20
+        },
+        {
+          "lane": "roots3-fb",
+          "root": "foodstuff-beta-activity__p8WVqXp",
+          "budget": 20
+        },
+        {
+          "lane": "roots3-fb",
+          "root": "foodstuff-beta-activity__KsVCQH6",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "payments-pipeline-fix",
+      "images": {
+        "environment": "harborframework/terminal-bench:payments-pipeline-fix-environment-18a0d069e5ba5a20@sha256:be62f14692d1aafaaffe40c46a01b034baa53a6e333931f9705c343054398f7e",
+        "verifier": "harborframework/terminal-bench:payments-pipeline-fix-verifier-c570b6cbbabf3203@sha256:0f9eccbfc074584d8c5dfa24d6254626bf76c59609e3ba043a10a344d50e1a3c"
+      },
+      "root_content_key": "sha256:106567271b06dd9cb5855213e320ada9db0bd1c660db7e627c6c4f9b07a93804",
+      "chains": [
+        {
+          "lane": "roots13-pp",
+          "root": "payments-pipeline-fix__Fg2v3fC",
+          "budget": 20
+        },
+        {
+          "lane": "roots13-pp",
+          "root": "payments-pipeline-fix__G5pzazW",
+          "budget": 20
+        },
+        {
+          "lane": "roots13-pp",
+          "root": "payments-pipeline-fix__wncUqdN",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "glycan-ms2-elucidation",
+      "images": {
+        "environment": "harborframework/terminal-bench:glycan-ms2-elucidation-environment-bb9eb36539c5ff23@sha256:825463f0016da4d719d8a169fa76815c989f479053aabc06e35f5d5d85a583c1",
+        "verifier": "harborframework/terminal-bench:glycan-ms2-elucidation-verifier-743094642de5bfc2@sha256:afb6a4b9e33e003c76e7d5bfb9a247ac8e1664cc36f1f53392dd1fe33aa17ae8"
+      },
+      "root_content_key": "sha256:190d76cd1ca4af7b1ef378b575ee27cd10b574264a528aca303a546d77097cb4",
+      "chains": [
+        {
+          "lane": "roots7-gm",
+          "root": "glycan-ms2-elucidation__JVwvGia",
+          "budget": 20
+        },
+        {
+          "lane": "roots7-gm",
+          "root": "glycan-ms2-elucidation__XB4j2N9",
+          "budget": 20
+        },
+        {
+          "lane": "roots7-gm",
+          "root": "glycan-ms2-elucidation__QFgYyYb",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "html-js-filter",
+      "images": {
+        "environment": "harborframework/terminal-bench:html-js-filter-environment-84a8dc9541acfe09@sha256:72aefd5ceb952e93e1fbc6e14787b9b91975adc218912b73ab3fb86e335fdcbf",
+        "verifier": "harborframework/terminal-bench:html-js-filter-verifier-ac9fd00a91ed471d@sha256:dd983453dd5361f3c8b632dcaf3bca845c47670b107f10b29643c4b50afeb62a"
+      },
+      "root_content_key": "sha256:446f4b7cf4646231c04a24f8373d5e3beef3ca0c3201db66f992cef1cac4900d",
+      "chains": [
+        {
+          "lane": "roots11-hj",
+          "root": "html-js-filter__RVs9i5d",
+          "budget": 20
+        },
+        {
+          "lane": "roots11-hj",
+          "root": "html-js-filter__Q4DcDre",
+          "budget": 20
+        },
+        {
+          "lane": "roots11-hj",
+          "root": "html-js-filter__aDihr7N",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "gsea-proteomics",
+      "images": {
+        "environment": "harborframework/terminal-bench:gsea-proteomics-environment-7136c78ad59182b0@sha256:fada63d4d1036fa3e6ac03006c184e677fe9e2277dd524a264e0eb573f892d1f",
+        "verifier": "harborframework/terminal-bench:gsea-proteomics-verifier-f623d825c65f5564@sha256:97bbe5fe5cbeed012e55763cfb088d65543213a6a139968cf08b94fb1028513f"
+      },
+      "root_content_key": "sha256:02b97277cae7d4613f369128f1e6113c6bb6ed6636670919ccf2f003884dec75",
+      "chains": [
+        {
+          "lane": "trend-gs-a",
+          "root": "gsea-proteomics__mwYeuLZ",
+          "budget": 20
+        },
+        {
+          "lane": "trend-gs-b",
+          "root": "gsea-proteomics__mwYeuLZ",
+          "budget": 20
+        },
+        {
+          "lane": "trend-gs-c",
+          "root": "gsea-proteomics__mwYeuLZ",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "biped-contact-dynamics",
+      "images": {
+        "environment": "harborframework/terminal-bench:biped-contact-dynamics-environment-3d0b2d5b2223e011@sha256:ad16a57e6a031a5937dc77e9e7cc3c7aada8159ccf192731f5de783fa7667624",
+        "verifier": "harborframework/terminal-bench:biped-contact-dynamics-verifier-c9389decdbd82efc@sha256:333df062b1a4b04d0b0777aaedc61715714bb5f8f749d0a4ac0669a24842bfb3"
+      },
+      "root_content_key": "sha256:2149bae9be150a9ff29346032ae7bf3782e4f01fd6bfdf76d52190319c9539dd",
+      "chains": [
+        {
+          "lane": "roots10-bc",
+          "root": "biped-contact-dynamics__6DEuKzM",
+          "budget": 20
+        },
+        {
+          "lane": "roots10-bc",
+          "root": "biped-contact-dynamics__vmyudzm",
+          "budget": 20
+        },
+        {
+          "lane": "roots10-bc",
+          "root": "biped-contact-dynamics__CRPSoZY",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "freecad-spring-clip",
+      "images": {
+        "environment": "harborframework/terminal-bench:freecad-spring-clip-environment-857daa7d56e8af05@sha256:a0106585542716d3114bffe1dc0e492536ab032d3f2be45f0c4789ad8bae78f7",
+        "verifier": "harborframework/terminal-bench:freecad-spring-clip-verifier-2303c306f4550661@sha256:3ebc4314228ce4d15270065a0924db0dea54ebd45aa4e05e8e1e1a257b1b9488"
+      },
+      "root_content_key": "sha256:4e2c19bc4e45499fbc3699853a3f032285b2a46d8975d097f5e7b4fcf4094a80",
+      "chains": [
+        {
+          "lane": "roots2-fs",
+          "root": "freecad-spring-clip__MowrVSh",
+          "budget": 20
+        },
+        {
+          "lane": "roots2-fs",
+          "root": "freecad-spring-clip__R8iqvAj",
+          "budget": 20
+        },
+        {
+          "lane": "roots2-fs",
+          "root": "freecad-spring-clip__GuzeuQx",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "vf2-speedup-networkx",
+      "images": {
+        "environment": "harborframework/terminal-bench:vf2-speedup-networkx-environment-73a0e69b7d24da37@sha256:092389cf724b06c60a67e108c6a1cd6bcb18a9f5e1b0aba87691668d6cbfecd0",
+        "verifier": "harborframework/terminal-bench:vf2-speedup-networkx-verifier-759c5dcc555bc1ab@sha256:c2d59fdb9e18517aa9cd8025df2bee96bb080df38ac772690cde16359d922f9e"
+      },
+      "root_content_key": "sha256:b4f7646ffd3f5d5804161639578802b4f058ffc80f2f9f745133b25f5bfdc75b",
+      "chains": [
+        {
+          "lane": "trend-vf-a",
+          "root": "vf2-speedup-networkx__7bK2c3L",
+          "budget": 20
+        },
+        {
+          "lane": "trend-vf-b",
+          "root": "vf2-speedup-networkx__7bK2c3L",
+          "budget": 20
+        },
+        {
+          "lane": "trend-vf-c",
+          "root": "vf2-speedup-networkx__7bK2c3L",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "protein-autointerp-disulfide",
+      "images": {
+        "environment": "harborframework/terminal-bench:protein-autointerp-disulfide-environment-9e76839f79cb638a@sha256:66f68c5d49ef0b2d31a2f3436f13f2b76be078066839044b1d4506be51b702f4",
+        "verifier": "harborframework/terminal-bench:protein-autointerp-disulfide-verifier-21dadfd19ba60765@sha256:d26c2efef786b9542c0a5b85bfb20c99ca5fb34e3e134cc4288cac481dd4576e"
+      },
+      "root_content_key": "sha256:1d96384593e3dd67ad00a1b8b484dc7b636e4e926848101142753a7edd1b83f9",
+      "chains": [
+        {
+          "lane": "roots9-pa",
+          "root": "protein-autointerp-disulfide__r7QAAxh",
+          "budget": 20
+        },
+        {
+          "lane": "roots9-pa",
+          "root": "protein-autointerp-disulfide__adqagCc",
+          "budget": 20
+        },
+        {
+          "lane": "roots9-pa",
+          "root": "protein-autointerp-disulfide__DU6evhJ",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "bun-sourcemap-leak",
+      "images": {
+        "environment": "harborframework/terminal-bench:bun-sourcemap-leak-environment-af9a682ece894ebd@sha256:63c69d9bc2334b93f3e17662670ee3d283238029ef94542aa84eb0c91207518e",
+        "verifier": "harborframework/terminal-bench:bun-sourcemap-leak-verifier-4f21b4a5a4e1a334@sha256:5757c422d338c7b9ef9d7f008d5c8e5b98572379713aeee88cf3b3d5bdf67ea3"
+      },
+      "root_content_key": "sha256:743a161e064576acd9f23485364ce6cdf80d90a0fc79b06e80c9b2736164a592",
+      "chains": [
+        {
+          "lane": "roots3-bs",
+          "root": "bun-sourcemap-leak__AWGyw3U",
+          "budget": 20
+        },
+        {
+          "lane": "roots3-bs",
+          "root": "bun-sourcemap-leak__6aw2V5e",
+          "budget": 20
+        },
+        {
+          "lane": "roots3-bs",
+          "root": "bun-sourcemap-leak__HzphLyv",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "freecad-impeller",
+      "images": {
+        "environment": "harborframework/terminal-bench:freecad-impeller-environment-857daa7d56e8af05@sha256:8db26e0067fce1ba499bc788fdb226902903959f584c6dc82616927a7f34522f",
+        "verifier": "harborframework/terminal-bench:freecad-impeller-verifier-4b4a95b5b055e4b2@sha256:88f74667d395495b5e2bbaadd1c9e2b7bd4c3e8a667b0e2d748a7e1d69b939d1"
+      },
+      "root_content_key": "sha256:90d2121bd92d0da862b572641d6fd2ac80f507b63179ca8078f472b1073f401c",
+      "chains": [
+        {
+          "lane": "roots2-fi",
+          "root": "freecad-impeller__ry3EYjH",
+          "budget": 20
+        },
+        {
+          "lane": "roots2-fi",
+          "root": "freecad-impeller__YuYCMWv",
+          "budget": 20
+        },
+        {
+          "lane": "roots2-fi",
+          "root": "freecad-impeller__LPimWJZ",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "music-harmony",
+      "images": {
+        "environment": "harborframework/terminal-bench:music-harmony-environment-9c139576eb79ce7a@sha256:26953c07a02fdb9075dbb647f8a277e68b96bf0bed6603d9155fa3c6202167f2",
+        "verifier": "harborframework/terminal-bench:music-harmony-verifier-2faaea77d607aa40@sha256:ec35f8a983ca8c8700b868ef7fd5f0fa6d721cf5bb820e938efc6e559c67aa49"
+      },
+      "root_content_key": "sha256:9b743a3a09ece72360914079d93284519ca2382d023745b8774f76f5962eab78",
+      "chains": [
+        {
+          "lane": "roots8-mh",
+          "root": "music-harmony__SizoS6i",
+          "budget": 20
+        },
+        {
+          "lane": "roots8-mh",
+          "root": "music-harmony__oJi53ze",
+          "budget": 20
+        },
+        {
+          "lane": "roots8-mh",
+          "root": "music-harmony__5gSg2ge",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "ks-solver-cpp",
+      "images": {
+        "environment": "harborframework/terminal-bench:ks-solver-cpp-environment-51c99d0afd53676d@sha256:0675bf671a3210bf3a3cddbb8a25892d5d8ba7a7f2eced7bd711c41354b182af",
+        "verifier": "harborframework/terminal-bench:ks-solver-cpp-verifier-df928848fea91753@sha256:b039eb06e664258595691440578497ffd933d0bb4b708638f837abd0d6030010"
+      },
+      "root_content_key": "sha256:4d54e3c2eb8ce3c4b17a4f008bb6939d12527c5b96807d81519ee2f3d7b46c2c",
+      "chains": [
+        {
+          "lane": "roots9-ks",
+          "root": "ks-solver-cpp__CPHZMDf",
+          "budget": 20
+        },
+        {
+          "lane": "roots9-ks",
+          "root": "ks-solver-cpp__oqGHJ9g",
+          "budget": 20
+        },
+        {
+          "lane": "roots9-ks",
+          "root": "ks-solver-cpp__ypCKqEA",
+          "budget": 20
+        }
+      ]
+    },
+    {
+      "task": "ontology-kg-querying",
+      "images": {
+        "environment": "harborframework/terminal-bench:ontology-kg-querying-environment-754adf02ebb0aafe@sha256:c148b1263df8b40853c796440b3c9846d50a7716d342be0dcca993a093f67a49",
+        "verifier": "harborframework/terminal-bench:ontology-kg-querying-verifier-034faff24d3c2e46@sha256:722158661c83dadf49facfae89d413dbe80405896e2d780f5d8bda355ca85cb7"
+      },
+      "root_content_key": "sha256:248ac6e6657cf4a5a8cd32dce3c7a09c5d5cc62637c25acfd1f3bab789cde17f",
+      "chains": [
+        {
+          "lane": "roots7-ok",
+          "root": "ontology-kg-querying__CPLteYG",
+          "budget": 20
+        },
+        {
+          "lane": "roots7-ok",
+          "root": "ontology-kg-querying__5AzQrFB",
+          "budget": 20
+        },
+        {
+          "lane": "roots7-ok",
+          "root": "ontology-kg-querying__8Fzx57H",
+          "budget": 20
+        }
+      ]
+    }
+  ],
+  "frozen_at": "2026-12-16T05:03:30+00:00",
+  "commit": {
+    "sha": "62de3ecaee3adcee17300434e6cb7a137f4dfb73",
+    "tracked_changes": 2
+  }
+}

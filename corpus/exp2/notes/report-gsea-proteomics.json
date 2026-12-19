@@ -1,0 +1,962 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "gsea-proteomics",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    9,
+    16
+   ],
+   "censored_at": [
+    20
+   ],
+   "attempts_run": 45,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 2,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "trend-gs-a",
+   "task": "gsea-proteomics",
+   "root": "gsea-proteomics__mwYeuLZ",
+   "arm": "notes",
+   "counted": 16,
+   "first_pass": 16,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [
+    "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a2: infra (ApiRateLimitError)",
+    "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a3: infra (ApiRateLimitError)",
+    "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a16: infra (ApiRateLimitError)"
+   ],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.269,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 2,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a2-r1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.395,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 3,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a3-r1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 18.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.488,
+     "tool_calls": 27
+    },
+    {
+     "attempt": 4,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6266,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 5,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 23.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7634,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 6,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 25.5,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0203,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 7,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 24.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8186,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 8,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 19.8,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7369,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 9,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 31.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7704,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 10,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 33.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.882,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 11,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8085,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 12,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 7,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6689,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 13,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 60.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.307,
+     "tool_calls": 38
+    },
+    {
+     "attempt": 14,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 63.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5577,
+     "tool_calls": 46
+    },
+    {
+     "attempt": 15,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 60.6,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.2576,
+     "tool_calls": 57
+    },
+    {
+     "attempt": 16,
+     "job": "trend-gs-a-gsea-proteomics__mwYeuLZ-notes-a16-r1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 40.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 16,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3494,
+     "tool_calls": 38
+    }
+   ]
+  },
+  {
+   "run": "trend-gs-b",
+   "task": "gsea-proteomics",
+   "root": "gsea-proteomics__mwYeuLZ",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [
+    "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a8: infra (ApiRateLimitError)",
+    "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a15: infra (ApiRateLimitError)",
+    "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a18: infra (ApiRateLimitError)"
+   ],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2946,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 2,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4254,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 3,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3573,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 4,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6558,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 5,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 19.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6082,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 6,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 39.5,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0149,
+     "tool_calls": 44
+    },
+    {
+     "attempt": 7,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 40.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0981,
+     "tool_calls": 37
+    },
+    {
+     "attempt": 8,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a8-r1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 26.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6742,
+     "tool_calls": 33
+    },
+    {
+     "attempt": 9,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 240.9,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0224,
+     "tool_calls": 61
+    },
+    {
+     "attempt": 10,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 42.0,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0132,
+     "tool_calls": 54
+    },
+    {
+     "attempt": 11,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 30.7,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5976,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 12,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 37.9,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0752,
+     "tool_calls": 36
+    },
+    {
+     "attempt": 13,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 54.2,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.4462,
+     "tool_calls": 46
+    },
+    {
+     "attempt": 14,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 25.0,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7774,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 15,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a15-r1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 72.4,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.3824,
+     "tool_calls": 77
+    },
+    {
+     "attempt": 16,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 57.4,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.6023,
+     "tool_calls": 51
+    },
+    {
+     "attempt": 17,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 7,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6139,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 18,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a18-r1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 41.0,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3335,
+     "tool_calls": 51
+    },
+    {
+     "attempt": 19,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 67.0,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.0704,
+     "tool_calls": 59
+    },
+    {
+     "attempt": 20,
+     "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 21.7,
+     "prompt_delivered": true,
+     "notes_missing": [
+      9
+     ],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9142,
+     "tool_calls": 29
+    }
+   ]
+  },
+  {
+   "run": "trend-gs-c",
+   "task": "gsea-proteomics",
+   "root": "gsea-proteomics__mwYeuLZ",
+   "arm": "notes",
+   "counted": 9,
+   "first_pass": 9,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-gs-c-gsea-proteomics__mwYeuLZ-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2735,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 2,
+     "job": "trend-gs-c-gsea-proteomics__mwYeuLZ-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 19.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4439,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 3,
+     "job": "trend-gs-c-gsea-proteomics__mwYeuLZ-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 18.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.451,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 4,
+     "job": "trend-gs-c-gsea-proteomics__mwYeuLZ-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 54.5,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8525,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 5,
+     "job": "trend-gs-c-gsea-proteomics__mwYeuLZ-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4572,
+     "tool_calls": 20
+    },
+    {
+     "attempt": 6,
+     "job": "trend-gs-c-gsea-proteomics__mwYeuLZ-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 28.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7508,
+     "tool_calls": 27
+    },
+    {
+     "attempt": 7,
+     "job": "trend-gs-c-gsea-proteomics__mwYeuLZ-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 24.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.488,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 8,
+     "job": "trend-gs-c-gsea-proteomics__mwYeuLZ-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 24.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8038,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 9,
+     "job": "trend-gs-c-gsea-proteomics__mwYeuLZ-notes-a9",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 48.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 16,
+     "checks_total": 16,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5037,
+     "tool_calls": 50
+    }
+   ]
+  }
+ ]
+}

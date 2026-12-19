@@ -217,3 +217,13 @@ Adds a seventh arm to ADR-0016, ADR-0022, ADR-0026, and ADR-0027 and changes non
 
 - `uv run pytest -q`: 1521 passed, 2 skipped; `ruff format --check` and `ruff check` clean.
 - The removal itself is `prune_carried`, which the `state` arm's run used on 984 attempts; its first use for this arm is the run's first task.
+
+## Validation (2026-12-19): the arm's run on the 23 recorded tasks
+
+- `trajlab exp2 tasks run --out corpus/exp2/notes`, 2026-12-16 00:03 to 2026-12-19 02:35 EST at `62de3ec`: all 23 tasks accepted, 69 chains, 695 counted attempts, `api_key_sources` `["none"]` on every one; notes passed 49 of 69 chains (record-only 46, record-engine 46, control 28, state 27).
+  The record is `docs/experiments/exp2/2026-12-16_notes-arm-chains.md`.
+- Item 11 held the disk: every finished attempt's images were removed when it was recorded (`pruned.json` in each of the trial dirs).
+  It does not cover an attempt still running: one gsea-proteomics attempt took the host to 14 GB free and was paused by hand (`corpus/exp2/notes/interventions.json`), and the host saw the pruned space only after the VM's trim.
+- Item 3's rule for the closing message has a case this ADR did not foresee: an attempt the agent's safety check refused ends on the CLI's error text, which is then listed as its closing message.
+  32 counted attempts were refused; of the 85 attempts with a refused attempt in their list 23 were refused, against 9 of the 610 without one.
+  The rule was not changed during the run; changing it is an amendment and a new run.

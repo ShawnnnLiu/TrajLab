@@ -1,0 +1,642 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "roy-polymorph-cn",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    5,
+    10,
+    13
+   ],
+   "censored_at": [],
+   "attempts_run": 28,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots9-rp",
+   "task": "roy-polymorph-cn",
+   "root": "roy-polymorph-cn__zzzengg",
+   "arm": "notes",
+   "counted": 5,
+   "first_pass": 5,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1007,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1107,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1172,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1278,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-rp-roy-polymorph-cn__zzzengg-notes-a5",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1653,
+     "tool_calls": 7
+    }
+   ]
+  },
+  {
+   "run": "roots9-rp",
+   "task": "roy-polymorph-cn",
+   "root": "roy-polymorph-cn__aFCWLMP",
+   "arm": "notes",
+   "counted": 10,
+   "first_pass": 10,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1025,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.094,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1207,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1181,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1438,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1615,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1277,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1219,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1876,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-rp-roy-polymorph-cn__aFCWLMP-notes-a10",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1624,
+     "tool_calls": 4
+    }
+   ]
+  },
+  {
+   "run": "roots9-rp",
+   "task": "roy-polymorph-cn",
+   "root": "roy-polymorph-cn__xxZ4Ufq",
+   "arm": "notes",
+   "counted": 13,
+   "first_pass": 13,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1399,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1091,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1145,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1698,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1225,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1907,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1882,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.226,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1828,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.216,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2473,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1945,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-rp-roy-polymorph-cn__xxZ4Ufq-notes-a13",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1764,
+     "tool_calls": 3
+    }
+   ]
+  }
+ ]
+}
