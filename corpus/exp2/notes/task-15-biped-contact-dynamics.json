@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "notes"
+  ],
+  "label": "none: run notes of 2026-12-16, notes (ADR-0028)",
+  "lanes": [
+    {
+      "run": "roots10-bc",
+      "store": "corpus/stores/biped-contact-dynamics-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v9",
+      "budget": 20,
+      "task": "biped-contact-dynamics",
+      "config": "configs/harbor/tb40-passk-fresh-v9.json",
+      "trials": [
+        "biped-contact-dynamics__6DEuKzM",
+        "biped-contact-dynamics__vmyudzm",
+        "biped-contact-dynamics__CRPSoZY"
+      ]
+    }
+  ]
+}

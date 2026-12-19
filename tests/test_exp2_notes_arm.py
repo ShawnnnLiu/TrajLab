@@ -412,6 +412,49 @@ def test_a_timed_out_attempt_is_listed_as_one_without_a_closing_message(
     assert [row.notes_missing for row in chains.read_attempts(chain)] == [(), (1,), (1,)]
 
 
+def test_pruning_removes_the_images_of_an_attempt_whose_arm_reads_none(
+    corpus: dict[str, Path],  # noqa: F811
+    tmp_path: Path,
+) -> None:
+    pruned: list[tuple[str, dict[str, Any]]] = []
+
+    def prune(trial_dir: Path, **kw: Any) -> int:
+        pruned.append((trial_dir.parent.name, kw))
+        return 2
+
+    harbor = FakeHarbor({f"t-exp2-{ROOT_TRIAL}-notes-a2": "pass"})
+    runner = notes_runner(corpus, tmp_path, harbor, prune_ingested=True, prune_carried=prune)
+    run_until_done(runner)
+    # Every attempt of both arms, the passed one included, once it is recorded; never the root.
+    assert sorted(name for name, _ in pruned) == sorted(name for name, _ in harbor.launched)
+    assert len(pruned) == 5 and not any(ROOT_TRIAL == name for name, _ in pruned)
+    assert all(kw == {"keep_final": False, "reason": chains.UNUSED_REASON} for _, kw in pruned)
+    # It is the owner's opt-in: without it, nothing is removed.
+    quiet = notes_runner(corpus, tmp_path / "kept", FakeHarbor(), prune_carried=prune)
+    run_until_done(quiet)
+    assert len(pruned) == 5
+
+
+def test_the_pruned_file_says_why_the_images_went(tmp_path: Path) -> None:
+    trial = as_attempt(copy_trial(tmp_path / "job"))
+    removed: list[str] = []
+    options: dict[str, Any] = {
+        "tag_lookup": lambda image_id: image_id,
+        "remove_image": lambda tag: removed.append(tag) is None,
+    }
+    assert (
+        chains.prune_carried(trial, keep_final=False, reason=chains.UNUSED_REASON, **options) == 2
+    )
+    found = json.loads((trial / "agent" / "checkpoints" / "pruned.json").read_text())
+    assert found["reason"] == chains.UNUSED_REASON and found["kept_seq"] is None
+    assert [entry["seq"] for entry in found["removed"]] == [1, 2] and len(removed) == 2
+    # The checkpoint records stay: only the images are gone.
+    assert (
+        len((trial / "agent" / "checkpoints" / "checkpoints.jsonl").read_text().splitlines()) == 2
+    )
+    assert chains.CARRIED_REASON != chains.UNUSED_REASON
+
+
 # -- before the run ----------------------------------------------------------------------------
 
 

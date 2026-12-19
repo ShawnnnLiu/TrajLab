@@ -1,0 +1,523 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "wal-recovery-ordering",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    7,
+    7,
+    7
+   ],
+   "censored_at": [],
+   "attempts_run": 21,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots4-wr",
+   "task": "wal-recovery-ordering",
+   "root": "wal-recovery-ordering__yTJbbKx",
+   "arm": "notes",
+   "counted": 7,
+   "first_pass": 7,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2238,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 2,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2286,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2371,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 4,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2895,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 5,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3518,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 6,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 96,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3222,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 7,
+     "job": "roots4-wr-wal-recovery-ordering__yTJbbKx-notes-a7",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 97,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4173,
+     "tool_calls": 11
+    }
+   ]
+  },
+  {
+   "run": "roots4-wr",
+   "task": "wal-recovery-ordering",
+   "root": "wal-recovery-ordering__Us63h7N",
+   "arm": "notes",
+   "counted": 7,
+   "first_pass": 7,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1646,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 95,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2235,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 96,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2136,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 4,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 96,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1994,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 5,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 96,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2239,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 6,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2369,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 7,
+     "job": "roots4-wr-wal-recovery-ordering__Us63h7N-notes-a7",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 97,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3287,
+     "tool_calls": 6
+    }
+   ]
+  },
+  {
+   "run": "roots4-wr",
+   "task": "wal-recovery-ordering",
+   "root": "wal-recovery-ordering__jQ8pDsF",
+   "arm": "notes",
+   "counted": 7,
+   "first_pass": 7,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.231,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 2,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2302,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 3,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2762,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 4,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 94,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3169,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 5,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 96,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3309,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 6,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 96,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3746,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 7,
+     "job": "roots4-wr-wal-recovery-ordering__jQ8pDsF-notes-a7",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 97,
+     "checks_total": 97,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4814,
+     "tool_calls": 12
+    }
+   ]
+  }
+ ]
+}

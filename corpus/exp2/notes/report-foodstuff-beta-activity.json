@@ -1,0 +1,608 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "foodstuff-beta-activity",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    4,
+    11,
+    11
+   ],
+   "censored_at": [],
+   "attempts_run": 26,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots3-fb",
+   "task": "foodstuff-beta-activity",
+   "root": "foodstuff-beta-activity__s2hWQjo",
+   "arm": "notes",
+   "counted": 4,
+   "first_pass": 4,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1856,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1302,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2079,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-fb-foodstuff-beta-activity__s2hWQjo-notes-a4",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1957,
+     "tool_calls": 4
+    }
+   ]
+  },
+  {
+   "run": "roots3-fb",
+   "task": "foodstuff-beta-activity",
+   "root": "foodstuff-beta-activity__p8WVqXp",
+   "arm": "notes",
+   "counted": 11,
+   "first_pass": 11,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1207,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1414,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2299,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2479,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2238,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1479,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3038,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2675,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1654,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3412,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-fb-foodstuff-beta-activity__p8WVqXp-notes-a11",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1847,
+     "tool_calls": 3
+    }
+   ]
+  },
+  {
+   "run": "roots3-fb",
+   "task": "foodstuff-beta-activity",
+   "root": "foodstuff-beta-activity__KsVCQH6",
+   "arm": "notes",
+   "counted": 11,
+   "first_pass": 11,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1741,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1479,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1241,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1442,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1557,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1937,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2825,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2591,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2327,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2781,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-fb-foodstuff-beta-activity__KsVCQH6-notes-a11",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2429,
+     "tool_calls": 4
+    }
+   ]
+  }
+ ]
+}

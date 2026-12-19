@@ -1573,7 +1573,8 @@ def exp2_run(
         typer.Option(
             "--prune-ingested",
             help="Remove a failed retry's checkpoint images once its rows are in its chain's "
-            "store and the bundle verifies. Off by default: the owner decides (ADR-0022).",
+            "store and the bundle verifies, and those of an attempt whose arm reads none "
+            "(control, notes) once it is recorded. Off by default: the owner decides (ADR-0022).",
         ),
     ] = False,
     retry_failed_ingests: Annotated[
@@ -1754,7 +1755,8 @@ def exp2_chains_run(
         typer.Option(
             "--prune-ingested",
             help="Remove a failed attempt's checkpoint images once it is in its chain's store "
-            "(ADR-0022's opt-in), and a state retry's once no attempt starts from them.",
+            "(ADR-0022's opt-in), a state retry's once no attempt starts from them, and those "
+            "of an attempt whose arm reads none (control, notes) once it is recorded.",
         ),
     ] = False,
 ) -> None:

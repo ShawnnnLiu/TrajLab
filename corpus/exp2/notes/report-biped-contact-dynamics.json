@@ -1,0 +1,234 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "biped-contact-dynamics",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    1,
+    1,
+    2
+   ],
+   "censored_at": [],
+   "attempts_run": 4,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots10-bc",
+   "task": "biped-contact-dynamics",
+   "root": "biped-contact-dynamics__6DEuKzM",
+   "arm": "notes",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 95.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 5.7878,
+     "tool_calls": 114
+    },
+    {
+     "attempt": 2,
+     "job": "roots10-bc-biped-contact-dynamics__6DEuKzM-notes-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 47.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 4.4436,
+     "tool_calls": 65
+    }
+   ]
+  },
+  {
+   "run": "roots10-bc",
+   "task": "biped-contact-dynamics",
+   "root": "biped-contact-dynamics__vmyudzm",
+   "arm": "notes",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots10-bc-biped-contact-dynamics__vmyudzm-notes-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 114.8,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.9398,
+     "tool_calls": 99
+    }
+   ]
+  },
+  {
+   "run": "roots10-bc",
+   "task": "biped-contact-dynamics",
+   "root": "biped-contact-dynamics__CRPSoZY",
+   "arm": "notes",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots10-bc-biped-contact-dynamics__CRPSoZY-notes-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 48.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.4157,
+     "tool_calls": 61
+    }
+   ]
+  }
+ ]
+}

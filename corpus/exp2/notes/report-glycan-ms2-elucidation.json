@@ -1,0 +1,1085 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "glycan-ms2-elucidation",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    16,
+    18
+   ],
+   "censored_at": [
+    20
+   ],
+   "attempts_run": 54,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 2,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots7-gm",
+   "task": "glycan-ms2-elucidation",
+   "root": "glycan-ms2-elucidation__JVwvGia",
+   "arm": "notes",
+   "counted": 18,
+   "first_pass": 18,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2645,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4727,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4134,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.479,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5943,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3955,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3679,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7069,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.533,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4496,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2927,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4056,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5436,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7363,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4434,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5578,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 17,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5733,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 18,
+     "job": "roots7-gm-glycan-ms2-elucidation__JVwvGia-notes-a18",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4673,
+     "tool_calls": 8
+    }
+   ]
+  },
+  {
+   "run": "roots7-gm",
+   "task": "glycan-ms2-elucidation",
+   "root": "glycan-ms2-elucidation__XB4j2N9",
+   "arm": "notes",
+   "counted": 16,
+   "first_pass": 16,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3523,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.35,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3191,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3791,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3806,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.517,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4267,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0622,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.405,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3481,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3674,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4215,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3995,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7993,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3651,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-gm-glycan-ms2-elucidation__XB4j2N9-notes-a16",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 12,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5709,
+     "tool_calls": 15
+    }
+   ]
+  },
+  {
+   "run": "roots7-gm",
+   "task": "glycan-ms2-elucidation",
+   "root": "glycan-ms2-elucidation__QFgYyYb",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3245,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5027,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3878,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4733,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4428,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4902,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3572,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4703,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3785,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4359,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5011,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6776,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.9243,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6017,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 2,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4174,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5101,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 17,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4944,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 18,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4348,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 19,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5465,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 20,
+     "job": "roots7-gm-glycan-ms2-elucidation__QFgYyYb-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 12,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6073,
+     "tool_calls": 15
+    }
+   ]
+  }
+ ]
+}

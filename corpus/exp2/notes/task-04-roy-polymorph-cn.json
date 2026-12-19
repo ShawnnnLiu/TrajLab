@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "notes"
+  ],
+  "label": "none: run notes of 2026-12-16, notes (ADR-0028)",
+  "lanes": [
+    {
+      "run": "roots9-rp",
+      "store": "corpus/stores/roy-polymorph-cn-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v9",
+      "budget": 20,
+      "task": "roy-polymorph-cn",
+      "config": "configs/harbor/tb40-passk-fresh-v9.json",
+      "trials": [
+        "roy-polymorph-cn__zzzengg",
+        "roy-polymorph-cn__aFCWLMP",
+        "roy-polymorph-cn__xxZ4Ufq"
+      ]
+    }
+  ]
+}

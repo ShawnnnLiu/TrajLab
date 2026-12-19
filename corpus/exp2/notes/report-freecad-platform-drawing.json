@@ -1,0 +1,286 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "freecad-platform-drawing",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    1,
+    2,
+    5
+   ],
+   "censored_at": [],
+   "attempts_run": 8,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots7-fp",
+   "task": "freecad-platform-drawing",
+   "root": "freecad-platform-drawing__GNv7SLw",
+   "arm": "notes",
+   "counted": 5,
+   "first_pass": 5,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.8412620434288561,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1423,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.8376408253624285,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.138,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.6558103952056394,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1952,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.8991269285559805,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2315,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-fp-freecad-platform-drawing__GNv7SLw-notes-a5",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 1.0,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4458,
+     "tool_calls": 16
+    }
+   ]
+  },
+  {
+   "run": "roots7-fp",
+   "task": "freecad-platform-drawing",
+   "root": "freecad-platform-drawing__QchNvkk",
+   "arm": "notes",
+   "counted": 2,
+   "first_pass": 2,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-fp-freecad-platform-drawing__QchNvkk-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.7895,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2129,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-fp-freecad-platform-drawing__QchNvkk-notes-a2",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.9474,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2097,
+     "tool_calls": 10
+    }
+   ]
+  },
+  {
+   "run": "roots7-fp",
+   "task": "freecad-platform-drawing",
+   "root": "freecad-platform-drawing__59ZCEyD",
+   "arm": "notes",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-fp-freecad-platform-drawing__59ZCEyD-notes-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 1.0,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1152,
+     "tool_calls": 3
+    }
+   ]
+  }
+ ]
+}

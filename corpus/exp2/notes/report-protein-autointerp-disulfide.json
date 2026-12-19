@@ -1,0 +1,1186 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "protein-autointerp-disulfide",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots9-pa",
+   "task": "protein-autointerp-disulfide",
+   "root": "protein-autointerp-disulfide__r7QAAxh",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1031,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.137,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2886,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1835,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1709,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1363,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1767,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2784,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2506,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2853,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1861,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.235,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1585,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1896,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2354,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1567,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2786,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1708,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2334,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-pa-protein-autointerp-disulfide__r7QAAxh-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2165,
+     "tool_calls": 3
+    }
+   ]
+  },
+  {
+   "run": "roots9-pa",
+   "task": "protein-autointerp-disulfide",
+   "root": "protein-autointerp-disulfide__adqagCc",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.089,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1265,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1658,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2211,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2343,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1872,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2407,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2416,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1168,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3027,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3508,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2215,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.174,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2832,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.345,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3477,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3269,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3144,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1867,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-pa-protein-autointerp-disulfide__adqagCc-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2579,
+     "tool_calls": 3
+    }
+   ]
+  },
+  {
+   "run": "roots9-pa",
+   "task": "protein-autointerp-disulfide",
+   "root": "protein-autointerp-disulfide__DU6evhJ",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.092,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 2,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0925,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 3,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1177,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 4,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1622,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 5,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0745,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 6,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1013,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 7,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0814,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 8,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0857,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 9,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2854,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 10,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0813,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 11,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0807,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 12,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1718,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 13,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0968,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 14,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0915,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 15,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0791,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 16,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0842,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 17,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0905,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 18,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0806,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 19,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 0,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.0791,
+     "tool_calls": 2
+    },
+    {
+     "attempt": 20,
+     "job": "roots9-pa-protein-autointerp-disulfide__DU6evhJ-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 1.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 1,
+     "checks_total": 2,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1664,
+     "tool_calls": 3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,609 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "mvcc-lsm-compaction",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    1,
+    5
+   ],
+   "censored_at": [
+    20
+   ],
+   "attempts_run": 26,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 2,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 2,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "trend-mv-a",
+   "task": "mvcc-lsm-compaction",
+   "root": "mvcc-lsm-compaction__tBuSNjq",
+   "arm": "notes",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-mv-a-mvcc-lsm-compaction__tBuSNjq-notes-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1126,
+     "tool_calls": 4
+    }
+   ]
+  },
+  {
+   "run": "trend-mv-b",
+   "task": "mvcc-lsm-compaction",
+   "root": "mvcc-lsm-compaction__tBuSNjq",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.148,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1435,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1614,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 4,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1785,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 5,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2489,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 6,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1835,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 7,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2858,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 8,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5305,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 9,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3245,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 10,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2332,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 11,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4944,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 12,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.667,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 13,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3766,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 14,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4038,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 15,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 13,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2841,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 16,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6896,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 17,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.018,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 18,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4976,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 19,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5707,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 20,
+     "job": "trend-mv-b-mvcc-lsm-compaction__tBuSNjq-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 14,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.566,
+     "tool_calls": 8
+    }
+   ]
+  },
+  {
+   "run": "trend-mv-c",
+   "task": "mvcc-lsm-compaction",
+   "root": "mvcc-lsm-compaction__tBuSNjq",
+   "arm": "notes",
+   "counted": 5,
+   "first_pass": 5,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1107,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 2,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1473,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 3,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1874,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 4,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2183,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 5,
+     "job": "trend-mv-c-mvcc-lsm-compaction__tBuSNjq-notes-a5",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 15,
+     "checks_total": 15,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.168,
+     "tool_calls": 3
+    }
+   ]
+  }
+ ]
+}
