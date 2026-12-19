@@ -606,7 +606,9 @@ def per_task(data: Data, out: Path) -> dict[str, Any]:
             for a in data.arms
         ],
         loc="upper right", bbox_to_anchor=(0.97, 1.0), ncols=len(data.arms), frameon=False,
-        labelcolor=INK, handletextpad=0.3, columnspacing=1.2,
+        labelcolor=INK, handletextpad=0.3 if len(data.arms) < 5 else 0.0,
+        # Five arms in one row are wider than the column at the spacing four are drawn with.
+        columnspacing=1.2 if len(data.arms) < 5 else 0.35,
     )  # fmt: skip
     save(fig, out, "per_task_pairs")
     return {"order_bottom_to_top": order, "chains_resolved": counts}
