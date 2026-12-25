@@ -1,0 +1,506 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "cargo-flight-dispatch",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    6,
+    7,
+    7
+   ],
+   "censored_at": [],
+   "attempts_run": 20,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots2-cf",
+   "task": "cargo-flight-dispatch",
+   "root": "cargo-flight-dispatch__bSzbWSE",
+   "arm": "notes",
+   "counted": 7,
+   "first_pass": 7,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4479,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3561,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.798,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7002,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8983,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5391,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-cf-cargo-flight-dispatch__bSzbWSE-notes-a7",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5288,
+     "tool_calls": 5
+    }
+   ]
+  },
+  {
+   "run": "roots2-cf",
+   "task": "cargo-flight-dispatch",
+   "root": "cargo-flight-dispatch__bDs5eTh",
+   "arm": "notes",
+   "counted": 6,
+   "first_pass": 6,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 20,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4669,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4555,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.264,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.776,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7647,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-cf-cargo-flight-dispatch__bDs5eTh-notes-a6",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5874,
+     "tool_calls": 8
+    }
+   ]
+  },
+  {
+   "run": "roots2-cf",
+   "task": "cargo-flight-dispatch",
+   "root": "cargo-flight-dispatch__mgPKvT9",
+   "arm": "notes",
+   "counted": 7,
+   "first_pass": 7,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 20,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.633,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 21,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5322,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5456,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 19,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.765,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 22,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8443,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 24,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5982,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-cf-cargo-flight-dispatch__mgPKvT9-notes-a7",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 27,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0477,
+     "tool_calls": 13
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "notes"
+  ],
+  "label": "none: run notes of 2026-12-16, notes (ADR-0028)",
+  "lanes": [
+    {
+      "run": "roots6-av",
+      "store": "corpus/stores/atrx-vep-crispr-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v5",
+      "budget": 20,
+      "task": "atrx-vep-crispr",
+      "config": "configs/harbor/tb40-passk-fresh-v5.json",
+      "trials": [
+        "atrx-vep-crispr__V525sES",
+        "atrx-vep-crispr__2rQmNqC",
+        "atrx-vep-crispr__6zUStrp"
+      ]
+    }
+  ]
+}

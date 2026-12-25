@@ -1,0 +1,1066 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "freecad-impeller",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots2-fi",
+   "task": "freecad-impeller",
+   "root": "freecad-impeller__ry3EYjH",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0638597519028966,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2608,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.02492944955830737,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1827,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759520289109669,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4477,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07271039646710536,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3776,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2869,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759515568268589,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4414,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3616,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07325117942742514,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3011,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759515698852005,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3883,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.1142036083282264,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4468,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.24253928787561957,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7088,
+     "tool_calls": 18
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4948,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.1117847334426258,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3662,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6764,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4836,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0346019370483381,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3496,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.1164289973842955,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4394,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759516124306754,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7982,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759696758346702,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3524,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fi-freecad-impeller__ry3EYjH-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11759515355189193,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8649,
+     "tool_calls": 14
+    }
+   ]
+  },
+  {
+   "run": "roots2-fi",
+   "task": "freecad-impeller",
+   "root": "freecad-impeller__YuYCMWv",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0638597519028966,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1712,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0782604819761902,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5259,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07826054294121157,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3752,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07874820956418767,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3857,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.11846337369387784,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4921,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07874820956418767,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4378,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.41761270458607797,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4505,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2771,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07874820956418767,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3908,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07874820956418767,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4589,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07874820956418767,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3405,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07874820938147038,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.458,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07826054294121157,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2927,
+     "tool_calls": 4
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07874820956418767,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5188,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.066786005235505,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.44,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07936384563368064,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4302,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07874820956418767,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6303,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07874820956418767,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4641,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.03756771118915104,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.601,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fi-freecad-impeller__YuYCMWv-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3482,
+     "tool_calls": 3
+    }
+   ]
+  },
+  {
+   "run": "roots2-fi",
+   "task": "freecad-impeller",
+   "root": "freecad-impeller__LPimWJZ",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07733544984286211,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.281,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 2,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.06746392909196597,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2949,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 3,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0782604819761902,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.426,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 4,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07826054302340402,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3572,
+     "tool_calls": 17
+    },
+    {
+     "attempt": 5,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.03460226480606681,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3186,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 6,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 25.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0782605427123002,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.8149,
+     "tool_calls": 30
+    },
+    {
+     "attempt": 7,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0782604819761902,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3743,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 8,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.06385979596571176,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.337,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 9,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0782604819761902,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5821,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 10,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07826054294121157,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5396,
+     "tool_calls": 21
+    },
+    {
+     "attempt": 11,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.3013379075894626,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4521,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 12,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.06746392909196595,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6917,
+     "tool_calls": 19
+    },
+    {
+     "attempt": 13,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3648,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 14,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6172,
+     "tool_calls": 22
+    },
+    {
+     "attempt": 15,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.07826054294121157,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3777,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 16,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0638597519028966,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4396,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 17,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.06385979596571181,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3796,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 18,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.16656249486804495,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3298,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 19,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.06385975014958772,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3224,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 20,
+     "job": "roots2-fi-freecad-impeller__LPimWJZ-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": 0.0638597519028966,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6482,
+     "tool_calls": 14
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "budget": 10,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "layout-config-recreation2",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    1,
+    1,
+    1
+   ],
+   "censored_at": [],
+   "attempts_run": 3,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 3,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 3,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots5-lc",
+   "task": "layout-config-recreation2",
+   "root": "layout-config-recreation2__mX4cMaF",
+   "arm": "notes",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 10,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots5-lc-layout-config-recreation2__mX4cMaF-notes-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 42.1,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 9,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.1043,
+     "tool_calls": 56
+    }
+   ]
+  },
+  {
+   "run": "roots5-lc",
+   "task": "layout-config-recreation2",
+   "root": "layout-config-recreation2__oSM85xp",
+   "arm": "notes",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 10,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots5-lc-layout-config-recreation2__oSM85xp-notes-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 37.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 9,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.0005,
+     "tool_calls": 55
+    }
+   ]
+  },
+  {
+   "run": "roots5-lc",
+   "task": "layout-config-recreation2",
+   "root": "layout-config-recreation2__EGoEQ8h",
+   "arm": "notes",
+   "counted": 1,
+   "first_pass": 1,
+   "budget": 10,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots5-lc-layout-config-recreation2__EGoEQ8h-notes-a1",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 48.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 9,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.6579,
+     "tool_calls": 78
+    }
+   ]
+  }
+ ]
+}

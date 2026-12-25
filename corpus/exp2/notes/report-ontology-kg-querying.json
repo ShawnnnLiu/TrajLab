@@ -1,0 +1,1186 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "ontology-kg-querying",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [],
+   "censored_at": [
+    20,
+    20,
+    20
+   ],
+   "attempts_run": 60,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 0,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots7-ok",
+   "task": "ontology-kg-querying",
+   "root": "ontology-kg-querying__CPLteYG",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5529,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5753,
+     "tool_calls": 29
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2411,
+     "tool_calls": 23
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8273,
+     "tool_calls": 35
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.703,
+     "tool_calls": 30
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.3512,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.3779,
+     "tool_calls": 45
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.7922,
+     "tool_calls": 28
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.9105,
+     "tool_calls": 57
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8689,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 15.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.9236,
+     "tool_calls": 46
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.7938,
+     "tool_calls": 28
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.042,
+     "tool_calls": 35
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 18.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.5638,
+     "tool_calls": 59
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6842,
+     "tool_calls": 56
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.1301,
+     "tool_calls": 41
+    },
+    {
+     "attempt": 17,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.3009,
+     "tool_calls": 41
+    },
+    {
+     "attempt": 18,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.9333,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 19,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 15.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.4267,
+     "tool_calls": 49
+    },
+    {
+     "attempt": 20,
+     "job": "roots7-ok-ontology-kg-querying__CPLteYG-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.8564,
+     "tool_calls": 47
+    }
+   ]
+  },
+  {
+   "run": "roots7-ok",
+   "task": "ontology-kg-querying",
+   "root": "ontology-kg-querying__5AzQrFB",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 11.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.9456,
+     "tool_calls": 38
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.677,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6308,
+     "tool_calls": 52
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.0498,
+     "tool_calls": 38
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5343,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.4362,
+     "tool_calls": 50
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5167,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8394,
+     "tool_calls": 27
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 18.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.5724,
+     "tool_calls": 60
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.0768,
+     "tool_calls": 57
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.1283,
+     "tool_calls": 32
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6668,
+     "tool_calls": 46
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.6469,
+     "tool_calls": 50
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.9427,
+     "tool_calls": 33
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 16.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.7858,
+     "tool_calls": 47
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8526,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 17,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.4157,
+     "tool_calls": 61
+    },
+    {
+     "attempt": 18,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.4719,
+     "tool_calls": 47
+    },
+    {
+     "attempt": 19,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.6708,
+     "tool_calls": 68
+    },
+    {
+     "attempt": 20,
+     "job": "roots7-ok-ontology-kg-querying__5AzQrFB-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 14.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.8988,
+     "tool_calls": 55
+    }
+   ]
+  },
+  {
+   "run": "roots7-ok",
+   "task": "ontology-kg-querying",
+   "root": "ontology-kg-querying__8Fzx57H",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.454,
+     "tool_calls": 28
+    },
+    {
+     "attempt": 2,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.6378,
+     "tool_calls": 35
+    },
+    {
+     "attempt": 3,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2469,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 4,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.1214,
+     "tool_calls": 38
+    },
+    {
+     "attempt": 5,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.6131,
+     "tool_calls": 31
+    },
+    {
+     "attempt": 6,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.2911,
+     "tool_calls": 26
+    },
+    {
+     "attempt": 7,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 11,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.919,
+     "tool_calls": 34
+    },
+    {
+     "attempt": 8,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.3788,
+     "tool_calls": 45
+    },
+    {
+     "attempt": 9,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 27.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.6852,
+     "tool_calls": 60
+    },
+    {
+     "attempt": 10,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 8.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.5355,
+     "tool_calls": 25
+    },
+    {
+     "attempt": 11,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 13.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.26,
+     "tool_calls": 37
+    },
+    {
+     "attempt": 12,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 24.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.2603,
+     "tool_calls": 60
+    },
+    {
+     "attempt": 13,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 22.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 8,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 4.1015,
+     "tool_calls": 69
+    },
+    {
+     "attempt": 14,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8029,
+     "tool_calls": 30
+    },
+    {
+     "attempt": 15,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 10.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.8691,
+     "tool_calls": 30
+    },
+    {
+     "attempt": 16,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.0364,
+     "tool_calls": 37
+    },
+    {
+     "attempt": 17,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 9.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 1.6801,
+     "tool_calls": 24
+    },
+    {
+     "attempt": 18,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 18.4,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.2415,
+     "tool_calls": 48
+    },
+    {
+     "attempt": 19,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 17.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 3.3324,
+     "tool_calls": 64
+    },
+    {
+     "attempt": 20,
+     "job": "roots7-ok-ontology-kg-querying__8Fzx57H-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 12.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 9,
+     "checks_total": 13,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 2.1412,
+     "tool_calls": 32
+    }
+   ]
+  }
+ ]
+}

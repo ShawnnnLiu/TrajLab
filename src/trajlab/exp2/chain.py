@@ -401,19 +401,34 @@ def prune_ingested(
     return len(removed)
 
 
+CARRIED_REASON = (
+    "a state retry's checkpoints, but the last while the next attempt needs it (trajlab exp2 "
+    "run --prune-ingested, ADR-0026)"
+)
+# An arm that builds no store and carries no files (control, notes): nothing reads an attempt's
+# checkpoint images, and they would fill the disk before the task's clean step (ADR-0028,
+# amendment of 2026-12-16).
+UNUSED_REASON = (
+    "an attempt of an arm that builds no store and carries no files: nothing reads its "
+    "checkpoints (--prune-ingested, ADR-0028)"
+)
+
+
 def prune_carried(
     trial_dir: Path,
     *,
     keep_final: bool,
+    reason: str = CARRIED_REASON,
     tag_lookup: Callable[[str], str | None] = checkpoint_tag,
     remove_image: Callable[[str], bool] = remove_checkpoint_image,
 ) -> int:
     """Remove the checkpoint images of a `state` retry (ADR-0026): all of them, or with
     `keep_final` all but its last, which the next attempt starts from. It is called again
-    without `keep_final` once that attempt is counted. Opt-in, as `prune_ingested` is, and never
-    called on a root failure. Every checkpoint record stays; `agent/checkpoints/pruned.json`
-    lists what was removed and, in `kept_seq`, the checkpoint kept. Returns the number removed
-    by this call."""
+    without `keep_final` once that attempt is counted. With `UNUSED_REASON` and no
+    `keep_final`, it removes every checkpoint image of an attempt whose arm reads none of them
+    (ADR-0028). Opt-in, as `prune_ingested` is, and never called on a root failure. Every
+    checkpoint record stays; `agent/checkpoints/pruned.json` lists what was removed, why, and,
+    in `kept_seq`, the checkpoint kept. Returns the number removed by this call."""
     directory = trial_dir / "agent" / CHECKPOINTS_DIRNAME
     records = sorted(_records(trial_dir), key=lambda record: record.seq)
     if not records:
@@ -434,8 +449,7 @@ def prune_carried(
             {
                 "kept_seq": kept,
                 "removed": [*before, *removed],
-                "reason": "a state retry's checkpoints, but the last while the next attempt "
-                "needs it (trajlab exp2 run --prune-ingested, ADR-0026)",
+                "reason": reason,
                 "at": datetime.now(UTC).isoformat(),
             },
             indent=2,

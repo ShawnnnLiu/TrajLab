@@ -1,0 +1,22 @@
+{
+  "budget": 20,
+  "arms": [
+    "notes"
+  ],
+  "label": "none: run notes of 2026-12-16, notes (ADR-0028)",
+  "lanes": [
+    {
+      "run": "roots3-fb",
+      "store": "corpus/stores/foodstuff-beta-activity-local-v6",
+      "job": "corpus/jobs/tb40-passk-fresh-v3",
+      "budget": 20,
+      "task": "foodstuff-beta-activity",
+      "config": "configs/harbor/tb40-sonnet-v4.json",
+      "trials": [
+        "foodstuff-beta-activity__s2hWQjo",
+        "foodstuff-beta-activity__p8WVqXp",
+        "foodstuff-beta-activity__KsVCQH6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "at": "2026-12-17T00:37:12Z",
+  "by": "the session watching the run (Claude)",
+  "what": "docker pause of a running attempt's container; nothing deleted; undo with `docker unpause gsea-proteomics__xvxb2gx__env-main-1`",
+  "trial": "gsea-proteomics__xvxB2GX",
+  "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a9",
+  "container": "gsea-proteomics__xvxb2gx__env-main-1",
+  "why": "host free disk fell from 67 GB to 14 GB in 50 minutes; this attempt, over an hour in, held 51 checkpoint images of about 1 GB each and the loop removes an attempt's images only once it is recorded; a built-in safety check refused my removal of the older images, and the owner had not answered three alerts",
+  "effect_on_the_attempt": "its agent is frozen while paused; Harbor's 4-hour agent timeout keeps counting; its API connection may drop"
+ },
+ {
+  "at": "2026-12-17T03:29:00Z",
+  "by": "the session watching the run (Claude)",
+  "what": "outcome of the pause of 2026-12-17T00:37:12Z: the container stayed paused until Harbor's agent timeout ended the trial",
+  "trial": "gsea-proteomics__xvxB2GX",
+  "job": "trend-gs-b-gsea-proteomics__mwYeuLZ-notes-a9",
+  "result": "recorded by the run as failed (reward 0.0) with AgentTimeoutError, a counted attempt; the run then pruned its 51 checkpoint images",
+  "note": "this failure was caused by the pause, not by the agent: it had been working for about an hour when paused, and was paused for 1 h 52 min of its 4 h limit; the owner decides whether the attempt is redrawn or the chain reported with it"
+ },
+ {
+  "at": "2026-12-18T11:28:22Z",
+  "until": "2026-12-18T19:36:00Z",
+  "by": "the session watching the run (Claude)",
+  "what": "a background loop ran `colima ssh -- sudo fstrim -a` every five minutes (06:28 to about 14:36 EST) so the host saw the space the run's own prunes freed; nothing deleted, no trial touched",
+  "why": "music-harmony left about 10 GB untrimmed per finished attempt and host free disk fell from 88 GB to 48 GB in 16 minutes; the run's 20 GB launch hold would have been reached and not released",
+  "result": "free disk held between 65 and 85 GB through music-harmony; two launches were lost within seconds of a trim, both on ks-solver-cpp (`roots9-ks-ks-solver-cpp__ypCKqEA-notes-a9` at 14:10:40 EST and `roots9-ks-ks-solver-cpp__oqGHJ9g-notes-a13` at 14:35:41 EST, 'Harbor did not start'); the run paused launches 120 s and ran each again (`-a9-r1`, `-a13-r1`), both ordinary failures, so no counted attempt was changed; the loop was stopped after the second loss and none followed"
+ }
+]

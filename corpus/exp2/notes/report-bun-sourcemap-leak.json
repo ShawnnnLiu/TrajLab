@@ -1,0 +1,1068 @@
+{
+ "budget": 20,
+ "api_key_sources": [
+  "none"
+ ],
+ "curves": [
+  {
+   "task": "bun-sourcemap-leak",
+   "arm": "notes",
+   "chains": 3,
+   "first_pass": [
+    13
+   ],
+   "censored_at": [
+    20,
+    20
+   ],
+   "attempts_run": 53,
+   "solved_by_k": [
+    {
+     "k": 1,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 2,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 3,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 4,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 5,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 6,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 7,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 8,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 9,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 10,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 11,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 12,
+     "solved": 0,
+     "known": 3
+    },
+    {
+     "k": 13,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 14,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 15,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 16,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 17,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 18,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 19,
+     "solved": 1,
+     "known": 3
+    },
+    {
+     "k": 20,
+     "solved": 1,
+     "known": 3
+    }
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "run": "roots3-bs",
+   "task": "bun-sourcemap-leak",
+   "root": "bun-sourcemap-leak__AWGyw3U",
+   "arm": "notes",
+   "counted": 13,
+   "first_pass": 13,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1393,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1981,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1577,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1665,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2153,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.237,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1811,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4263,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3677,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3021,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2697,
+     "tool_calls": 3
+    },
+    {
+     "attempt": 12,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3218,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 13,
+     "job": "roots3-bs-bun-sourcemap-leak__AWGyw3U-notes-a13",
+     "outcome": "passed",
+     "reward": 1.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 36,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4885,
+     "tool_calls": 12
+    }
+   ]
+  },
+  {
+   "run": "roots3-bs",
+   "task": "bun-sourcemap-leak",
+   "root": "bun-sourcemap-leak__6aw2V5e",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1158,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1717,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1684,
+     "tool_calls": 6
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.1763,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2639,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2879,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3672,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4349,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.264,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3736,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 31,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3887,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 12,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 26,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5396,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 13,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 26,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3755,
+     "tool_calls": 14
+    },
+    {
+     "attempt": 14,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3394,
+     "tool_calls": 9
+    },
+    {
+     "attempt": 15,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3368,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 16,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 29,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5391,
+     "tool_calls": 12
+    },
+    {
+     "attempt": 17,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 6.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.7742,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 18,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.432,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 19,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5282,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 20,
+     "job": "roots3-bs-bun-sourcemap-leak__6aw2V5e-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 7.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5951,
+     "tool_calls": 11
+    }
+   ]
+  },
+  {
+   "run": "roots3-bs",
+   "task": "bun-sourcemap-leak",
+   "root": "bun-sourcemap-leak__HzphLyv",
+   "arm": "notes",
+   "counted": 20,
+   "first_pass": null,
+   "budget": 20,
+   "finished": true,
+   "not_counted": [],
+   "ingests_failed": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a1",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 23,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2244,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 2,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a2",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 25,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2166,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 3,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a3",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2346,
+     "tool_calls": 16
+    },
+    {
+     "attempt": 4,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a4",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2954,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 5,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a5",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2628,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 6,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a6",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2047,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 7,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a7",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2417,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 8,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a8",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.31,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 9,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a9",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3144,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 10,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a10",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4584,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 11,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a11",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5373,
+     "tool_calls": 15
+    },
+    {
+     "attempt": 12,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a12",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3248,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 13,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a13",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.2729,
+     "tool_calls": 5
+    },
+    {
+     "attempt": 14,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a14",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4287,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 15,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a15",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4903,
+     "tool_calls": 10
+    },
+    {
+     "attempt": 16,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a16",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 3.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4451,
+     "tool_calls": 8
+    },
+    {
+     "attempt": 17,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a17",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 5.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.6609,
+     "tool_calls": 11
+    },
+    {
+     "attempt": 18,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a18",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.3,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.5868,
+     "tool_calls": 13
+    },
+    {
+     "attempt": 19,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a19",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 2.7,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 32,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.3304,
+     "tool_calls": 7
+    },
+    {
+     "attempt": 20,
+     "job": "roots3-bs-bun-sourcemap-leak__HzphLyv-notes-a20",
+     "outcome": "failed",
+     "reward": 0.0,
+     "minutes": 4.0,
+     "prompt_delivered": true,
+     "notes_missing": [],
+     "graded": null,
+     "checks_passed": 27,
+     "checks_total": 36,
+     "api_key_sources": [
+      "none"
+     ],
+     "cost_usd": 0.4617,
+     "tool_calls": 8
+    }
+   ]
+  }
+ ]
+}
